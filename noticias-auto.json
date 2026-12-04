@@ -1,41 +1,41 @@
 {
-  "actualizado": "2026-12-03T08:58+00:00",
+  "actualizado": "2026-12-04T09:09+00:00",
   "noticias": [
     {
-      "titulo": "Premios literarios internacionales - Excélsior",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9CdDAxeFRYZ2lmbTBYMnBQNWxUOGxocjZyN3pENk1oclQ1VlFrR0g3OVJfREVpSFRuWVpKT2YxOEQtWUdpZDNUWmlBYjUxSG9rUnFraThQQ2lvbnhRclNUQV9QRV9wSU9DR012eW9TYVVITmxiVUVsbnRrWdIBgAFBVV95cUxQSExVOVAtYXI3ZUFOSWdNZ3hURVlPZUE1cU0yaERWZld2VkpHdTdNaVFSOTZ1Qzh6WkN5blpCRHBFN3RjdkNBbjh3SzJ3dTNCYnpIRnozTi0ybTM3aXUzdjd6eWd6b0pWN3pEa0tQMVJfMDNVR25qelZ4dEpmM1I4MQ?oc=5",
+      "titulo": "Enrique Murillo conquista el Premio Zenda de Ensayo por 'Personaje secundario', una radiografía sin filtros de la edición española - Crónica Global",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPZ1c1MlUtQV8wTWtVOEdnVlVrUDBaWW9ya3VWWDlsZWRPRHF5cF9nWWZjUDEydlNnU25qYWlQdE1kT1psRmZwSkZ1b3hHRjNwWFVuem1TXzFudmZRRElwTDJXWlZjTGhlNjlJa0lJZjluWjJ3S21XWFpJRXpyVF9HVTQxb1lBMW5SdUdZSHFXS2JkalRSaHk4a2FKX21zYS10UnFKZWdIeTZrUjBDQmlyY2c4cUtJZ0xwUnFWMUhQMTlBS29qek5MeURqT1ctY3hiYkJxOThZam5uUdIB3wFBVV95cUxQZS1BYkMzbkhrWktIaVJwSnZJdTZGSjdpck5pbmxzajdiRWJBMURFNnp5Q3hiVl9Lck1Cc1dPSTZ6VFRNWlZrZTJ5UmtBQVNwcVVHdGkyVW95MktBODFQZ1FPUlJ3T0VxQnlQendneDdleWkydUVVT2plY3NNTHRvekFqanUwZVVkWl9jZjEtOGN1V3VsOTFQUDNJRWoxRnRxVVFGeFVkSndMVE1UOVRlYXhMb0dGR2ctbVFHWmV1YmFqRHVEVmw3X2Yxek5tZ1FmYkVtOWVBdzhkbzhndFZv?oc=5",
+      "fuente": "Crónica Global",
+      "fecha": "2026-12-03"
+    },
+    {
+      "titulo": "Jorge Carrión, escritor: \"Puede que la IA escriba un buen libro y que la literatura se parezca en el futuro a lo que ahora es el arte conceptual\" - COPE",
+      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPWHU3OUQ2UzZKUko0N3RULWtIRHZhRmpPTnFjZmkxYk5xc1dxR0IzbFR0cmxoYXNHNWdFbXlzS0hxODBjaVhrWW5HSEdBNm9Xb3VyTktIWnBja1FCb1RQT2YzMXBBZlFRbmZuSlVxQkoyMnQ0V0hCSDcxRVFlTk96bzQ0MGVJWjJxejRIRFVSbi1rTFI4NVZlcVpza0hmbHAxdl9VSlBCWDFRUEcxUEVHeDl4WnBUaDBYd04zcVM4aEdTclN4OTNTakhwMU0tVEVQUFpPa0l1VG15MHVJbWxBdDZKR1hoU0FqMjlLWTVkeGhPZk3SAfgBQVVfeXFMTmxIWnJTblJQLS1KZVZtOUdyV0VJdzNvWHB3YkpkSTNzQmRBOXFMNzkzNkxZTENpRmNVcTZjZFZZdFpFSnlOQUJZb3F3MnFybnpUSGxCRWQzbU9ia18tdllRWFZ6S3pNQnJrYjhNZUhQMFFZRFRkMVRZRFBjejdUUExvVF9iMEQtYk1tSnp0TWlmUUlQeHRzY2FWRnBpY2RLZkpqVGRKU2dMRjM1VFQ4SURzaC15MkJyc0hMTWdLTm4zMlJvMno0X1M2eUY1TF9aVFZoZHRJOEswVVltMDRiMUhhN2JleWdOZnE1cDFSWDd6QWVNUUNPM0M?oc=5",
+      "fuente": "COPE",
+      "fecha": "2026-12-03"
+    },
+    {
+      "titulo": "Javier Cercas reivindica a Gonzalo Suárez, su “padre” literario: “Eduardo Mendoza le reprochaba que no se hubiera dedicado con más asiduidad a la escritura” - Infobae",
+      "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxNdWZPSVBabElrV2g5ODBfX3lxZWRXTTBTZGNWakp2anVCaldodEtsZ2NaeEtyeFFLcXFLTHdyRDZjdFlkZFpCc29GVkdSeXNpTFJhN3FwaVI0amVjMDBJOG5XdWIyZUo0cGFRTTRMdGZmVDBDODVIVlhBRzRVTV8zLV9ieVh5NExKU1o3QkdmTXNBX1ZLQW1IdnNPeVdHNHY3MFhqMWFWOTd5S29pQ1NCSnVjY3hIa1VRMHJlWmtSNDN4d2dJUGNnMU5PcmY2d2hJRUtCR3lrQV9rek1ZSlZXdVlQa2FKa1M4Y241TUNBb0JnZy1oeW9JYW1nVmZnMTU1MUVKXzlkOE5MU1M3R1JXYnp0OVXSAa8CQVVfeXFMTkFoMGVmMG1oWFNNUjdKdWdiX2RiMm9pOEpCQVpLbURWVnYzTDBMMUNVYlJ2Z1h4SGx6WkhpSWtiYV9OOTdRRXY2ZWtPZjF5WkUzeW5xdHFBZE5UUjlGSWIyd0wyZzJpNTVnUFAtQ0x3bVUzUnY0S0RudDZhNlc2RGRIM055bUlYWmZmam1hQldBX2VlT0h2aHlMRjNlZVJfUTFxc0liNEdiOUtWM2dHZlppcC1nVW1QMHpvbXNaNGRDRE9jZ21UMHFUcXk5QkFkRXZsZ1pqY3NTQ0oyTEpuX3BwejdqMEFIOGwtUjZGNmJyWFJJVlhQOVlkbW5VN0hJSndqNXpwWTJXaGFZcU4ySjNjLVRLeHpTYWZEeTJQVi02akxUMDBCZFpDdzNoRDVj?oc=5",
+      "fuente": "Infobae",
+      "fecha": "2026-12-03"
+    },
+    {
+      "titulo": "Top 7 de los premios literarios en México: Los libros y autores que marcaron las letras en 2026 - Excélsior",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNSWZFMVJJWnYxN1d2SGphQzlOY1ZVand5U05zUXFYVDg1YXB1RG5oR0FHczJQUV9NSURVZmFGblpTRUtPTUFwaHMwVFlKNHVvWDE1UlQ5eXdMTlV1WUFiZWVTZE9CWHZLQkZBamw2TUpVLXZCb21lVV9YMHU0VmtPVzJUQnNCMm9fUFBrdF8xT2M5ZlQtX0ZEM1Q5UUQycVk4Qzc5UzVpY3ptNGU5LTRj0gG0AUFVX3lxTE1jYTJ1SVRCOENyLUdwYnBGaW12dW10ekFSSXhHVkplUU43bWp2TWNveXNreTg0d210ODM1WFp5YUNaRGUzUDJIS2Z1TWVwb3NrZGVuN3hYOEw5alpTRzlMWTMxQURSLU9YTnlQSm43VEcyanVLbHlEdGJoUVYyc2dVRlltcDlFa2h5S21pMnhaeWJzRkNScC1NMWJ3OGZTMDdnaGxXOUJXZ2hBN2tXUThPcjJsSA?oc=5",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-03"
+    },
+    {
+      "titulo": "Dos obras creadas en Aysén reciben premios en certamen literario nacional - Diario Regional Aysén",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNWXE1MWt6NnQ1Q3lOTXpKVDNWY0xQdUtWSndYd3pJZTJZbm0zZnliVi1ZOWJCMHI2TUwtQWNYLWN0MlVVdDlPb1U3cHMxaV9XRVJSQ0Y5YWw2X3NqNkVoYjJMNHZjczlzVldHYUN3TkJvRGJzNVYtWWVleGlSV3kyZmpSaXQ1NV9HVWlfVVRMQUV5QkdVdXZqVVpHNHJTWXFMWDhvckFZdHlieG9ZaVdHb3RNTmhSdUVXcFJPWGQtdzRoUW1CMHRxLV8tV2JESi1X?oc=5",
+      "fuente": "Diario Regional Aysén",
+      "fecha": "2026-12-03"
+    },
+    {
+      "titulo": "TOP 7: Los grandes ganadores de los premios literarios de 2026 - Excélsior",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQSTNIX25lUE9VaXVZNjhYMnZ2eDNlaGV3SC1LdXdDek5fUk5xSFAwMHdKbVVkbWk1bWx3ZUtXT3FLYVYxNHNGVUFBLUx1RjNkQmd4SF96N003MWNZQkduaDVEX2FsVWl2UTRFZHZkWVZSaXpwc2RxS0loMEw2b290Tk5TUHh1S3RNWkHSAY8BQVVfeXFMTXpVTk1qbW9JQzdnZk5kdWU1dzFSMGh3eUlRYzB0WkxhUDRQVEZTa2tEVUNpTEpjOURUVEw1SGpaRFA3M2JjeWtxeGtZQTJIWUxFNUZod2d2QlZfTnc4cFRSZEVqc3FsSUVvNVE4dGJZOTA0aGNvY2ZDY1VULWgxdDUwZ21VcGs1WmdZSUFXb28?oc=5",
       "fuente": "Excélsior",
       "fecha": "2026-12-02"
-    },
-    {
-      "titulo": "John Connolly: “No quiero escribir novelas negras en las que no haya esperanza” - Clarin.com",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNNjhmSGlUUmtnVVFINnZEOW1mTkxSeGptUFI2RjEtYU5XdVg0bmZjTElHSDJ5eVVoMHQ0VGo2UElWSFp3YTJKaXQzNWQ3OVlKVGVtRGtKTEhzendzRG5UeW1tcXFmOThDSHVQUlE1WVp4TU44NzhjdExHTnJaVjRndE9vczIxWVRVRjlONUlNMWM5dVlhejNZeTRHeV9Ock9BVWFiQlJ3?oc=5",
-      "fuente": "Clarin.com",
-      "fecha": "2026-12-01"
-    },
-    {
-      "titulo": "HERNÁN FERREIRA ZEBALLOS GANÓ EL CONCURSO LITERARIO AUTOBIOGRÁFICO DE PERSONAS MAYORES 2026 - Radio Polar",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdVNSb1h5TmFnRUdFenJZdG5aLTFZVjlfVzdWSzdyS1ZzNnExNFljdUlGQjluT3ZzQ1U2U1ZvQ0h4VU5ZS1R6UjJIVW1fMHU2ZW5YakFVTVNJX2dTSmkyQ1BGZ0Q0V1ExWXI4Q0swenNKSm9FZUFDc1FlcmpoMTlGck56VkctZzZvOFFvN2k2WHVyRW11SFAxOUdGZFNMc3ZyZUl3Nnp0NDNOQWpDcldPclR3?oc=5",
-      "fuente": "Radio Polar",
-      "fecha": "2026-11-29"
-    },
-    {
-      "titulo": "Rushdie, Isabel Allende y Baricco por streaming: las figuras de la Feria de Guadalajara que se pueden ver desde casa - Infobae",
-      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQdGRucG9DVEJkam5ndFZDbE42UVl1YTBqNTg4UXFUYXBXb0NoV3VYWGNCRzMwejR1LTBBVU96N0pCM1Nhb1V5ZnZFZDMySjFwQ05Ib3U2eGVnck5GRmtyYllheDJ4ZXFxbDJZbkFGOHJhbUJXQmpUOWZhT3ZmMTBTLTNab0I5MU8xWm16VGdzd2RqMmFUM0dFVERzN0dGVGZSZnlqOWZKUU10V0EwTTJBbjNQZHpqclRqTHVMU1A4OXdzb293bEhieGRkcmFobUw3MVphdHoyQ1M4ekVKVlJuT0dfMm5wbUtERWpiaXl4UdIBigJBVV95cUxNXy00YVVKTFhQX29hRzd0bjhua0pUdVhsdjFsd2w0UFVzUmxlLVVnTXVxbHA1N3dLMjZiMHBkaXRaakotdkVYZllaRmRLdEF4b01pRlFwSTdBdmdBMUlCeTNsT1RJdjlQWXpZMGR2eV9GNEs3VEo2QVZmaE5kd015N195UmVlNDNRT3lybmo5N2xZMDZ3Umk2c2N6MlhYR3NLdXpjSkZ4NURkczZDRVdaXzZreW14X0ZBUWZTeVJOOWNEUWZyci1mZlM5YnZBckcydDVHSy13bFB5ZVNkWlZrbS1odThIOGN3TVhwVXpQOGJZM0RTQ0pFRlRtMC12S1pNZGY5RFc5eGNwUQ?oc=5",
-      "fuente": "Infobae",
-      "fecha": "2026-11-28"
-    },
-    {
-      "titulo": "Oda a las raíces que unen, no excluyen, en los 'Premios Literarios Jaén' - Ideal",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZklYQzkxSFlRWXVVM2hTNWZPYmI5d09yUHpvS0kxcGdNZ01WYVZQMS1kQlhXRGhTcEdlYlg2NXpFQjhRTEtabmhuY1h2UkExTU5CQlRVV2hUSS1sZ3FPcUw2ZkR4QUpoakNNX1hORFJ6T3dPOUlLMkYzNDd5ZUNkVlRNbG9Pc1A3Q084cGQ1YXhJbkxydjNodUVnRnVPOFNQV2F1aHlLU2JrZ9IBrwFBVV95cUxPU20xTjk0UEpBQmJFNWV1dUpuSlZlNkVNXy0wb0pCUGdpQy12U01vZ25GX0FRUmtxTnVnSHFzOG1iSy1iam1nbi0yUmNXNGVYVzNvSldIMy1WRVpBTlNCaTdzX0ozd1o0bzBYT3p5VXBsODRldUoxY2hFcndrcUZ4bkdWZTcza2hRZFZ3OS1xbmtzUF9qZGQ1bml6aGtDaWJnRVBEd0ZybzR0OEl4cU53?oc=5",
-      "fuente": "Ideal",
-      "fecha": "2026-11-27"
-    },
-    {
-      "titulo": "Los mejores libros de novela negra de 2026: los nuevos libros de Javier Castillo, John Grisham, Jo Nesbø... - Esquire",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPbUZGcUs2ZDhhQWE4bU0zRldVMFM1QVU1N0JYQ2ZLOVhUNEpOWG1XX0tUdWlNWHlEVlZOdEg2eDh6RElKbHdCZHRnMzQxRWJqZnZOMmZ0b1JyalNNYUpLdEpDNjh4X1JUb201UmFYQ1ZmTzFfY3I5cVBqTDA4WXoydXlOTUp4dk80Slpn?oc=5",
-      "fuente": "Esquire",
-      "fecha": "2026-11-24"
     },
     {
       "titulo": "Los mejores libros de 2026: las nuevas novelas de Anna Starobinets, Daphne Du Maurier, Isabel Allende... - Esquire",
@@ -48,12 +48,6 @@
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOUFRLYVVpSm56cUFreXAzdWZvSXhQcWtwNVowM09yVEdoQmRxVktpTkQyNHhKV3VwbzNDRkdYUThyS0xJYnpJVktLQndqQ2JHa1F5NVFDUEt4U1I0RHlzMXZ4b1l4ajN6MHlMQ3dHd3Zpem5aNlZ6aVNvaWV6ckhZZkFBYURJYnlKR1RoQWJ3?oc=5",
       "fuente": "Junta de Andalucía",
       "fecha": "2026-11-03"
-    },
-    {
-      "titulo": "El fallo de la 46 edición del Premio Literario Felipe Trigo será el 20 de noviembre - Ayuntamiento de Villanueva de la Serena",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxObXJaUnRvZFVIdGlsR2tzVEg2dDlBOVB5TWM4Zlk1N0Q0MnVkT2JRUWJrOHhoSmczc2FxLW5zRDRQQkdjblpTTXlvcXFfVE9ISkdTWGxycllBMks1NzRNYTVKXzcxSF91cjlyOXNBOU5OanpISDJDOTRjLWFsQmxSS0V4dGg1YlNjaUZfNVRvS1dVeUtlTC1ubkstMi1XQ0EycXpYbG9OaXpLVEFJM1NuZmpZQy1rX3lNWUdFbktGR2NtMUlPM2c?oc=5",
-      "fuente": "Ayuntamiento de Villanueva de la Serena",
-      "fecha": "2026-10-26"
     },
     {
       "titulo": "Nace en Francia un premio literario para libros coescritos con IA - EL PAÍS",
@@ -108,6 +102,12 @@
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPenpERHppYlZ6VzJZdVNrTlpmTGZyZlRFN0lOeWM1UzdxQ0xaaWtTdHNwVkNPMTBlYWdPOFA3QS1iZjctOGdFSW45ejNZRUpVWVlpVkhRb3RqYk9yQktQWXBxWVoybC1kSUtJOHRNbGhZQTNHM2ExRnF3ck5HRTN4aXR5R2lhVVU5YTNFcklsdHlpVm04ZjR4aGhRSW9CWmRldHJrU1h2OE8zeDNyT3JmZVRSdzVfUkRrbW9PTzk2UE04Sk93bkhMSzlR0gHPAUFVX3lxTE5rZktMT2hWSkNGV21rUlVHWWd3X1lJTzdMSVYwSE92U2JQakxiaXpQM0FMNllsTG1BcDFodVdPdmk1T2R5LV9YRTVIM3kwQW8waERxVl9YNk5XT2FuSklqV3hIT1V6T2VfNFk3d0s1Ujk5MUtxbVJ2TDFKZlcwNzZ2SnFpSXBjTldRMzFsdnJLb1dhU19idnZ3VXhHNXlNTWxEQk1rSnNBSGp2elpKVzUyTmNzamJrZFhvdUJqLWtfb2J4NFdCUnY3NDdTdXpBNA?oc=5",
       "fuente": "Mujerhoy",
       "fecha": "2026-09-01"
+    },
+    {
+      "titulo": "Los mejores libros de escritores españoles que llegan en septiembre: de Julia Navarro y Rosa Montero al debut Nerea Pérez de las Heras o lo nuevo de Rodrigo Cortés - Infobae",
+      "url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxNOHFyVTVjbzdWaFlIemRFMWpZYlZZMHllTU9HSVMwMTZrdi1BRWVqN21hdXhVb2ZQVVN0MVEzeks4U182MXJzV2tSZDlERUdHQVZodEVhd0VqX0w4YmlJc19kMk5xLUZhdVQ4ZldrRUxYMVhiOHNKb2tuLUx6cmxzeDU3Q3lKTkxVY09SWFJfbTVacEpLMmhOMWtqenBST213aW9hN0lTdktyVnpFNmFTUGJuV2ZGR1lrdzZ0cUZ0MVd3emU5VXNrNS1UVmo2aFV6bnhWQ0pwZGRBM0Z3QlJ5Zm54Y0pWUTd0clUzMUNYbl9xRzJ4eTRicjFSRV9RR3dsTGljU3NXbEVmQ2VzRUtxRmlobmdMNWlvblE3bFZVemRoOWIwdHRVb3FUNG9qVThvVzQwZl8tSFnSAdMCQVVfeXFMTmZVNHlDMFFTUXlGS2p0REhNTUg5UWx2X2xDWGlQOVVQckdGeUh3ZWludUhFNVNycWhZNkFGTzBEQ0hISTBid0ltQ3F0X1dyXzRmX1FSZ0Y4cFpNWHk4SVZVUEJYZGRyRlp6WERxM2NxZ1pmb3V1UEx4eHdJblB5MHpPam5xaF9KdWhEUFA2aVkzdXh2MjIwcUVRU3p4alJKNHY5OVRuanRNTnllRVJzalVOSHNxQW9SOW1qdG00elNwdW1wUUxyOWp6NGdsSmUxZmk3aE9yWllWdHBmcG9ZQm9jODFlV2pRUVFROExLaFAycGM4bGFncGJCT2VIUWZqbkJRWjhzcTIza2VoeDNrMzNmbnlMdkdBcXhQNkRuZzg1aGRrQnQwVE5jYWNKZFRLOHAzT2NMLW9ab00wQW05MjBxT3YtT2dhM2RNM2h3eGt6aGxN?oc=5",
+      "fuente": "Infobae",
+      "fecha": "2026-08-30"
     }
   ]
 }
