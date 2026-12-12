@@ -135,7 +135,7 @@ body.v3-dark{background:#211a15;color:#eee2cf}body.v3-dark :is(.libro,.grid:not(
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,reload} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,getDocs,getFirestore,collection,onSnapshot,addDoc,updateDoc,deleteDoc,doc,writeBatch,getDoc,setDoc,query,orderBy,limit,serverTimestamp,where,runTransaction,getDocsFromServer} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,getDocs,getFirestore,collection,onSnapshot,addDoc,updateDoc,deleteDoc,doc,writeBatch,getDoc,setDoc,query,orderBy,limit,serverTimestamp,where,runTransaction} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 const firebaseConfig={apiKey:'AIzaSyCRK5vXMta1EuXGC_vP0RU-tkoVzXKuKxk',authDomain:'biblioteca-recreo-industrial.firebaseapp.com',projectId:'biblioteca-recreo-industrial',storageBucket:'biblioteca-recreo-industrial.firebasestorage.app',messagingSenderId:'86528204885',appId:'1:86528204885:web:2312437f4b9f5be0d0b4dc',measurementId:'G-DQHJG5EFGY'};
 const ADMIN_UID='Oa6t2E7kF8ejFMbX7di6yQ2uFgF3';
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})}),booksRef=collection(db,'libros');
@@ -186,15 +186,32 @@ function v3QueueRating(box){
  if(!v3RatingsJobs.has(id))v3RatingsJobs.set(id,{boxes:new Set(),running:false});
  v3RatingsJobs.get(id).boxes.add(box);v3RunRatings();
 }
+async function v3ReadRatingSummary(id){
+ const project=encodeURIComponent(firebaseConfig.projectId),book=encodeURIComponent(id);
+ const url=new URL(`https://firestore.googleapis.com/v1/projects/${project}/databases/(default)/documents/libros/${book}/valoraciones`);
+ url.searchParams.set('pageSize','200');
+ url.searchParams.append('mask.fieldPaths','estrellas');url.searchParams.append('mask.fieldPaths','estado');
+ let total=0,sum=0,token;
+ do{
+  if(token)url.searchParams.set('pageToken',token);
+  const response=await fetch(url,{credentials:'omit'});
+  if(!response.ok)throw Error('No se pudo leer la puntuación del libro');
+  const page=await response.json();
+  for(const item of page.documents??[]){
+   const value=Number(item.fields?.estrellas?.integerValue);
+   if(item.fields?.estado?.stringValue==='aprobada'&&Number.isInteger(value)&&value>=1&&value<=5){total++;sum+=value}
+  }
+  token=page.nextPageToken;
+ }while(token);
+ return {total,media:total?sum/total:null};
+}
 function v3RunRatings(){
  for(const [id,job] of v3RatingsJobs){
   if(v3RatingsBusy>=4)break;
   if(job.running)continue;
   if(![...job.boxes].some(b=>b.isConnected)){v3RatingsJobs.delete(id);continue}
   job.running=true;v3RatingsBusy++;
-  getDocsFromServer(collection(db,'libros',id,'valoraciones')).then(result=>{
-   const ratings=result.docs.map(doc=>doc.data()).filter(r=>r.estado==='aprobada'&&Number.isInteger(r.estrellas)&&r.estrellas>=1&&r.estrellas<=5);
-   const total=ratings.length,data={total,media:total?ratings.reduce((sum,r)=>sum+r.estrellas,0)/total:null};
+  v3ReadRatingSummary(id).then(data=>{
    if(v3RatingsCache.size>=500)v3RatingsCache.delete(v3RatingsCache.keys().next().value);
    v3RatingsCache.set(id,{data,until:Date.now()+120000});
    for(const box of job.boxes)if(box.isConnected)v3PaintRating(box,data);
