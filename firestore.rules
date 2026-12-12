@@ -6,6 +6,27 @@ service cloud.firestore {
         && request.auth.uid == 'Oa6t2E7kF8ejFMbX7di6yQ2uFgF3'
         && request.auth.token.email_verified == true;
     }
+    function socioValoraciones() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/socios_valoraciones/$(request.auth.uid));
+    }
+    match /socios_valoraciones/{uid} {
+      allow get: if administrador() || (request.auth != null && request.auth.uid == uid);
+      allow list, create, update, delete: if administrador();
+    }
+    match /libros/{id}/valoraciones/{uid} {
+      allow read: if administrador() || socioValoraciones();
+      allow create, update: if socioValoraciones() && request.auth.uid == uid
+        && exists(/databases/$(database)/documents/libros/$(id))
+        && request.resource.data.keys().hasOnly(['estrellas','comentario','fecha'])
+        && request.resource.data.keys().hasAll(['estrellas','comentario','fecha'])
+        && request.resource.data.estrellas is int
+        && request.resource.data.estrellas >= 1 && request.resource.data.estrellas <= 5
+        && request.resource.data.comentario is string
+        && request.resource.data.comentario.size() <= 1000
+        && request.resource.data.fecha == request.time;
+      allow delete: if administrador() || (socioValoraciones() && request.auth.uid == uid);
+    }
     match /libros/{id} {
       allow read: if true;
       allow create, update, delete: if administrador();
