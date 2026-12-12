@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-11T00:02+00:00",
+  "actualizado": "2026-12-12T00:26+00:00",
   "noticias": [
     {
       "titulo": "Los mejores libros de novela negra de 2026: los nuevos libros de Javier Castillo, John Grisham, Jo Nesbø... - Esquire",
@@ -8,10 +8,76 @@
       "fecha": "2026-11-24"
     },
     {
+      "titulo": "Miami se cuenta a sí misma en su Feria del Libro, del 15 al 22 de noviembre - El Nuevo Herald",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNcHhsZVNSRm9lMjY4SGVaaWhqYzdVb202eDV0QnlGTUt4cloxNWlnSVhtZWZMSlJlLXhmM0VLNmZ3RGRkWTNiMDVxTVdVbVA0WklQcFY5SkhLTENiRzRxY0dRNUk1Z29saUxfbVkxLVFZN1ZTZUYzXzdJWmVXTVR4MkpB0gGCAUFVX3lxTE5Jc1Z3ZHhvSm83SWYxdmVPeFZZUDZfTHU4VldPVVdsa0xIWWUyZnhFT1l3aktIWEoxci1Wa1ZEYW5OZU9JWlVRX2tQMnpSbXJQRS11RHljeVJtNkFkWDVRZExpU3lSTWNtUzdpUDZSS0VnemVJTy1ZeFdIckpRT1hCOVE?oc=5",
+      "fuente": "El Nuevo Herald",
+      "fecha": "2026-11-13"
+    },
+    {
       "titulo": "Los mejores libros de 2026: las nuevas novelas de Anna Starobinets, Daphne Du Maurier, Isabel Allende... - Esquire",
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNQVJHbHFhVjJCZzI3X3o3VkdrS0dkTXExbGxNRUJpZmFOejZDc1Q2dHNINDNmY3lFZzlGS0gtMk13NGlhV0ZNUWlmRFBidlFqMnlDeTBNamh2R25XWDBXSzJZek9OUTFZU0ViZTNnRmJiOFdtRTJBbmhpRno2bGUwdA?oc=5",
       "fuente": "Esquire",
       "fecha": "2026-11-08"
+    },
+    {
+      "titulo": "El caso de la novela galardonada y presuntamente escrita por IA abre el debate sobre los filtros ante obras inéditas - EL PAÍS",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOekNUdWc0bUVlNkkwcGJla2QxUDU3anZqbWhaeVd6YjkzVDVJam44Um02MzdCaExJaXMtS3VzRUJJZUhERWk3ak00bndWdm9PUWVaRE5TMjRMVEdQMTg4NkQ5QlU2bEVPWjI4VDdjZ1VURFBCa2ppbnVBRTI4Q2I4UWQ2NXk1aHpSbkYyVGwyVi1Cb3V6UDBnU2dXeGJ6S2hBQzMyZUJOeWJPaG9yUS1iTS0xcXp6dXpIZ1VrelJzN2U3R21Ec1dnVkhJMmxMRnR3Tl9lTDJHNnRMOGo2R2ZhcVpDSTZlb3o2NGtSYUdReUvSAYQCQVVfeXFMUDRXb2JKTDJ6MkxwVzl0MnFRcE4weFYzMXR3SXhCYTk4MHNQRDg4UHo2TTFRT2piUkJzVi1LYmZlLUN5RnMtcFpiY0xNSWJGa2V0cDk2Tlo2UWhmTFFTMFhXSjhjZG5LODFTVzJRTktIdEFxY20wZHZvSzJ0emU2TGVRa2RCRi1OWVhRdnVibzZ3YkNmMk1vZlN1OWhWQVk0RmgzODZtSTY5Z1Fmb3Vubjc5YnhmMndJbEdIdXh6MWZTSXNmYzRNM3oySF9YdGV2Qi1zSGNtUXhwQmlCT3N4TmFmZWxURjJ4aElQck5WSl94WXVMQmdRWWlVZDZTSUJkOVJEM2c?oc=5",
+      "fuente": "EL PAÍS",
+      "fecha": "2026-10-24"
+    },
+    {
+      "titulo": "La novela premiada ‘Donde el agua trabaja’ está escrita por IA al 99%, según el detector Pangram - EL PAÍS",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQeTV4UmVkTEVfVWctd0dYdmxJR0FOTDBRZFEzTjZaOWM5bE5CbzZPT1dHZWVmN2FjWE1oNFhlcVl0SVBVaXFOSG9kaU51Z2VVVVdCYm1BX1hINE9yeFNtMm1lUm5STkRSeG8xTjFScWxNcFdiTmVRV09mdTFIZkppQzdSNm55OVdOTjV0djFYSjNTTU5HR3FoaGFRVTFHd0ZDYnRIR2xzZVhZcG03RUYtbzVadWxmRDlPeFlveEFZdFh0Mm1xNXhhUTdkZURYTktCaVFlNnlOMDRqNEwyQzFXdE9vT1ZpYlRVRWdYdWdYd1PSAYQCQVVfeXFMUG52MTM2WS1oNEpzRFdZUnl1cld0WVdFRDVDRk9oclhUWjVjbTg0eHJYQ3ljT1dKYU5OZnRaazV6ZlBBWlJPN1B3RmRsM2RsMW5Gc21SVllFNFd5cDZLNDNPamhfbmk5eUxxRi1GSDVfeVZ0MFZROTZienUyV09COVFRckdIMnIxYi1WaFJLYW53UFc2Z2lxbXJJVGpDcDJ2OHJ5WEVpNWgzbzB2aVJOU1RXdmk4eXg0NTFzZG9RUXNDdFBDc1ZvQXVrODVialNLS0o5MlVfeTVUbk9rV2w3Xzk1QmtQSDQ4SEFGWEVZYzYzYUZ4Umw4RlRnanllazl3ZHlMVzY?oc=5",
+      "fuente": "EL PAÍS",
+      "fecha": "2026-10-23"
+    },
+    {
+      "titulo": "Feria del Libro de Huelva 2026: programa, autores y fechas - Agenda de Huelva",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5zZWlaMlgwdnc0TWNwNEZRXzZPSlFVT21FUDE0MHRTNG9MMGMxWjU4d2NvRmRYcU1JajFrZUdydlVBMmR2OThabGJwRzJLam5DSlRndkN5WXFRNTZBMHdadnBoaWw?oc=5",
+      "fuente": "Agenda de Huelva",
+      "fecha": "2026-10-19"
+    },
+    {
+      "titulo": "¿Cuánto dinero se lleva el ganador del Premio Planeta y cuánto le quita Hacienda? - Diario AS",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOS2V2azEwZzFNeU5SSlFlbUpuNDA2dFh4Um91OUtXTzZpRm1vTnVPZzVsSDNDd1BPWDVrUnZEc0lCSDNPZzg5ZGpLb3BhVjA3X0JCZDdKQzktNUlnZHJ1Nm8yM0V3VThUMWZPLWM1NnNuRHNhb0xxVkdtd0VoanpPY29CZXl2QmxmblpRdzhDbERJdnA1ZHJpM0xFQnNmdnZCZ1p1T3g5SXo4dUVXTjBfSnlMaHQwMTV0Q3pCVWhSMVJTZ9IB1gFBVV95cUxPN2tqcnNGMU1lM05rQ1FKRExUdktseWNDcUluSmpjQ1FvbFhRZ1k3d3ZpQTRHX1plM3BWdVFWVUJEU1FRNTV0Vi0teDNOLVd5ZENMSWI4T1BzV2NBMTJQdWFQVVc0MWNEU3JfWXZnZDlhUWdqbVY3NE43U0dlZkFqLUhBUnRHQlZ2SDZrc1F2a1JzNVVFRHVyUHlOMnVUY2NxU1RkRzJoZi1meFdRaXdDQlp1S3RPVlhNZlhuNWNvSF9pNnpqRjIxMDE2OVZJMDdLU0FZMUdB?oc=5",
+      "fuente": "Diario AS",
+      "fecha": "2026-10-15"
+    },
+    {
+      "titulo": "¿“El principio del fin de la literatura”?: uno de cada tres libros autopublicados en España incluye IA - Infobae",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOUTU5Tnp3N3IzNDU2WllTNmFITGh2d1JScDY1X2ZPajFWb2ZhMDdUWUYzUDZtSkxtQUNITGxld2Mya2FMYWdOc1BlcTNJZnVYY2kwNkdvdXR1b3lJQUthblpZNFlZbjdkbGdDZFlhd2ZLNWZUUWQ3VVJmWFYtZ0o4QlVEaXk5d1ZfcHRsREpCWGZjSy1IVnZtcXVyTy1Vc05tMXpPTGtnTmZjX0d5elFpTEI1dklZS3Q3VGZWZzJMNWdha0Y4QWVoeHN1NklIX2JkbVIxRGJfQ1PSAfMBQVVfeXFMTnBjWXl1Q3dTVnBMWXp0SHZIbTl2NkhOaTV5SlNVVVZQWXVlZWt1M215Q2pUbnBqQXlZVUZfeTZXNFpsZVpXeVpaM2ZwLWthV3gyc1VtalJncnJlVlFHcVlHTWRHcUpEUnZZOGh5WF9aNEl0a3N6SW5oWDIxMnBzR29mQlZ1aHZiOEMyTzNMTGV2eGFpU0U3cHNNU0JXaEJiVWt6enhQMWhUbnh6V3hCX0lxU05UYlIyREFQRXU1a1hGLXZvNDdQRE01N3lvY1oyZnAxOHFQZlZJSFJiSUl4aVBndER6Qklja0FpTXhrQkk2R1Jn?oc=5",
+      "fuente": "Infobae",
+      "fecha": "2026-10-14"
+    },
+    {
+      "titulo": "Sergio del Molino abre este miércoles la Feria del Libro de Cartagena, que reunirá a Rayden, Marta Jiménez Serrano, Nerea Pérez de las Heras y Alejandro Palomas, entre otros autore",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE85TjdfRWs5c2Qwc2ZZLWswNDVSUDlMd3dXY3NkVFptaUktMFMwVjNlc3N4TzhIM1pZT01oZ2FfVzY1OHQ1Q0h2TXpZWU1TUjk2czh2N003bE9mNlFQazk5UVhGU2xCV3RGMDNJ?oc=5",
+      "fuente": "Ayuntamiento de Cartagena",
+      "fecha": "2026-10-13"
+    },
+    {
+      "titulo": "Actividades y horarios hoy martes 13 de octubre en la FIL del Zócalo 2026: presentaciones musicales, charlas y talleres - Infobae",
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOTmRUdk0ya0R1NFM5YXhuSi1vVjZ4ek9Sb0ZBQUJYV0RzWm5DQUhmUWI0bmZvN1poSnhDd1Y3YWk3REdWOWN4a0Y2ZVQyZE1BbjFKT2VSMEZYV1pqLV9ZMG5fcWtuUkxBaHJuY0xleVphS1NhRmZvSElpUDRMLVJTTEgzMTl3S0R6T29fajR4NF9iN2I0d1pIS09kQXJ5YnJraTk3S1BySFR5STFJQ3ZxS1Y0OWdfSkJHTFZtRGpfcXhMZHNqejB4Z0dka19GYTBrZm42NkJ4X1ZVYWlJdGpBbkprc0xpZk9nOXJBVTB6emxWQdIBjAJBVV95cUxPdkw2OV9DaWpzT1hNSFA1NUFzdWxGSHBNRElEVktZdlpfNVNUTVFZLVl3aERrTFVDQngyQXZ1QWJwaS1lckQzLWFjR3dfYVBPR1ZMUUx5RjFQd1lHc0RybnZPVU1ZUUpHTm54RXRvdGdfNmt6S0wyRWtCQWVraUxxQmZfLTJFeExpa3V4TW9TeEIzNUJ6dTBFQUlPaURjaEVyVDlXYXRaa0xMMHBOUURQTGFPdUJMNmV6U3BuUnNHWFQ2YlkzbHY3UlpRY3pDcy1IeEluRUpsRTlVUkNvNnNsTHhCd1AwUVE0bHpJOVlOdFZzYjI0QjVEemhzSEs0ZTdiNm1iRHQ3NnQzTzl1?oc=5",
+      "fuente": "Infobae",
+      "fecha": "2026-10-13"
+    },
+    {
+      "titulo": "Sergio del Molino, Marta Jiménez Serrano, Rayden y Alejandro Palomas, entre los escritores que se darán cita en la Feria del Libro de Cartagena - Murcia Plaza",
+      "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxOYk1fX2VrVFBqcWFXTW9uMnFGUWN2ZHNkUTh1d0w3Z1NxZ3NKTGtvT0Zhb1pNSk5RRU81Z0JBakZYUU9tZmUzT1pDb1R2TkRnT3dyNDZwM082Umd5LXkwakc0VnJJRVRKa3duUEJEYzJrM0JLWE9DdkhHQW12TktZRFlZVnBVNG5rcTNzQnRrakxVNENwZEo2TTRTNF9rN0l4OVdrR2pkUV9wVWhROXJadmsyN1NqUENxWENzenZibHIxVUVEWkFUR0VnVVBNMUdQV3pBZWxTODhUZEZRdTdiMkVQcU5Zby13ZHU0QWJnS3NVSmUxQTczS2hiVmhXZEk4Q3BrYi1YOXRUbXhSdDhwNXlFdmhqdndOZGVB?oc=5",
+      "fuente": "Murcia Plaza",
+      "fecha": "2026-10-06"
+    },
+    {
+      "titulo": "XXVI FERIA INTERNACIONAL DEL LIBRO DEL ZÓCALO REUNIRÁ MÁS DE 300 EDITORIALES Y 200 ACTIVIDADES DEL 9 AL 18 DE OCTUBRE - Secretaría de Cultura de la Ciudad de México",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBWLUxjaGctTnpGTGhmdmVFaGRYSk45SGtweVZ6RTFDWWZnV0F4WGl4MHNEX0lObl9YdTZxTXhIUHpBbFNFWHdKdFpLSENzbmp5elBwTUF1dW4wdE55R094bWd3?oc=5",
+      "fuente": "Secretaría de Cultura de la Ciudad de México",
+      "fecha": "2026-10-06"
+    },
+    {
+      "titulo": "Feria del Libro de Rosario: la programación completa, día por día - La Capital",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNQk9kbEV4QTlZdkFfd2JNY2NQYW1LalZMLTlSbnFTNE40XzJPMkpSZzZ3UXlmNzF0Y3BCRVlVeVlxSm1TQmtyZWRTU1JjUkpVb1BFZ2MxLU4wZUhDSUJoSFpLOUhaNGtzVGVDNXI4b2JOZjAxNVc5TXdqSDdDMGVnc2RlVXZqaTVqbm45ZGllNk5pN1RUSWNDdlRnc2drWXEzcm9VWmhrNWFXY1ZvYjFj0gG0AUFVX3lxTFA5VmRNUlpQVjk0VE9DM0VjNmRrNWd3Tm9sSzZQTnlSZk1Ba0hqaDJoZ01LLWNkenZiOWtLcWhYX3N2U3lZR1BFeF9YVkRHN3pJZ0FLOFFVTzR3MVdzODZvNVM4cnBOdzc3Y0UzejNYM3BaSC1KMl9KV1JoLWpZM1hGT3FiVDYzZ05YUmNzQWczWDJiS0NISWZUR1lUZmpIUmxVdjEzcVIyeDh6SExMdVJFUFJiVQ?oc=5",
+      "fuente": "La Capital",
+      "fecha": "2026-10-02"
     },
     {
       "titulo": "Novedades literarias de Octubre: de Borges a Lady Di, pasando por Claudia Piñeiro, Han Kang y Camila Fabbri - Diario Río Negro",
@@ -32,82 +98,16 @@
       "fecha": "2026-09-26"
     },
     {
-      "titulo": "Feria del Libro de Neuquén: cuánto cuestan los libros y qué ofertas se pueden encontrar - Neuquen Post",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPR2ZWalItMU9takJnal9SUG1ONnZFNjFNakRVSnpuTjdMeURXMHdrQWlHR05WWW4wWUY3Qk8tanB3bXpHQlltd2ZOamc1MUVpaFlXRVZwYU45dzJxdjdFX1E3NWdBaktJRkdGT1RwZ2owQmhtdjJUOXc0WXBEMFZpQWhKU1hoT0JOTTlVZG9pSElxeUUxYkh5V2xHaHJwaUtQTjNXQ0l5WnpzZHVvbFFYcg?oc=5",
-      "fuente": "Neuquen Post",
-      "fecha": "2026-09-12"
+      "titulo": "Almoradí: Presentaciones y firma de libros por una treintena de autores en la X Feria de Autores y Autoras de Almoradí y Vega Baja de las fiestas del Cristo de las Campanas - Todo ",
+      "url": "https://news.google.com/rss/articles/CBMi1wJBVV95cUxQWlpYZ3U0TWNCVk9pOVZrOVhwX0NMSkZlNFBkZ1R3akYtREY3RU05MkU5dzllSXlYVWUtWUZDOWlVSVdTR1pPNUQybjlCMGV1dVRCNHA0Z1BsaDB4T3ZjZXhxTS02SGJDeWFsS1hNQ0V0R3hyTEJwUURESVdoa2oxc3ZDMlVCV0ZBdTlkZUZONEY0am9yTmpKOGRpMVYzRm9kbXFTN0lOVENpQWw4UHRWbjFUNER2WnpFVGg3TmpzcGY4TklKZUwxYlNKZ2hQNlpQcnJVZkNrZXZfSDdQclVKekk2R2RqbC1VdHpKcWhPZHMxd05CYVgxbWNzb1BDSGZQdFVjclFOVEN4cHc2d25JT0VueC1PNDMxd0FIcTBaNHBqMmtncTFSMUo2TktweE14NnJwZFFFWUZlWmVGTS1DVWVmZjBWSE5uZk9neHBtU3QwWXNHTTRF?oc=5",
+      "fuente": "Todo Cultura Vega Baja",
+      "fecha": "2026-09-26"
     },
     {
-      "titulo": "Qué leer en 2026: los mejores libros recomendados para todos los gustos - Trendencias",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMEZtSUtZc1BEbVhVQnRWaVFwSUNOdHZ4QXN1UjBaMExVNHc2YjlvYnl0SUpJekRJQ3FjOGdYc1M3ci0wMTFGN0QwZzdWekpZYU5tbjJjaVhsWU82Ulc5UGtxMW15WHEteDFxa25vM0ltQl8wOHBGRmJyNFdUOTRfcm9BQS16QUVUVllncmVFeUNPUQ?oc=5",
-      "fuente": "Trendencias",
-      "fecha": "2026-09-07"
-    },
-    {
-      "titulo": "Editorial Moho se radicaliza y lanza novedades - El Universal",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQb0lYbUZUZE1zWHFOUWdYTzZkTkdadnQzX3VnSFAtMlJzQlVheEpnLU9QZHNlbUlxMDY1dHBYYWFhVlhOOExnVTA5WHR3bGZzMFVIZ255ZkxRWjhpY0dnLWt5VUtZejhRZVJjMVhNbVFPYjRVWC1zQnpPRjkxbVFsaTk1cHUxUEM3WHZVdTdtSdIBowFBVV95cUxPcUtjYlZXSmhlcnRjdGd4TTlvZlIzVUhLWVFKMXh1VUhEYUVuRzhrMGdZNDBpSWJoUklMbDRackdJUlBuZXk5cU9iUVQ5Z3FHbGl6MWduUnBqVS1STjNZbVJZMWVWenM1VnhuYWhtU0lESmRDUWtXb1gycThIRHBySVprTXpwNTRtbFNpTURMaUlzMzN0LXNBZnlfSDNWYkU4TlM4?oc=5",
-      "fuente": "El Universal",
-      "fecha": "2026-09-03"
-    },
-    {
-      "titulo": "Si no sabes qué leer, estas 6 novedades literarias son mis favoritas para hacer la vuelta a la rutina más amena - Revista CLARA",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPVUE3Rk9IMWpUSUh5dnFYSnd3a3hTeExWNlZLVVg1M1U1TnlIckgwTXZxSW5UWkdtN1hVSFBJRWlkSkxDOVJwZElXMC1fbFNidWtGaDNIQ2drdjU3QXBvT2ZOSmNFRm5namp0dXVid0htMGpzY0hmVFhaRzBNcGh5cS1ydnNiZEdzZ3g2cEQ1ampBZ3VWQ3VWZEVidWNoQlEzU0hvQmxvRQ?oc=5",
-      "fuente": "Revista CLARA",
-      "fecha": "2026-09-02"
-    },
-    {
-      "titulo": "De Rodrigo Cortés a Julia Navarro: los 22 libros más esperados de las novedades editoriales de septiembre - Mujerhoy",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPenpERHppYlZ6VzJZdVNrTlpmTGZyZlRFN0lOeWM1UzdxQ0xaaWtTdHNwVkNPMTBlYWdPOFA3QS1iZjctOGdFSW45ejNZRUpVWVlpVkhRb3RqYk9yQktQWXBxWVoybC1kSUtJOHRNbGhZQTNHM2ExRnF3ck5HRTN4aXR5R2lhVVU5YTNFcklsdHlpVm04ZjR4aGhRSW9CWmRldHJrU1h2OE8zeDNyT3JmZVRSdzVfUkRrbW9PTzk2UE04Sk93bkhMSzlR0gHPAUFVX3lxTE5rZktMT2hWSkNGV21rUlVHWWd3X1lJTzdMSVYwSE92U2JQakxiaXpQM0FMNllsTG1BcDFodVdPdmk1T2R5LV9YRTVIM3kwQW8waERxVl9YNk5XT2FuSklqV3hIT1V6T2VfNFk3d0s1Ujk5MUtxbVJ2TDFKZlcwNzZ2SnFpSXBjTldRMzFsdnJLb1dhU19idnZ3VXhHNXlNTWxEQk1rSnNBSGp2elpKVzUyTmNzamJrZFhvdUJqLWtfb2J4NFdCUnY3NDdTdXpBNA?oc=5",
-      "fuente": "Mujerhoy",
-      "fecha": "2026-09-01"
-    },
-    {
-      "titulo": "Estas son las novedades literarias que llegan en otoño de 2026 - 65 y más",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPaGhuRTkwbWE4VmFaY1JVRUxFUW9GRXE3MUxVMVl1WHNMT3BzZ2puYVktMkR5eFZSX2ZwT3hGOTc1d0ZmNG16OFVxQ1dJRXR5WEs3NzBJb1dvQUNTbHB0TTA2UzEyVDM1T3hTT0FYN2tqTkhjRTJtZjFwM2t4YWoyLUtKNUc2MTZvY0hINGdST3JRTEdTNjYzYk1sZDJVN21Sb3kw?oc=5",
-      "fuente": "65 y más",
-      "fecha": "2026-08-30"
-    },
-    {
-      "titulo": "Los mejores libros de escritores españoles que llegan en septiembre: de Julia Navarro y Rosa Montero al debut Nerea Pérez de las Heras o lo nuevo de Rodrigo Cortés - Infobae",
-      "url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxNOHFyVTVjbzdWaFlIemRFMWpZYlZZMHllTU9HSVMwMTZrdi1BRWVqN21hdXhVb2ZQVVN0MVEzeks4U182MXJzV2tSZDlERUdHQVZodEVhd0VqX0w4YmlJc19kMk5xLUZhdVQ4ZldrRUxYMVhiOHNKb2tuLUx6cmxzeDU3Q3lKTkxVY09SWFJfbTVacEpLMmhOMWtqenBST213aW9hN0lTdktyVnpFNmFTUGJuV2ZGR1lrdzZ0cUZ0MVd3emU5VXNrNS1UVmo2aFV6bnhWQ0pwZGRBM0Z3QlJ5Zm54Y0pWUTd0clUzMUNYbl9xRzJ4eTRicjFSRV9RR3dsTGljU3NXbEVmQ2VzRUtxRmlobmdMNWlvblE3bFZVemRoOWIwdHRVb3FUNG9qVThvVzQwZl8tSFnSAdMCQVVfeXFMTmZVNHlDMFFTUXlGS2p0REhNTUg5UWx2X2xDWGlQOVVQckdGeUh3ZWludUhFNVNycWhZNkFGTzBEQ0hISTBid0ltQ3F0X1dyXzRmX1FSZ0Y4cFpNWHk4SVZVUEJYZGRyRlp6WERxM2NxZ1pmb3V1UEx4eHdJblB5MHpPam5xaF9KdWhEUFA2aVkzdXh2MjIwcUVRU3p4alJKNHY5OVRuanRNTnllRVJzalVOSHNxQW9SOW1qdG00elNwdW1wUUxyOWp6NGdsSmUxZmk3aE9yWllWdHBmcG9ZQm9jODFlV2pRUVFROExLaFAycGM4bGFncGJCT2VIUWZqbkJRWjhzcTIza2VoeDNrMzNmbnlMdkdBcXhQNkRuZzg1aGRrQnQwVE5jYWNKZFRLOHAzT2NMLW9ab00wQW05MjBxT3YtT2dhM2RNM2h3eGt6aGxN?oc=5",
+      "titulo": "Martín Caparrós abre la Feria del Libro: \"Es un espacio donde, pese a todo, todavía se dicen cosas\" - Infobae",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQWEVVSEdUcDd0QXFzVmtYMnhNWUlwekdUUm1DaTJ2bVpDVkZrRVRFMnJzSTkwQVRibU5NZjlaSUpGMTM2OXVmU2VDTWNDWWxZbzc0VkxNYWdPZS1ObFVnSDhLQmYyN0dOcXJkcTBUN29WOUVPQnF6UlMxZXdnYTBWMldmOUdNVE0wZzlFRGtxYTg5Szhvc3JqZGxNR1lydTlHYmxOdzc2amdrS2M1amxCMzNlOVctVE54MEJxclVzRW84Q1lRSTcxYXdjdU5DU0dib2p1cdIB7wFBVV95cUxNVXhnSEEyZnFWT3NZM0JDRzhEcmNNWmhKcUE0M3NqZHJVbFd6OWx1VGhRY3lMVzVRMGxOQ0ZGOEFORzFoZVd3VE9mLTItTGIzUU9Ob3FnNHdsQmotMG85czl1NEg0bk92QURLSlZSQnhJSlRmVU5BLW1pdzhNY2dhQkh2eFlxTVJ5RU9yODlVN1hCbE9nRmtSQUV0QUt4NXdpcWUwelJfMVZ3b0Y0dkVCQ2Y0SjFGdTdUX2h4VWVZY3c0ak1CRVdDeU52dEQyX1JZZ0FYU3JYdmY0Ri1WU2lDUVBjSHBIYWtIb0J0YzNsZw?oc=5",
       "fuente": "Infobae",
-      "fecha": "2026-08-30"
-    },
-    {
-      "titulo": "8 novedades literarias para leer este otoño de 2026 - El Placer de la Lectura",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNNGZwa3Z6eVFHTDN4WlpKbTFkcFNFNUdmMGQ2dk11QjlYQXh6LU1kdmFJSi0tRXg2MjNKVkF1QkYwMmdtRldqcmJIeGhjZm9hSk9uR1p0cnpCckxmLTdOUmRMVHM5RHVsejdISTdUcDdMeWRYVFZWOW5vOFZOX1NiNGN3?oc=5",
-      "fuente": "El Placer de la Lectura",
-      "fecha": "2026-08-29"
-    },
-    {
-      "titulo": "El debut de Almodóvar en la novela, Carmen Mola, Dolores Redondo, Pérez-Reverte, novedades editoriales de otoño - Melilla Hoy",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQM3lUek90M256X1lmcVplS0dGeHR1Z2hOLWpKS3g4S3o4MjJBTDJoMThuYlBBY0ZCODNqbVZ3T1RwaWFpVWlPc3FONjd3Q1ViWUt2Vk1ZRXN5YXpNVHVJaFIxRFpZNTk4ZTJmRWMza2pzWFNGalY3NThobnFIcGlmeXFkTEVEclhGQjdCcDVDTHlsRndET3JFMmJKMGN3WHdNNk5KVWNnSmttOFFTZE9EN0hlRjc2RWhyRHA5V1VaOG1TSWxCUXp4UENn0gHPAUFVX3lxTE9lU2d1czRZZnAwbFZKakNQa2EtS0NtSXI1MmNyVVh1eE4tSlMyMWxCWndEaGxUVDRqYmd1QmJxOHlhVE9IQzMxWWR3RlRtUV9QTV9uaUFnY2VjUVU0SC1ScnByNl9HbmsxSmYyMmZyRXBxS2RMZGREM1ZTd3BNMkJaY1V2eGdMZl9sQTIyeGVjWllmYWwxOWRBYTdsZVdJM1BCb3RTMlBQU2s5VE9mcTl1V0p3Rmk2MFd1QkhlYnU2dnFzN0pxYlJRbUVRQXZ1OA?oc=5",
-      "fuente": "Melilla Hoy",
-      "fecha": "2026-08-28"
-    },
-    {
-      "titulo": "Veinte novedades literarias para disfrutar este nuevo curso - La Vanguardia",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOaVhyRGJ6UENmSWtwMGM4cHdsSmRyZE4zc2I1ay13azdwY1RrWGdCOFZ3VXZnTURLSmdnWl9HdktTOU1MZkFyYUFJWGZBSmVDZFVtOVBvYnBhcVVhVHBfTndMRDZsSzRzR3VKZFVYY0Z4TWVyTERhX05EdzdWWEIwNU5oNElCT2VRM21MUGwxX0tPclEzTmIwQnRhZW5lc01pU3VQTkhDSGtwcEQ3Q3VEb2I0VF9BckVBUjY4cTRxTdIBxAFBVV95cUxPRXN2S0s0T2FoaFpXS1JZRmVyUkN2bzJuYzBOekRJaThpaUpfOWZYcHIwaUEzT2ZxOXFuU1JEVTRGQ1lHeTZIelV3RVg5VERtcFpyR3VwUmhwVk4tNkw5cDk2a3Z1bk1aVFEzQnpYMGNaZlR5MVlqWTFYeVB0cERLYy1iQUNySFh5aGFFek9Vd0c4WHBxQTRkMGs2OUZ3eXh3S3JzVk5lRDU4MW1PZHhrOG9ERHFiRk1JaTh5S1Z0NXFvcnpY?oc=5",
-      "fuente": "La Vanguardia",
-      "fecha": "2026-08-26"
-    },
-    {
-      "titulo": "Pérez-Reverte, Julia Navarro y Carmen Mola regresan: los libros más esperados del otoño de 2026 - Artículo 14",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNdlVJR2xyTTY2cmRBR3BvaDNVbExZb0lYV29FdUdLVlBPNGRxTFpVQ0M2dmZzMkFnMHk4UTVpbllYS0lPektuLXRVM3h4eHFkZkNhTWgzZzNQeng1QmZsbnJmVmJMODhGNHNScGl5aHN0REdsZExkWGNNeGFFMXF5cTE1VWEybjAyclA4T0xNR3l6YzFBaDJ6MUYwZlNwLWlmbFg1S0ZfWlJ0TnJqNmtBOWFMRVVrQ1FSNzJZNGgxaENFSENKbzRDeG9nak9VbnlwczlnckVGTFE?oc=5",
-      "fuente": "Artículo 14",
-      "fecha": "2026-08-25"
-    },
-    {
-      "titulo": "De Freida McFadden a Carmen Mola: los 25 libros más esperados de un otoño repleto de novedades editoriales - Mujerhoy",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPdXJVM0RKWnhyNGhFcDBEZ2U2SWNDbW1aZ09VTm03dnhqOU95WnI3RTBaekx2TXFIRDMwVnFlUFlXWkNPeF80Q3hHOUNhMlFiZV9jdXBFajQtMllGTWd6NFN0Wjc5aGJFU0xQZ0VNTENwLW90b1lYMlBjMzlIb1JRR0wtNjN3SXZCSDVMeDM4OU9DN3M0ZzZCbTlkRjdoZHZwcE5vUlI3TmNLaERBc1d2WmsyNktZdElKbHNPQl9wRmlkaWluWS1OR9IBzgFBVV95cUxQRm05dVFkNzdEenJyNXhWUFRnMElpWTRBZXlIZHBLaGtHYndlZ0xiOUhYVVhNaGZEMDFzcnJ0aUM3MmF5QVV6TnNaTE05QktfMTEwd2tmNTdSTW1rOHE1Tk1mM2M4bEhBWm0zcVNRdUpGb2hFaTdjNkN2eFFGa2VxaVYzVzdkY1VXSTJtZGJDcHo4X2dDV1BwMFFOTkRuNVR1cmt2eTl4MFBNTjVSck1sZU1RZWxTVW1jWHdZSFNyT29NOUtCNlBmTHVwd2dadw?oc=5",
-      "fuente": "Mujerhoy",
-      "fecha": "2026-08-24"
-    },
-    {
-      "titulo": "Las novedades editoriales de otoño: ¿qué escritores vuelven a las librerías? - El Debate",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMDFvMmxHNnpyZFdnQTlrLXdNU1dQU05XdU9zejYwcTZiZGF6LW9VelB0bS1ZdXg5NlNSaFNmejJMV1E3Y1R5V3lyR1JoS1hLRktmaGE3N1BKTk45V3Z6alRxb1Q2REllVDJTZlA4czVlanFZUl9KaHVycEc5TEp5U05Id05QdmktaVY5X0x2WUNoTXdmMXhFU2k0a0NzRkVMUzY3blZpbHR0SHM3RWNF0gG0AUFVX3lxTE9NaGdMTjF1bUJxYU5xY1JFRDJhZmYxMlVJN2xqemFXSk5ycmN5aUs1ajVoZU9ESUxJRFZ5MzFPT0xMVnRoRHBkbTZTVDJfeGVFMDRtTVJ5Wm5famdzRWNPYm9fclNjVFJJNE10TUxFRVdLT09ndEdvYXBud25OamxxS3ByeGk5Z0xLNllaZ0RkM3VPcVNKX21tV3k1a1ZRWUJXWjhfdHFnWlUyUFgxUGI0SnFrWA?oc=5",
-      "fuente": "El Debate",
-      "fecha": "2026-08-24"
+      "fecha": "2026-09-24"
     }
   ]
 }
