@@ -14,7 +14,7 @@ const normalizarClave=x=>normalizar(x).replace(/\s/g,'');
 const texto=x=>String(x??'').trim();
 function extraerNumeroRegistro(v){const s=texto(repararTexto(String(v??'')));const m=s.match(/\d+/);return m?Number(m[0]):null}
 function tieneRegistro(data){return extraerNumeroRegistro(data.ubicacion)!==null}
-function fechaNovedad(d){return d.altaCatalogo?.toMillis?.()||0}function esNovedad(d){const t=fechaNovedad(d);return t>0&&Date.now()-t<30*86400000}function visibles(){return libros}
+function fechaNovedad(d){const t=d.altaCatalogo;return Number.isFinite(t)?t:(t?.toMillis?.()||0)}function esNovedad(d){const t=fechaNovedad(d);return t>0&&Date.now()-t<30*86400000}function visibles(){return libros}
 function sinRegistro(){return libros.filter(x=>!tieneRegistro(x.data))}
 function ordenarCatalogo(){const dir=ordenAsc?1:-1;libros.sort((a,b)=>{if(ordenActual==='registro'){if(!ordenAsc){const ta=esNovedad(a.data)?fechaNovedad(a.data):!tieneRegistro(a.data)?1:0,tb=esNovedad(b.data)?fechaNovedad(b.data):!tieneRegistro(b.data)?1:0;if(ta!==tb)return tb-ta;}const na=extraerNumeroRegistro(a.data.ubicacion),nb=extraerNumeroRegistro(b.data.ubicacion);if(na===null&&nb!==null)return 1;if(nb===null&&na!==null)return -1;if(na!==null&&nb!==null&&na!==nb)return (na-nb)*dir;const ra=texto(a.data.ubicacion),rb=texto(b.data.ubicacion);const c=ra.localeCompare(rb,'es',{numeric:true,sensitivity:'base'});if(c)return c*dir}if(ordenActual==='autor'){const c=texto(repararTexto(a.data.autor)).localeCompare(texto(repararTexto(b.data.autor)),'es',{sensitivity:'base'});if(c)return c*dir}const c=texto(repararTexto(a.data.titulo)).localeCompare(texto(repararTexto(b.data.titulo)),'es',{numeric:true,sensitivity:'base'});return c*(ordenActual==='titulo'?dir:1)})}
 function coincideBusqueda(data,consulta){const palabras=normalizar(consulta).split(' ').filter(Boolean);if(!palabras.length)return true;const contenido=normalizar([data.titulo,data.autor,data.genero,data.ubicacion].join(' '));return palabras.every(p=>contenido.includes(p)||(!/^\d+$/.test(p)&&p.length>=5&&contenido.split(' ').some(w=>distanciaBusqueda(p,w)<=1)))}
@@ -312,17 +312,105 @@ for(const btn of document.querySelectorAll('.sort-btn'))btn.onclick=()=>{if(orde
 $('vista').addEventListener('change',render);$('por-pagina').addEventListener('change',()=>{paginaActual=1;render()});$('buscar').addEventListener('input',()=>{paginaActual=1;render()});$('v2-genero').addEventListener('change',()=>{paginaActual=1;render()});function volverCatalogo(){const modal=$('v3-detail');if(modal?.open)modal.close();v3OnlySaved=false;$('buscar').value='';$('v2-genero').value='';paginaActual=1;render();$('buscar').scrollIntoView({behavior:'smooth',block:'center'})}$('volver-catalogo').onclick=volverCatalogo;
 function actualizarSinRegistro(){const n=sinRegistro().length;$('sin-registro-estado').textContent=`${n} libro(s) sin número de registro, pendientes de asignar (las nuevas importaciones son visibles).`;const panel=$('sin-registro-lista');if(!panel.hidden){panel.replaceChildren();for(const item of sinRegistro()){const p=document.createElement('p');const b=document.createElement('button');b.className='secondary';b.textContent='Editar';b.onclick=()=>editar(item.id,item.data);p.append(document.createTextNode(`${repararTexto(item.data.titulo)||'Sin título'} — ${repararTexto(item.data.autor)||'Sin autor'} `),b);panel.append(p)}}}
 $('ver-sin-registro').onclick=()=>{const panel=$('sin-registro-lista');panel.hidden=!panel.hidden;actualizarSinRegistro()};
-const catalogCacheKey='nri-catalog-cache-v1';let catalogStop=null,catalogTimer=null;
+const catalogCacheKey='nri-catalog-cache-v1';
+const publicCatalogKey='nri-public-catalog-v1';
+let catalogStop=null,publicCatalog=null,publicLoad=null,publicPollAt=0,adminRowsReady=false;
 function aplicarCatalogo(rows){libros=rows;ordenarCatalogo();render();actualizarSinRegistro()}
-try{const cached=JSON.parse(localStorage.getItem(catalogCacheKey)||'null');if(Array.isArray(cached?.rows))aplicarCatalogo(cached.rows)}catch{}
-function conectarCatalogo(){if(catalogStop)return;catalogStop=onSnapshot(booksRef,snap=>{const rows=snap.docs.map(d=>({id:d.id,data:d.data()}));aplicarCatalogo(rows);if(!snap.metadata.fromCache)try{localStorage.setItem(catalogCacheKey,JSON.stringify({rows,time:Date.now()}));mostrarCache()}catch{};if(!isAdmin&&!snap.metadata.fromCache){catalogStop?.();catalogStop=null;clearTimeout(catalogTimer);catalogTimer=setTimeout(()=>{if(!document.hidden)conectarCatalogo()},86400000)}},e=>{catalogStop=null;if(!libros.length)$('estado').textContent='No se pudo cargar el catálogo.';else $('estado').textContent='Mostrando catálogo guardado temporalmente.';mensaje('Firebase: '+(e.code==='resource-exhausted'?'Límite gratuito alcanzado. Inténtalo más tarde.':e.message))})}
-let cacheFresh=false;try{cacheFresh=libros.length>0&&Date.now()-JSON.parse(localStorage.getItem(catalogCacheKey)||'null').time<86400000}catch{}
-if(!cacheFresh)conectarCatalogo();else catalogTimer=setTimeout(()=>{if(!document.hidden)conectarCatalogo()},86400000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!catalogStop){let fresh=false;try{fresh=Date.now()-JSON.parse(localStorage.getItem(catalogCacheKey)||'null').time<86400000}catch{}if(!fresh||isAdmin)conectarCatalogo()}});
-
-
-function mostrarCache(){try{const x=JSON.parse(localStorage.getItem(catalogCacheKey)||'null');if(x?.time)$('nri-cache-status').textContent='Última actualización: '+new Date(x.time).toLocaleString('es-ES')}catch{}}
-$('nri-refresh').onclick=()=>{if(!isAdmin)return;if(!navigator.onLine){$('nri-cache-status').textContent='Sin conexión. Se conserva el catálogo guardado.';return}if(catalogStop){catalogStop();catalogStop=null}conectarCatalogo()};
+function publicRow(x){
+ const d=x?.data,id=x?.id;
+ if(typeof id!=='string'||!id||id.includes('/')||id.length>1500||!d||typeof d.titulo!=='string'||!d.titulo.trim())return null;
+ const fields={};
+ for(const k of ['titulo','autor','genero','ubicacion','resumen'])fields[k]=k==='ubicacion'?String(d[k]??''):typeof d[k]==='string'?d[k]:'';
+ fields.portada=typeof d.portada==='string'&&/^https:\/\//i.test(d.portada)?d.portada:'';
+ fields.altaCatalogo=fechaNovedad(d);
+ return {id,data:fields};
+}
+function publicCatalogPayload(rows,time=new Date()){
+ const publicRows=rows.map(publicRow).filter(Boolean);
+ if(!publicRows.length)throw Error('No hay libros válidos para exportar.');
+ return {version:1,fecha:time.toISOString(),rows:publicRows};
+}
+function validatePublicCatalog(value){
+ if(value?.version!==1||typeof value.fecha!=='string'||!Number.isFinite(Date.parse(value.fecha))||!Array.isArray(value.rows)||!value.rows.length||value.rows.length>20000)throw Error('La copia del catálogo no es válida.');
+ const rows=value.rows.map(publicRow),ids=new Set(rows.map(x=>x?.id));
+ if(rows.some(x=>!x)||ids.size!==rows.length)throw Error('La copia contiene libros incorrectos o repetidos.');
+ return {version:1,fecha:value.fecha,rows};
+}
+function publicCatalogStatus(cached=false){
+ const x=publicCatalog;if(!x)return;
+ $('nri-cache-status').textContent=(cached?'Copia guardada del ':'Catálogo publicado el ')+new Date(x.fecha).toLocaleString('es-ES');
+}
+function applyPublicCatalog(cached=false){
+ if(isAdmin||!publicCatalog)return;
+ aplicarCatalogo(publicCatalog.rows.slice());publicCatalogStatus(cached);
+}
+async function loadPublicCatalog(){
+ if(isAdmin)return;
+ if(publicLoad)return publicLoad;
+ const request=(async()=>{
+  try{
+   const res=await fetch('./catalogo.json',{cache:'no-cache',credentials:'omit'});
+   if(!res.ok)throw Error('No está disponible la copia publicada.');
+   const doc=validatePublicCatalog(await res.json());
+   publicPollAt=Date.now();publicCatalog=doc;
+   try{localStorage.setItem(publicCatalogKey,JSON.stringify(doc))}catch{}
+   if(!isAdmin)applyPublicCatalog(!navigator.onLine);
+  }catch{
+   if(isAdmin)return;
+   if(publicCatalog)applyPublicCatalog(true);
+   else $('estado').textContent='No se pudo abrir la copia pública del catálogo. Prueba «Actualizar catálogo» cuando tengas conexión.';
+  }
+ })();
+ publicLoad=request;
+ try{await request}finally{if(publicLoad===request)publicLoad=null}
+}
+try{publicCatalog=validatePublicCatalog(JSON.parse(localStorage.getItem(publicCatalogKey)||'null'));applyPublicCatalog(true)}catch{}
+loadPublicCatalog();
+function conectarCatalogo(){
+ if(!isAdmin||catalogStop)return;
+ catalogStop=onSnapshot(booksRef,{includeMetadataChanges:true},snap=>{
+  if(!isAdmin)return;
+  const rows=snap.docs.map(d=>({id:d.id,data:d.data()}));
+  aplicarCatalogo(rows);
+  adminRowsReady=!snap.metadata.fromCache&&!snap.metadata.hasPendingWrites;
+  $('nri-public-export').disabled=!adminRowsReady||!rows.length;
+  if(adminRowsReady)try{localStorage.setItem(catalogCacheKey,JSON.stringify({rows,time:Date.now()}));mostrarCache()}catch{}
+ },e=>{
+  catalogStop=null;adminRowsReady=false;$('nri-public-export').disabled=true;
+  $('nri-cache-status').textContent='No se pudo actualizar el catálogo de administración.';
+  mensaje('Firebase: '+(e.code==='resource-exhausted'?'Límite gratuito alcanzado. Inténtalo más tarde.':e.message));
+ });
+}
+function changeCatalogRole(previous){
+ if(isAdmin){
+  if(!previous){aplicarCatalogo([]);$('nri-cache-status').textContent='Conectando con el catálogo de administración…'}
+  conectarCatalogo();return;
+ }
+ if(catalogStop){catalogStop();catalogStop=null}
+ adminRowsReady=false;$('nri-public-export').disabled=true;
+ if(previous){if(publicCatalog)applyPublicCatalog(true);else aplicarCatalogo([])}
+ if(!publicCatalog||Date.now()-publicPollAt>300000)loadPublicCatalog();
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)return;
+ if(isAdmin){if(!catalogStop)conectarCatalogo();return}
+ if(Date.now()-publicPollAt>300000)loadPublicCatalog();
+});
+function mostrarCache(){if(!isAdmin){publicCatalogStatus(!navigator.onLine);return}try{const x=JSON.parse(localStorage.getItem(catalogCacheKey)||'null');if(x?.time)$('nri-cache-status').textContent='Última actualización: '+new Date(x.time).toLocaleString('es-ES')}catch{}}
+$('nri-refresh').onclick=()=>{
+ if(!navigator.onLine){$('nri-cache-status').textContent='Sin conexión. Se conserva el catálogo guardado.';return}
+ if(isAdmin){if(catalogStop){catalogStop();catalogStop=null}adminRowsReady=false;$('nri-public-export').disabled=true;conectarCatalogo();return}
+ loadPublicCatalog();
+};
+$('nri-public-export').onclick=()=>{
+ if(!isAdmin||!adminRowsReady)return;
+ try{
+  const snapshot=publicCatalogPayload(libros);
+  const objectUrl=URL.createObjectURL(new Blob([JSON.stringify(snapshot)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=objectUrl;link.download='catalogo.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
+  $('v2-export-status').textContent=snapshot.rows.length+' fichas públicas exportadas. El catálogo no cambia hasta publicar el archivo.';
+ }catch(e){$('v2-export-status').textContent=e.message}
+};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./biblioteca-sw.js').catch(()=>{});
 $('nri-offline').onclick=async()=>{const b=$('nri-offline'),s=$('nri-cache-status');if(!('caches' in window)||!navigator.onLine){s.textContent='Necesitas conexión y un navegador compatible.';return}if(!libros.length){s.textContent='Espera a que se cargue el catálogo.';return}b.disabled=true;try{if(navigator.storage?.persist)await navigator.storage.persist().catch(()=>false);const cache=await caches.open('nri-images-v1');const urls=[...new Set(libros.map(x=>urlSegura(x.data.portada)).filter(Boolean))];let done=0,ok=0;for(let i=0;i<urls.length;i+=5){await Promise.allSettled(urls.slice(i,i+5).map(async url=>{try{const req=new Request(url,{mode:'no-cors',credentials:'omit'});if(!await cache.match(req)){const res=await fetch(req,{signal:AbortSignal.timeout(15000)});if(!res.ok&&res.type!=='opaque')throw Error();await cache.put(req,res)}ok++}catch{}finally{done++;s.textContent='Portadas guardadas: '+ok+' / '+urls.length+' · Procesadas: '+done}}))}s.textContent='Descarga terminada: '+ok+' de '+urls.length+' portadas almacenadas o recibidas. Las respuestas externas opacas no pueden verificarse.'}catch(e){s.textContent='Descarga interrumpida: '+e.message}finally{b.disabled=false}};
 mostrarCache();
@@ -398,7 +486,7 @@ $('autor-revisar').onclick=()=>{if(!isAdmin)return;nriAuthorDownloaded='';author
 $('autor-todos').onclick=()=>{if(isAdmin){for(const x of authorChanges)x.check.checked=true;nriAuthorBackupControls()}};$('autor-ninguno').onclick=()=>{if(isAdmin){for(const x of authorChanges)x.check.checked=false;nriAuthorBackupControls()}};$('autor-aplicar').onclick=async()=>{if(!isAdmin)return;const updates=nriAuthorSelection(authorChanges);const status=$('autor-progreso');if(!updates.length){status.textContent='Selecciona las correcciones que quieres guardar.';return}if(JSON.stringify(updates)!==nriAuthorDownloaded){status.textContent='Descarga primero la copia de esta selección.';nriAuthorBackupControls();return}const controls=['autor-aplicar','autor-revisar','autor-todos','autor-ninguno','autor-descargar-copia'];controls.forEach(id=>$(id).disabled=true);let n=0;try{try{localStorage.setItem('nri-author-backup-'+Date.now(),JSON.stringify(updates))}catch{}for(let i=0;i<updates.length;i+=200){const part=updates.slice(i,i+200),batch=writeBatch(db);for(const x of part)batch.update(doc(db,'libros',x.id),{autor:x.autor});status.textContent='Guardando '+n+' de '+updates.length+' libros…';await batch.commit();n+=part.length;const changed=new Map(part.map(x=>[x.id,x.autor]));for(const x of libros)if(changed.has(x.id))x.data={...x.data,autor:changed.get(x.id)};v3AuthorCache.clear();v3BioCache.clear();ordenarCatalogo();render();try{localStorage.setItem(catalogCacheKey,JSON.stringify({rows:libros,time:Date.now()}));mostrarCache()}catch{}status.textContent=n+' de '+updates.length+' libros actualizados'}$('autor-cambios').replaceChildren();authorChanges=[];nriAuthorDownloaded='';status.textContent='Completado: '+n+' libros actualizados en Firebase y en el catálogo.'}catch(e){status.textContent='Guardados '+n+' de '+updates.length+'. Error: '+e.message+'. Revisa de nuevo antes de reintentar.'}finally{controls.forEach(id=>$(id).disabled=false);nriAuthorBackupControls()}};
 
 $('v3-admin-nav').onclick=()=>{if(isAdmin){$('v3-admin-exit').click();return;}const p=$('v3-admin-access');p.hidden=!p.hidden;$('v3-admin-nav').setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden)p.scrollIntoView({block:'nearest'})};$('v3-admin-close').onclick=()=>{$('v3-admin-access').hidden=true;$('v3-admin-nav').setAttribute('aria-expanded','false')};$('v3-admin-open').onclick=()=>{if(!isAdmin)return;document.querySelector('[data-tab="catalogo"]').click();$('admin').scrollIntoView({behavior:'smooth',block:'start'})};const provider=new GoogleAuthProvider();$('login').onclick=async()=>{mensaje();try{await signInWithPopup(auth,provider)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment'].includes(e.code))await signInWithRedirect(auth,provider);else if(['auth/cancelled-popup-request','auth/popup-closed-by-user'].includes(e.code))mensaje('Acceso cancelado.');else mensaje(`Error de acceso: ${e.message}`)}};getRedirectResult(auth).catch(e=>mensaje(`Error de acceso: ${e.message}`));
-onAuthStateChanged(auth,user=>{isAdmin=!!user&&user.uid===ADMIN_UID&&user.emailVerified===true;$('nri-refresh').hidden=!isAdmin;if(isAdmin)conectarCatalogo();$('v3-admin-nav').textContent=isAdmin?'Salir de administrador':'Administrador';$('login').hidden=!!user;$('logout').hidden=!user;$('admin').hidden=!isAdmin;$('v3-admin-open').hidden=!isAdmin;$('v3-admin-status').textContent=isAdmin?'Acceso autorizado.':user?'Esta cuenta no tiene permisos de administrador.':'Identifícate con la cuenta autorizada.';$('noticias-admin').hidden=!isAdmin;if(user&&!isAdmin)mensaje('Has iniciado sesión, pero esta cuenta no tiene permisos de administrador.');else mensaje();render();actualizarSinRegistro();mostrarNoticias();if(isAdmin)cargarIntentadosNube();});$('logout').onclick=()=>signOut(auth);$('v3-admin-exit').onclick=async()=>{try{await signOut(auth);$('v3-admin-access').hidden=true;$('v3-admin-nav').setAttribute('aria-expanded','false');$('v3-admin-nav').textContent='Administrador';window.scrollTo({top:0,behavior:'smooth'})}catch(e){mensaje('No se pudo cerrar la sesión: '+e.message)}};
+onAuthStateChanged(auth,user=>{const previous=isAdmin;isAdmin=!!user&&user.uid===ADMIN_UID&&user.emailVerified===true;changeCatalogRole(previous);$('v3-admin-nav').textContent=isAdmin?'Salir de administrador':'Administrador';$('login').hidden=!!user;$('logout').hidden=!user;$('admin').hidden=!isAdmin;$('v3-admin-open').hidden=!isAdmin;$('v3-admin-status').textContent=isAdmin?'Acceso autorizado.':user?'Esta cuenta no tiene permisos de administrador.':'Identifícate con la cuenta autorizada.';$('noticias-admin').hidden=!isAdmin;if(user&&!isAdmin)mensaje('Has iniciado sesión, pero esta cuenta no tiene permisos de administrador.');else mensaje();render();actualizarSinRegistro();mostrarNoticias();if(isAdmin)cargarIntentadosNube();});$('logout').onclick=()=>signOut(auth);$('v3-admin-exit').onclick=async()=>{try{await signOut(auth);$('v3-admin-access').hidden=true;$('v3-admin-nav').setAttribute('aria-expanded','false');$('v3-admin-nav').textContent='Administrador';window.scrollTo({top:0,behavior:'smooth'})}catch(e){mensaje('No se pudo cerrar la sesión: '+e.message)}};
 function resetForm(){$('formulario').reset();$('docid').value='';$('formulario').hidden=true;$('ver-portada').hidden=true;$('portada-estado').textContent=''}
 $('nuevo').onclick=()=>{resetForm();$('formulario').hidden=false;$('titulo').focus()};$('cancelar').onclick=resetForm;
 function editar(id,data){$('docid').value=id;for(const key of ['titulo','autor','genero','ubicacion','portada','resumen'])$(key).value=data[key]||'';$('estado-ejemplar').value=estadoEjemplar(data);$('formulario').hidden=false;$('formulario').scrollIntoView({behavior:'smooth'})}

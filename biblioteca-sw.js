@@ -5,7 +5,7 @@ async function cached(req,name,networkFirst=false){const c=await caches.open(nam
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;if(r.mode==='navigate'&&u.origin===location.origin){e.respondWith(fetch(r).then(async x=>{if(x.ok){const c=await caches.open(SHELL);await c.put('./',x.clone()).catch(()=>{})}return x}).catch(()=>caches.match('./')));return}
 if(u.origin===location.origin&&['biblioteca.css','catalogo.js','tema.js'].some(asset=>u.pathname.endsWith('/'+asset))){e.respondWith(cached(r,SHELL,true));return}
 if(r.destination==='image'&&u.protocol==='https:'){e.respondWith(cached(r,IMAGES));return}
-if(u.origin===location.origin&&u.pathname.endsWith('/noticias-auto.json')){e.respondWith(cached(r,DATA,true));return}
+if(u.origin===location.origin&&(u.pathname.endsWith('/noticias-auto.json')||u.pathname.endsWith('/catalogo.json'))){e.respondWith(cached(r,DATA,true));return}
 if(['www.gstatic.com','cdn.jsdelivr.net'].includes(u.hostname)&&r.destination==='script'){e.respondWith(cached(r,SHELL));return}
 if(['openlibrary.org','es.wikipedia.org','itunes.apple.com'].includes(u.hostname)||(u.hostname==='www.googleapis.com'&&u.pathname.startsWith('/books/'))){e.respondWith(cached(r,DATA,true));}
 });
