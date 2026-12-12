@@ -107,13 +107,22 @@ body.v3-dark{background:#211a15;color:#eee2cf}body.v3-dark :is(.libro,.grid:not(
 .v3-mini .v3-rating-stars>span,.v3-dark .v3-rating-stars>span{color:#ffcb60}
 .v3-dark .v3-card-rating{color:#f5ddb1}
 </style>
+<style id="nri-catalogo-personal">
+.v3-personal-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.v3-personal-actions button[aria-pressed=true],#v3-mi-lista[aria-pressed=true]{border:2px solid currentColor;font-weight:700}
+.v3-personal-actions [role=status]{font-size:.85rem}
+.v3-similar button span{min-width:0;overflow-wrap:anywhere}
+.v3-similar button small{display:block;margin-top:3px}
+#v3-catalogo-portada[hidden],#v3-catalogo-destacados[hidden]{display:none!important}
+#tab-catalogo .toolbar #v3-mi-lista{max-width:100%;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 <div class="nri-contact-top" aria-label="Contacto de la sede social"><a href="https://www.instagram.com/nuevorecreoindustrial/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/nuevorecreoindustrial/" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://whatsapp.com/channel/0029Va8UigdLdQej9ODXOr3O" target="_blank" rel="noopener noreferrer">Canal de WhatsApp</a><a href="tel:+34987237125">Sede social · 987 237 125</a></div><header><img src="IMG-20261127-WA0000.jpg" alt="Escudo del Nuevo Recreo Industrial" style="width:110px;height:auto;display:block;margin:0 auto 15px"><h1>Biblioteca Nuevo Recreo Industrial</h1><p>Lectura · Cultura · Comunidad</p><button type="button" class="v3-theme" id="v3-theme" aria-pressed="false">Modo oscuro</button></header>
 <main>
 <nav class="tabs" aria-label="Secciones"><button type="button" data-tab="catalogo" aria-selected="true">Catálogo</button><button type="button" data-tab="noticias" aria-selected="false">Noticias</button><button type="button" data-tab="normas" aria-selected="false">Normas</button><button type="button" id="v3-admin-nav" aria-expanded="false">Administrador</button></nav><section id="v3-admin-access" class="chat-box" hidden><h2>Acceso de administrador</h2><p id="v3-admin-status" role="status">Identifícate con la cuenta autorizada.</p><button id="login" type="button">Entrar con Google</button> <button id="logout" type="button" hidden>Cerrar sesión</button> <button id="v3-admin-open" type="button" hidden>Gestionar catálogo</button> <button id="v3-admin-close" type="button" class="secondary">Cerrar</button></section>
-<section id="tab-catalogo" class="panel-tab"><section class="v3-home"><div><span class="v3-kicker">BIBLIOTECA · NUEVO RECREO INDUSTRIAL</span><h2>Tu próxima<br>gran lectura.</h2><p>Historias que descubrir, autores que conocer y una comunidad con la que compartirlos.</p><button type="button" id="v3-explore">Explorar catálogo ↓</button></div><div id="v3-feature" class="v3-feature" aria-live="polite"></div></section><section class="v3-shelf"><div class="v3-shelf-title"><h2>Descubre nuestra colección</h2><button type="button" class="secondary" id="v3-next">Ver otros libros →</button></div><div id="v3-books" class="v3-books"></div></section><div class="site-intro"><span class="site-intro-icon" aria-hidden="true">📖</span><div><strong>Descubre tu próxima lectura</strong><p>Explora nuestro catálogo, consulta las sinopsis y encuentra libros por título, autor o género.</p></div></div>
-<div class="toolbar"><input id="buscar" placeholder="Buscar título, autor, género o n.º de registro" aria-label="Buscar libros"><label class="nri-genre-filter" for="v2-genero">Género literario<select id="v2-genero" aria-label="Filtrar por género"><option value="">Todos los géneros</option></select></label><button type="button" id="volver-catalogo" class="secondary" hidden>← Volver al catálogo completo</button></div>
+<section id="tab-catalogo" class="panel-tab"><section class="v3-home" id="v3-catalogo-portada"><div><span class="v3-kicker">BIBLIOTECA · NUEVO RECREO INDUSTRIAL</span><h2>Tu próxima<br>gran lectura.</h2><p>Historias que descubrir, autores que conocer y una comunidad con la que compartirlos.</p><button type="button" id="v3-explore">Explorar catálogo ↓</button></div><div id="v3-feature" class="v3-feature" aria-live="polite"></div></section><section class="v3-shelf" id="v3-catalogo-destacados"><div class="v3-shelf-title"><h2>Descubre nuestra colección</h2><button type="button" class="secondary" id="v3-next">Ver otros libros →</button></div><div id="v3-books" class="v3-books"></div></section><div class="site-intro"><span class="site-intro-icon" aria-hidden="true">📖</span><div><strong>Descubre tu próxima lectura</strong><p>Explora nuestro catálogo, consulta las sinopsis y encuentra libros por título, autor o género.</p></div></div>
+<div class="toolbar"><input id="buscar" placeholder="Buscar título, autor, género o n.º de registro" aria-label="Buscar libros"><label class="nri-genre-filter" for="v2-genero">Género literario<select id="v2-genero" aria-label="Filtrar por género"><option value="">Todos los géneros</option></select></label><button type="button" id="v3-mi-lista" class="secondary" aria-pressed="false">Mi lista (0)</button><button type="button" id="volver-catalogo" class="secondary" hidden>← Volver al catálogo completo</button></div>
 <div class="view-controls"><button hidden type="button" id="nri-refresh" class="secondary">Actualizar catálogo</button><button type="button" id="nri-offline" class="secondary">Descargar biblioteca sin conexión</button><p id="nri-cache-status" role="status" class="small"></p></div><p id="estado" role="status">Conectando con el catálogo...</p><p id="mensaje" role="alert"></p>
 <section id="admin" hidden><div class="v3-admin-heading"><h2>Administración del catálogo</h2><button type="button" id="v3-admin-exit" class="secondary">Salir de administrador</button></div><p class="small">Solo la cuenta autorizada puede guardar cambios.</p><div class="v2-tools"><strong>Estadísticas y copia del catálogo</strong><p id="v2-stats"></p><section><h3>Normalizar autores</h3><p>Revisa y confirma cada propuesta antes de modificar el catálogo.</p><button type="button" id="autor-revisar">Analizar autores</button> <button type="button" id="autor-todos">Seleccionar todo</button> <button type="button" id="autor-ninguno">Deseleccionar todo</button> <button type="button" id="autor-aplicar" disabled>Guardar seleccionados</button><p id="autor-progreso" role="status"></p><div id="autor-cambios" style="max-height:420px;overflow:auto"></div></section><section class="import-panel"><h3>Asignar géneros automáticamente</h3><p>Consulta Google Books y Open Library, compara título y autor, y propone géneros sin inventarlos. No cambia los géneros existentes.</p><button type="button" id="genero-analizar">Buscar géneros pendientes</button> <button type="button" id="genero-todos" disabled>Seleccionar todo</button> <button type="button" id="genero-guardar" disabled>Guardar géneros seleccionados</button><p id="genero-progreso" role="status"></p><div id="genero-cambios" style="max-height:420px;overflow:auto"></div></section><button id="v2-backup">Exportar catálogo JSON</button> <button id="v2-excel">Exportar Excel</button><p id="v2-export-status" role="status"></p></div><button id="nuevo">Añadir libro</button>
 <div class="import-panel"><h3>Libros sin número de registro</h3><p class="muted">No aparecen en el catálogo público. Puedes revisar los registros sin borrar libros de Firebase.</p><p id="sin-registro-estado" role="status"></p><button id="ver-sin-registro" class="secondary">Mostrar / ocultar libros sin registro</button><div id="sin-registro-lista" class="preview" hidden></div><p id="sin-registro-progreso" class="muted" role="status"></p></div>
@@ -153,7 +162,7 @@ function sinRegistro(){return libros.filter(x=>!tieneRegistro(x.data))}
 function ordenarCatalogo(){const dir=ordenAsc?1:-1;libros.sort((a,b)=>{if(ordenActual==='registro'){if(!ordenAsc){const ta=esNovedad(a.data)?fechaNovedad(a.data):!tieneRegistro(a.data)?1:0,tb=esNovedad(b.data)?fechaNovedad(b.data):!tieneRegistro(b.data)?1:0;if(ta!==tb)return tb-ta;}const na=extraerNumeroRegistro(a.data.ubicacion),nb=extraerNumeroRegistro(b.data.ubicacion);if(na===null&&nb!==null)return 1;if(nb===null&&na!==null)return -1;if(na!==null&&nb!==null&&na!==nb)return (na-nb)*dir;const ra=texto(a.data.ubicacion),rb=texto(b.data.ubicacion);const c=ra.localeCompare(rb,'es',{numeric:true,sensitivity:'base'});if(c)return c*dir}if(ordenActual==='autor'){const c=texto(repararTexto(a.data.autor)).localeCompare(texto(repararTexto(b.data.autor)),'es',{sensitivity:'base'});if(c)return c*dir}const c=texto(repararTexto(a.data.titulo)).localeCompare(texto(repararTexto(b.data.titulo)),'es',{numeric:true,sensitivity:'base'});return c*(ordenActual==='titulo'?dir:1)})}
 function coincideBusqueda(data,consulta){const palabras=normalizar(consulta).split(' ').filter(Boolean);if(!palabras.length)return true;const contenido=normalizar([data.titulo,data.autor,data.genero,data.ubicacion].join(' '));return palabras.every(p=>contenido.includes(p)||(!/^\d+$/.test(p)&&p.length>=5&&contenido.split(' ').some(w=>distanciaBusqueda(p,w)<=1)))}
 function distanciaBusqueda(a,b){if(Math.abs(a.length-b.length)>1)return 2;let row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,row[j]+1,row[j-1]+(a[i-1]===b[j-1]?0:1));row=next}return row[b.length]}
-function filtrados(){return visibles().filter(x=>coincideBusqueda(x.data,$('buscar').value)&&(!$('v2-genero').value||String(x.data.genero||'').trim()===$('v2-genero').value))}
+function filtrados(){return visibles().filter(x=>(!v3OnlySaved||v3SavedBooks.has(x.id))&&coincideBusqueda(x.data,$('buscar').value)&&(!$('v2-genero').value||String(x.data.genero||'').trim()===$('v2-genero').value))}
 function placeholder(){const d=document.createElement('div');d.className='no-cover';d.textContent='📚';d.setAttribute('aria-label','Sin portada');return d}
 function estadoEjemplar(d){if(["prestado","disponible","desconocido"].includes(d.estadoEjemplar))return d.estadoEjemplar;if(d.disponible===false)return "prestado";if(d.disponible===true)return "disponible";return "desconocido"}
 function etiquetaEstado(d){const e=document.createElement("span"),v=estadoEjemplar(d);e.className="estado-libro estado-"+v;e.textContent=v==="prestado"?"● Prestado":v==="disponible"?"● Disponible":"● Sin confirmar";return e}
@@ -186,24 +195,29 @@ function v3QueueRating(box){
  if(!v3RatingsJobs.has(id))v3RatingsJobs.set(id,{boxes:new Set(),running:false});
  v3RatingsJobs.get(id).boxes.add(box);v3RunRatings();
 }
-async function v3ReadRatingSummary(id){
+async function v3ReadPublishedReviews(id,withComments=false){
  const project=encodeURIComponent(firebaseConfig.projectId),book=encodeURIComponent(id);
  const url=new URL(`https://firestore.googleapis.com/v1/projects/${project}/databases/(default)/documents/libros/${book}/valoraciones`);
  url.searchParams.set('pageSize','200');
- url.searchParams.append('mask.fieldPaths','estrellas');url.searchParams.append('mask.fieldPaths','estado');
- let total=0,sum=0,token;
+ for(const field of ['estrellas','estado',...(withComments?['comentario','fecha']:[])])url.searchParams.append('mask.fieldPaths',field);
+ const rows=[];let token;
  do{
   if(token)url.searchParams.set('pageToken',token);
   const response=await fetch(url,{credentials:'omit'});
-  if(!response.ok)throw Error('No se pudo leer la puntuación del libro');
+  if(!response.ok)throw Error('No se pudieron leer las valoraciones');
   const page=await response.json();
   for(const item of page.documents??[]){
-   const value=Number(item.fields?.estrellas?.integerValue);
-   if(item.fields?.estado?.stringValue==='aprobada'&&Number.isInteger(value)&&value>=1&&value<=5){total++;sum+=value}
+   const fields=item.fields,estrellas=Number(fields?.estrellas?.integerValue);
+   if(fields?.estado?.stringValue!=='aprobada'||!Number.isInteger(estrellas)||estrellas<1||estrellas>5)continue;
+   rows.push({estrellas,comentario:withComments?(fields.comentario?.stringValue||''):'',fecha:withComments?(Date.parse(fields.fecha?.timestampValue)||0):0});
   }
   token=page.nextPageToken;
  }while(token);
- return {total,media:total?sum/total:null};
+ return withComments?rows.sort((a,b)=>b.fecha-a.fecha):rows;
+}
+async function v3ReadRatingSummary(id){
+ const rows=await v3ReadPublishedReviews(id);
+ return {total:rows.length,media:rows.length?rows.reduce((s,r)=>s+r.estrellas,0)/rows.length:null};
 }
 function v3RunRatings(){
  for(const [id,job] of v3RatingsJobs){
@@ -306,10 +320,9 @@ function v3Valoraciones(modal,d){
   const g=++generation;sec.replaceChildren();add('h3','Valoraciones de los lectores');
   const user=auth.currentUser;
   try{
-   const snap=await getDocs(collection(db,'libros',id,'valoraciones'));if(g!==generation||!sec.isConnected)return;
-   const rows=snap.docs.map(x=>({id:x.id,...x.data()})).filter(x=>x.estado==='aprobada'&&Number.isInteger(x.estrellas)&&x.estrellas>=1&&x.estrellas<=5);
+   const rows=await v3ReadPublishedReviews(id,true);if(g!==generation||!sec.isConnected)return;
    const avg=rows.length?rows.reduce((a,x)=>a+x.estrellas,0)/rows.length:0;
-   add('h4',rows.length?'★ '+avg.toFixed(1).replace('.',',')+'/5 · '+rows.length+' valoraciones':'Todavía no hay valoraciones');
+   add('h4',rows.length?'★ '+avg.toFixed(1).replace('.',',')+'/5 · '+rows.length+(rows.length===1?' valoración':' valoraciones'):'Todavía no hay valoraciones');
    for(const review of rows){const item=add('article','');item.style.cssText='border-top:1px solid #b59a50;padding:12px 0';add('strong','★'.repeat(review.estrellas)+'☆'.repeat(5-review.estrellas),item);if(review.comentario)add('p',review.comentario,item).style.whiteSpace='pre-wrap';if(isAdmin)btn('Retirar valoración',async()=>{if(confirm('¿Retirar esta valoración pública?'))try{await deleteDoc(doc(db,'libros',id,'valoraciones',review.id));await draw()}catch(e){add('p','No se pudo retirar.',item)}},item)}
   }catch(e){add('p','No se pudieron cargar las opiniones publicadas.')}
   if(g!==generation||!sec.isConnected)return;
@@ -352,14 +365,94 @@ function instalarModeracionValoraciones(){
  load.onclick=refresh;
 }
 instalarModeracionValoraciones();
-function v3Detail(d){let modal=document.getElementById('v3-detail');if(!modal){modal=document.createElement('dialog');modal.id='v3-detail';modal.className='v3-dialog';document.body.append(modal)}modal.replaceChildren();const close=document.createElement('button');close.className='v3-close';close.textContent='← Volver a los resultados';close.onclick=()=>modal.close();const full=document.createElement('button');full.type='button';full.className='secondary';full.textContent='Ver catálogo completo';full.onclick=volverCatalogo;modal.append(close,full);const img=v3Image(d);if(img)modal.append(img);else{const fallback=document.createElement('div');fallback.className='v3-modal-fallback';fallback.textContent=repararTexto(d.titulo||'Sin título');modal.append(fallback)}const h=document.createElement('h2');h.textContent=repararTexto(d.titulo||'Sin título');h.id='v3-detail-title';modal.setAttribute('aria-labelledby',h.id);modal.append(h);const genre=document.createElement('p');genre.className='v3-genre-detail';genre.textContent='Género: '+(String(repararTexto(d.genero||'')).trim()||'Sin clasificar');modal.append(genre);for(const t of ['Autor: '+repararTexto(d.autor||'—'),limpiarDescripcion(d.resumen||'')||'Sin descripción disponible.']){const p=document.createElement('p');p.textContent=t;modal.append(p)}v3Valoraciones(modal,d);v3AuthorSections(modal,d);if(!modal.open)modal.showModal();modal.scrollTop=0}
+const v3SavedKey='nri-mi-lista-v1';
+let v3OnlySaved=false;
+function v3ReadSaved(){
+ try{
+  const rows=JSON.parse(localStorage.getItem(v3SavedKey)||'[]');
+  return new Set(Array.isArray(rows)?rows.filter(id=>typeof id==='string'):[]);
+ }catch{return new Set()}
+}
+let v3SavedBooks=v3ReadSaved();
+function v3SaveBook(id,save){
+ const current=v3ReadSaved();
+ if(save)current.add(id);else current.delete(id);
+ try{localStorage.setItem(v3SavedKey,JSON.stringify([...current]));v3SavedBooks=current;return true}catch{return false}
+}
+function v3PaintSavedControl(){
+ for(const id of ['v3-catalogo-portada','v3-catalogo-destacados'])if($(id))$(id).hidden=v3OnlySaved;
+ const toggle=$('v3-mi-lista');if(!toggle)return;
+ toggle.textContent=v3OnlySaved?`← Volver a todo el catálogo (${v3SavedBooks.size} guardados)`:`Mi lista (${v3SavedBooks.size})`;
+ toggle.setAttribute('aria-pressed',String(v3OnlySaved));
+}
+function v3AddSaveButton(modal,d){
+ const id=libros.find(b=>b.data===d)?.id;if(!id)return;
+ const wrap=document.createElement('div');wrap.className='v3-personal-actions';
+ const button=document.createElement('button');button.type='button';button.className='secondary';
+ const status=document.createElement('span');status.setAttribute('role','status');
+ const draw=()=>{const saved=v3SavedBooks.has(id);button.textContent=saved?'✓ Guardado en Mi lista':'＋ Quiero leerlo';button.setAttribute('aria-pressed',String(saved));};
+ button.onclick=()=>{
+  const shouldSave=!v3SavedBooks.has(id);
+  if(!v3SaveBook(id,shouldSave)){status.textContent='Este navegador no permite guardar la lista.';return}
+  status.textContent=shouldSave?'Guardado en este navegador.':'Quitado de Mi lista.';
+  draw();v3PaintSavedControl();if(v3OnlySaved)render();
+ };
+ draw();wrap.append(button,status);modal.append(wrap);
+}
+const v3SimilarStopWords=new Set('novela narrativa ficcion libro historia historias historia vida grande mundo mejor despues cuando sobre donde entre siempre edicion volumen parte primera segunda nada todo cada otros todos nuevo misma desde hasta puede mucha nunca mucho tiene hecho joven anos estas estos segun aquel aquel familia autores escrita autor obra joven libro manana relatos unos unas ante bajo hacia porque protagonista premio lector aquello quien'.split(' '));
+function v3MatchTokens(value){
+ return new Set(normalizar(value).split(' ').filter(w=>w.length>=4&&!/^\d+$/.test(w)&&!v3SimilarStopWords.has(w)));
+}
+function v3SimilarBooks(d,catalog){
+ const genre=normalizar(d.genero),genreWords=v3MatchTokens(d.genero);
+ const subjects=v3MatchTokens(String(d.titulo||'')+' '+String(d.resumen||'').slice(0,800));
+ const author=normalizar(d.autor),title=normalizar(d.titulo);
+ const generic=new Set(['otros','general','sin genero','sin clasificar','no clasificado','narrativa','ficcion','novela']);
+ const seen=new Set(),ranked=[];
+ for(const item of catalog){
+  const b=item.data,otherTitle=normalizar(b.titulo);
+  if(b===d||!otherTitle||otherTitle===title||!String(b.ubicacion??'').trim())continue;
+  const otherGenre=normalizar(b.genero),otherAuthor=normalizar(b.autor);
+  const sameGenre=genre&&genre===otherGenre&&!generic.has(genre);
+  const genreOverlap=[...v3MatchTokens(b.genero)].filter(w=>genreWords.has(w)).length;
+  const themes=[...v3MatchTokens(String(b.titulo||'')+' '+String(b.resumen||'').slice(0,800))].filter(w=>subjects.has(w)).length;
+  if(!sameGenre&&!genreOverlap&&themes<2)continue;
+  const score=(sameGenre?24:0)+Math.min(genreOverlap,3)*5+Math.min(themes,10)*3+(author&&author!==otherAuthor?4:0);
+  ranked.push({data:b,score,title:otherTitle});
+ }
+ ranked.sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title,'es'));
+ return ranked.filter(x=>{if(seen.has(x.title))return false;seen.add(x.title);return true}).slice(0,3).map(x=>x.data);
+}
+function v3AddSimilar(modal,d){
+ const matches=v3SimilarBooks(d,visibles());if(!matches.length)return;
+ const sec=document.createElement('section');sec.className='v3-author-section v3-similar';
+ const h=document.createElement('h3');h.textContent='Si te gustó este libro…';sec.append(h);
+ const group=document.createElement('div');group.className='v3-author-books';
+ for(const item of matches){
+  const b=document.createElement('button');b.type='button';b.className='v3-author-book';
+  const image=v3Image(item);if(image)b.append(image);
+  const label=document.createElement('span'),title=document.createElement('strong'),meta=document.createElement('small');
+  title.textContent=repararTexto(item.titulo)||'Sin título';
+  meta.textContent=[repararTexto(item.autor||''),repararTexto(item.genero||'')].filter(Boolean).join(' · ');
+  label.append(title,meta);b.append(label);b.onclick=()=>v3Detail(item);group.append(b);
+ }
+ sec.append(group);modal.append(sec);
+}
+$('v3-mi-lista').onclick=()=>{
+ v3OnlySaved=!v3OnlySaved;$('buscar').value='';$('v2-genero').value='';paginaActual=1;render();
+};
+window.addEventListener('storage',event=>{
+ if(event.key!==v3SavedKey&&event.key!==null)return;
+ v3SavedBooks=v3ReadSaved();v3PaintSavedControl();if(v3OnlySaved)render();
+});
+function v3Detail(d){let modal=document.getElementById('v3-detail');if(!modal){modal=document.createElement('dialog');modal.id='v3-detail';modal.className='v3-dialog';document.body.append(modal)}modal.replaceChildren();const close=document.createElement('button');close.className='v3-close';close.textContent='← Volver a los resultados';close.onclick=()=>modal.close();const full=document.createElement('button');full.type='button';full.className='secondary';full.textContent='Ver catálogo completo';full.onclick=volverCatalogo;modal.append(close,full);const img=v3Image(d);if(img)modal.append(img);else{const fallback=document.createElement('div');fallback.className='v3-modal-fallback';fallback.textContent=repararTexto(d.titulo||'Sin título');modal.append(fallback)}const h=document.createElement('h2');h.textContent=repararTexto(d.titulo||'Sin título');h.id='v3-detail-title';modal.setAttribute('aria-labelledby',h.id);modal.append(h);v3AddSaveButton(modal,d);const genre=document.createElement('p');genre.className='v3-genre-detail';genre.textContent='Género: '+(String(repararTexto(d.genero||'')).trim()||'Sin clasificar');modal.append(genre);for(const t of ['Autor: '+repararTexto(d.autor||'—'),limpiarDescripcion(d.resumen||'')||'Sin descripción disponible.']){const p=document.createElement('p');p.textContent=t;modal.append(p)}v3Valoraciones(modal,d);v3AuthorSections(modal,d);v3AddSimilar(modal,d);if(!modal.open)modal.showModal();modal.scrollTop=0}
 $('v3-explore').onclick=()=> $('buscar').scrollIntoView({behavior:'smooth',block:'center'});
 $('v3-next').onclick=()=>{v3Offset+=12;const n=libros.filter(x=>String(x.data.ubicacion??'').trim()&&typeof x.data.portada==='string'&&/^https:\/\//i.test(x.data.portada)).length;if(v3Offset>=n)v3Offset=0;v3Shelf()};
-function render(){ $('volver-catalogo').hidden=!$('buscar').value.trim()&&!$('v2-genero').value;v3Shelf();const selector=$('v2-genero');if(selector){const anterior=selector.value;const generos=[...new Set(visibles().map(x=>String(x.data.genero||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));selector.replaceChildren(new Option('Todos los géneros',''),...generos.map(g=>new Option(g,g)));selector.value=generos.includes(anterior)?anterior:''}const stats=$('v2-stats');if(stats)stats.textContent=`${libros.length} libros · ${visibles().length} visibles · ${libros.filter(x=>!x.data.portada).length} sin portada · ${libros.filter(x=>!x.data.resumen).length} sin resumen`;const filtered=filtrados();$('estado').textContent=`${filtered.length} libro(s) encontrado(s) · Orden por ${ordenActual==='registro'?'número de registro':ordenActual==='titulo'?'título':'autor'} ${ordenAsc?'↑':'↓'}.`;const pageSize=Number($('por-pagina').value),paginas=Math.max(1,Math.ceil(filtered.length/pageSize));paginaActual=Math.min(Math.max(1,paginaActual),paginas);$('libros').classList.toggle('list-view',$('vista').value==='list');v3ClearRatingBadges($('libros'));$('libros').replaceChildren();for(const {id,data} of filtered.slice((paginaActual-1)*pageSize,paginaActual*pageSize)){const card=document.createElement('article');card.className='libro';const coverButton=document.createElement('button');coverButton.type='button';coverButton.className='v3-cover-button';coverButton.setAttribute('aria-label','Ver descripción de '+repararTexto(data.titulo||'libro'));coverButton.onclick=()=>v3Detail(data);if(typeof data.portada==='string'&&/^https:\/\//i.test(data.portada)){const img=document.createElement('img');img.className='cover';img.alt=`Portada de ${repararTexto(data.titulo)||'libro'}`;img.loading='lazy';img.referrerPolicy='no-referrer';img.src=data.portada;img.onerror=()=>img.replaceWith(placeholder());coverButton.append(img)}else coverButton.append(placeholder());card.append(coverButton);const info=document.createElement('div');info.className='info';const h=document.createElement('h3');h.textContent=repararTexto(data.titulo)||'Sin título';const codigo=document.createElement('p');codigo.className='v3-registro';codigo.textContent='Código: '+(repararTexto(String(data.ubicacion??''))||'—');info.append(codigo,h,v3RatingBadge(id));if(esNovedad(data)){const n=document.createElement('span');n.className='novedad-v2';n.textContent='Novedad';info.append(n)}for(const [label,value] of [['Autor',data.autor]]){const p=document.createElement('p');p.textContent=`${label}: ${repararTexto(value)||'—'}`;info.append(p)}if(isAdmin){const actions=document.createElement('div');actions.className='actions';const edit=document.createElement('button');edit.textContent='Editar';edit.onclick=()=>editar(id,data);const del=document.createElement('button');del.className='danger';del.textContent='Eliminar';del.onclick=async()=>{if(!confirm(`¿Eliminar definitivamente "${data.titulo||'este libro'}"?`))return;try{await deleteDoc(doc(db,'libros',id));mensaje()}catch(e){mensaje(`No se pudo eliminar: ${e.message}`)}};actions.append(edit,del);info.append(actions)}card.append(info);$('libros').append(card)}renderPagination(filtered.length)}
+function render(){v3PaintSavedControl();$('volver-catalogo').hidden=!v3OnlySaved&&!$('buscar').value.trim()&&!$('v2-genero').value;v3Shelf();const selector=$('v2-genero');if(selector){const anterior=selector.value;const generos=[...new Set(visibles().map(x=>String(x.data.genero||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));selector.replaceChildren(new Option('Todos los géneros',''),...generos.map(g=>new Option(g,g)));selector.value=generos.includes(anterior)?anterior:''}const stats=$('v2-stats');if(stats)stats.textContent=`${libros.length} libros · ${visibles().length} visibles · ${libros.filter(x=>!x.data.portada).length} sin portada · ${libros.filter(x=>!x.data.resumen).length} sin resumen`;const filtered=filtrados();$('estado').textContent=v3OnlySaved&&!v3SavedBooks.size?'Todavía no has guardado ningún libro. Abre una ficha y pulsa «Quiero leerlo».':`${v3OnlySaved?'Mi lista · ':''}${filtered.length} libro(s) encontrado(s) · Orden por ${ordenActual==='registro'?'número de registro':ordenActual==='titulo'?'título':'autor'} ${ordenAsc?'↑':'↓'}.`;const pageSize=Number($('por-pagina').value),paginas=Math.max(1,Math.ceil(filtered.length/pageSize));paginaActual=Math.min(Math.max(1,paginaActual),paginas);$('libros').classList.toggle('list-view',$('vista').value==='list');v3ClearRatingBadges($('libros'));$('libros').replaceChildren();for(const {id,data} of filtered.slice((paginaActual-1)*pageSize,paginaActual*pageSize)){const card=document.createElement('article');card.className='libro';const coverButton=document.createElement('button');coverButton.type='button';coverButton.className='v3-cover-button';coverButton.setAttribute('aria-label','Ver descripción de '+repararTexto(data.titulo||'libro'));coverButton.onclick=()=>v3Detail(data);if(typeof data.portada==='string'&&/^https:\/\//i.test(data.portada)){const img=document.createElement('img');img.className='cover';img.alt=`Portada de ${repararTexto(data.titulo)||'libro'}`;img.loading='lazy';img.referrerPolicy='no-referrer';img.src=data.portada;img.onerror=()=>img.replaceWith(placeholder());coverButton.append(img)}else coverButton.append(placeholder());card.append(coverButton);const info=document.createElement('div');info.className='info';const h=document.createElement('h3');h.textContent=repararTexto(data.titulo)||'Sin título';const codigo=document.createElement('p');codigo.className='v3-registro';codigo.textContent='Código: '+(repararTexto(String(data.ubicacion??''))||'—');info.append(codigo,h,v3RatingBadge(id));if(esNovedad(data)){const n=document.createElement('span');n.className='novedad-v2';n.textContent='Novedad';info.append(n)}for(const [label,value] of [['Autor',data.autor]]){const p=document.createElement('p');p.textContent=`${label}: ${repararTexto(value)||'—'}`;info.append(p)}if(isAdmin){const actions=document.createElement('div');actions.className='actions';const edit=document.createElement('button');edit.textContent='Editar';edit.onclick=()=>editar(id,data);const del=document.createElement('button');del.className='danger';del.textContent='Eliminar';del.onclick=async()=>{if(!confirm(`¿Eliminar definitivamente "${data.titulo||'este libro'}"?`))return;try{await deleteDoc(doc(db,'libros',id));mensaje()}catch(e){mensaje(`No se pudo eliminar: ${e.message}`)}};actions.append(edit,del);info.append(actions)}card.append(info);$('libros').append(card)}renderPagination(filtered.length)}
 function renderPagination(count){const pages=Math.max(1,Math.ceil(count/Number($('por-pagina').value)));for(const id of ['paginacion-superior','paginacion-inferior']){const nav=$(id);nav.replaceChildren();const prev=document.createElement('button');prev.className='secondary';prev.textContent='← Anterior';prev.disabled=paginaActual<=1;prev.onclick=()=>irPagina(paginaActual-1);const label=document.createElement('span');label.textContent=`Página ${paginaActual} de ${pages}`;const next=document.createElement('button');next.className='secondary';next.textContent='Siguiente →';next.disabled=paginaActual>=pages;next.onclick=()=>irPagina(paginaActual+1);nav.append(prev,label,next)}}
 function irPagina(n){paginaActual=n;render();$('estado').scrollIntoView({behavior:'smooth',block:'start'})}
 for(const btn of document.querySelectorAll('.sort-btn'))btn.onclick=()=>{if(ordenActual===btn.dataset.sort)ordenAsc=!ordenAsc;else{ordenActual=btn.dataset.sort;ordenAsc=ordenActual!=='registro'}for(const b of document.querySelectorAll('.sort-btn')){const activo=b===btn;b.setAttribute('aria-pressed',String(activo));b.textContent=b.dataset.label+(activo?(ordenAsc?' ↑':' ↓'):'')}ordenarCatalogo();paginaActual=1;render()};
-$('vista').addEventListener('change',render);$('por-pagina').addEventListener('change',()=>{paginaActual=1;render()});$('buscar').addEventListener('input',()=>{paginaActual=1;render()});$('v2-genero').addEventListener('change',()=>{paginaActual=1;render()});function volverCatalogo(){const modal=$('v3-detail');if(modal?.open)modal.close();$('buscar').value='';$('v2-genero').value='';paginaActual=1;render();$('buscar').scrollIntoView({behavior:'smooth',block:'center'})}$('volver-catalogo').onclick=volverCatalogo;
+$('vista').addEventListener('change',render);$('por-pagina').addEventListener('change',()=>{paginaActual=1;render()});$('buscar').addEventListener('input',()=>{paginaActual=1;render()});$('v2-genero').addEventListener('change',()=>{paginaActual=1;render()});function volverCatalogo(){const modal=$('v3-detail');if(modal?.open)modal.close();v3OnlySaved=false;$('buscar').value='';$('v2-genero').value='';paginaActual=1;render();$('buscar').scrollIntoView({behavior:'smooth',block:'center'})}$('volver-catalogo').onclick=volverCatalogo;
 function actualizarSinRegistro(){const n=sinRegistro().length;$('sin-registro-estado').textContent=`${n} libro(s) sin número de registro, pendientes de asignar (las nuevas importaciones son visibles).`;const panel=$('sin-registro-lista');if(!panel.hidden){panel.replaceChildren();for(const item of sinRegistro()){const p=document.createElement('p');const b=document.createElement('button');b.className='secondary';b.textContent='Editar';b.onclick=()=>editar(item.id,item.data);p.append(document.createTextNode(`${repararTexto(item.data.titulo)||'Sin título'} — ${repararTexto(item.data.autor)||'Sin autor'} `),b);panel.append(p)}}}
 $('ver-sin-registro').onclick=()=>{const panel=$('sin-registro-lista');panel.hidden=!panel.hidden;actualizarSinRegistro()};
 const catalogCacheKey='nri-catalog-cache-v1';let catalogStop=null,catalogTimer=null;
