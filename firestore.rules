@@ -6,26 +6,35 @@ service cloud.firestore {
         && request.auth.uid == 'Oa6t2E7kF8ejFMbX7di6yQ2uFgF3'
         && request.auth.token.email_verified == true;
     }
-    function socioValoraciones() {
-      return request.auth != null && request.auth.token.email_verified == true
-        && exists(/databases/$(database)/documents/socios_valoraciones/$(request.auth.uid));
+    function lectorVerificado() {
+      return request.auth != null && request.auth.token.email_verified == true;
     }
-    match /socios_valoraciones/{uid} {
-      allow get: if administrador() || (request.auth != null && request.auth.uid == uid);
-      allow list, create, update, delete: if administrador();
-    }
-    match /libros/{id}/valoraciones/{uid} {
-      allow read: if administrador() || socioValoraciones();
-      allow create, update: if socioValoraciones() && request.auth.uid == uid
-        && exists(/databases/$(database)/documents/libros/$(id))
-        && request.resource.data.keys().hasOnly(['estrellas','comentario','fecha'])
-        && request.resource.data.keys().hasAll(['estrellas','comentario','fecha'])
+    function valoracionValida() {
+      return request.resource.data.keys().hasOnly(['estrellas','comentario','fecha','libroId','estado'])
+        && request.resource.data.keys().hasAll(['estrellas','comentario','fecha','libroId','estado'])
         && request.resource.data.estrellas is int
         && request.resource.data.estrellas >= 1 && request.resource.data.estrellas <= 5
         && request.resource.data.comentario is string
-        && request.resource.data.comentario.size() <= 1000
+        && request.resource.data.comentario.size() <= 240
+        && request.resource.data.comentario.matches('^[^\\r\\n]*(\\n[^\\r\\n]*){0,2}$')
+        && request.resource.data.libroId is string
+        && exists(/databases/$(database)/documents/libros/$(request.resource.data.libroId));
+    }
+    match /valoraciones_pendientes/{id} {
+      allow get: if administrador() || (lectorVerificado() && id == resource.data.libroId + '_' + request.auth.uid);
+      allow list: if administrador();
+      allow create, update: if lectorVerificado() && valoracionValida()
+        && id == request.resource.data.libroId + '_' + request.auth.uid
+        && request.resource.data.estado == 'pendiente'
         && request.resource.data.fecha == request.time;
-      allow delete: if administrador() || (socioValoraciones() && request.auth.uid == uid);
+      allow delete: if administrador();
+    }
+    match /libros/{libroId}/valoraciones/{uid} {
+      allow read: if true;
+      allow create, update: if administrador() && valoracionValida()
+        && request.resource.data.libroId == libroId
+        && request.resource.data.estado == 'aprobada';
+      allow delete: if administrador();
     }
     match /libros/{id} {
       allow read: if true;
