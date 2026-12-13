@@ -1,12 +1,6 @@
 {
-  "actualizado": "2026-12-12T23:02+00:00",
+  "actualizado": "2026-12-13T22:48+00:00",
   "noticias": [
-    {
-      "titulo": "Fernando Martínez López gana por segunda vez el Premio de Novela Felipe Trigo - La Razón",
-      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOS29FNGxqX2NibTJ1NWVPYjhvX2FZQzZsc3Y1dVZFTmVreHRXNlFJT2QxZE1GQ3lCVzBlMDJHUUFwUTNTUDRZYzU0Vm1VRWhtVDRBTUtDTUhlVUxHMjVXZXRnenN2QmpvZ0NKdWlqUzZCYWQtVGJzS3ExLUZpTEItVDhDRW4wLXlOTVZUS2RzUzNYb21ESnZ3VVE3bHE2RHhicEZ6RXY1YVE3bVdWYmlhRUFySy1ZZzdfemFuZHozSnh5dlJ0VmZoaHU1SFhrcGJUQlBmZ3FnZHpaaGJxWllURWM0bWNLZV8xNFHSAf4BQVVfeXFMT2FSTENjb3drb0tURzJTSDI2V29KdkdySGlNd29FNHJ0MTFxalZyMFlLOVJVQy1vNVBkbVF2TXVPM0RwUE1VOWZWa1dUbTRkdjBWYXRIZ2lDLTlUeTNFa3RrUm1kMExuRHlIOFNHVkFrQl9Fck9ndlVqSm9uaUh6U1d3NDJHTTBHRkN4dXBPN3B2QUpnTjRlYjl6LXFXTUxwU29sVzlTd0lCUzdXUG9UM0xYUWRFOEhac0h2Ukc0OElDQlZhb2txLWpPMzVBcEp6anNSTFRaRVREdDNZcktILUQtaGxNRGM0dUdCUXJfOGxwVUh5ejZtc2E0WWU0YWc?oc=5",
-      "fuente": "La Razón",
-      "fecha": "2026-11-27"
-    },
     {
       "titulo": "Los mejores libros de novela negra de 2026: los nuevos libros de Javier Castillo, John Grisham, Jo Nesbø... - Esquire",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPbUZGcUs2ZDhhQWE4bU0zRldVMFM1QVU1N0JYQ2ZLOVhUNEpOWG1XX0tUdWlNWHlEVlZOdEg2eDh6RElKbHdCZHRnMzQxRWJqZnZOMmZ0b1JyalNNYUpLdEpDNjh4X1JUb201UmFYQ1ZmTzFfY3I5cVBqTDA4WXoydXlOTUp4dk80Slpn?oc=5",
@@ -92,22 +86,28 @@
       "fecha": "2026-09-26"
     },
     {
-      "titulo": "Almoradí: Presentaciones y firma de libros por una treintena de autores en la X Feria de Autores y Autoras de Almoradí y Vega Baja de las fiestas del Cristo de las Campanas - Todo ",
-      "url": "https://news.google.com/rss/articles/CBMi1wJBVV95cUxQWlpYZ3U0TWNCVk9pOVZrOVhwX0NMSkZlNFBkZ1R3akYtREY3RU05MkU5dzllSXlYVWUtWUZDOWlVSVdTR1pPNUQybjlCMGV1dVRCNHA0Z1BsaDB4T3ZjZXhxTS02SGJDeWFsS1hNQ0V0R3hyTEJwUURESVdoa2oxc3ZDMlVCV0ZBdTlkZUZONEY0am9yTmpKOGRpMVYzRm9kbXFTN0lOVENpQWw4UHRWbjFUNER2WnpFVGg3TmpzcGY4TklKZUwxYlNKZ2hQNlpQcnJVZkNrZXZfSDdQclVKekk2R2RqbC1VdHpKcWhPZHMxd05CYVgxbWNzb1BDSGZQdFVjclFOVEN4cHc2d25JT0VueC1PNDMxd0FIcTBaNHBqMmtncTFSMUo2TktweE14NnJwZFFFWUZlWmVGTS1DVWVmZjBWSE5uZk9neHBtU3QwWXNHTTRF?oc=5",
-      "fuente": "Todo Cultura Vega Baja",
-      "fecha": "2026-09-26"
-    },
-    {
       "titulo": "Martín Caparrós abre la Feria del Libro: \"Es un espacio donde, pese a todo, todavía se dicen cosas\" - Infobae",
       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQWEVVSEdUcDd0QXFzVmtYMnhNWUlwekdUUm1DaTJ2bVpDVkZrRVRFMnJzSTkwQVRibU5NZjlaSUpGMTM2OXVmU2VDTWNDWWxZbzc0VkxNYWdPZS1ObFVnSDhLQmYyN0dOcXJkcTBUN29WOUVPQnF6UlMxZXdnYTBWMldmOUdNVE0wZzlFRGtxYTg5Szhvc3JqZGxNR1lydTlHYmxOdzc2amdrS2M1amxCMzNlOVctVE54MEJxclVzRW84Q1lRSTcxYXdjdU5DU0dib2p1cdIB7wFBVV95cUxNVXhnSEEyZnFWT3NZM0JDRzhEcmNNWmhKcUE0M3NqZHJVbFd6OWx1VGhRY3lMVzVRMGxOQ0ZGOEFORzFoZVd3VE9mLTItTGIzUU9Ob3FnNHdsQmotMG85czl1NEg0bk92QURLSlZSQnhJSlRmVU5BLW1pdzhNY2dhQkh2eFlxTVJ5RU9yODlVN1hCbE9nRmtSQUV0QUt4NXdpcWUwelJfMVZ3b0Y0dkVCQ2Y0SjFGdTdUX2h4VWVZY3c0ak1CRVdDeU52dEQyX1JZZ0FYU3JYdmY0Ri1WU2lDUVBjSHBIYWtIb0J0YzNsZw?oc=5",
       "fuente": "Infobae",
       "fecha": "2026-09-24"
     },
     {
-      "titulo": "Albatera, evento cultural: Apertura de la IV Feria del Libro, organizada por la Concejalía de Cultura - Todo Cultura Vega Baja",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNS214NHlTQWhPTjVxQTdJZm11ODFUWlRyVUdPVHRvS3Zqa3dCbFRhRF9SUGhVMDdyVTFhd2lmMUtMcHZuSS1RZ1I4LWxXaUVvcFVYOUpzVVF0dGdhdkhkUGJZdEk2b1pUMHA5blM0SWI2cnF1NV9iUjlSUnk3c29HWGhlNW1mNzJfY3YwdmFOUEF5UkZCZllOQUsyWUJjZ3kxSFlDTl92VGlXNTdaY2MyaTVBemtrVkJ5aG1HMjRsNVR2N2dOa2FJbkY3NnBWeFFRV0dyWmZ1RQ?oc=5",
+      "titulo": "Albatera, evento cultural: Presentación del libro 'La prometida' con la autora Nieves Herrero - Todo Cultura Vega Baja",
+      "url": "https://news.google.com/rss/articles/CBMiugJBVV95cUxQTEhiSFRsRGNBc29KQzhwaUFqelNhVGlDYmNKYmlUNW1yRFFKeTVwVlJLTkVhaWhCQjZIa3ZodHJreWctbUpkUjlRbWwwYy0xdVJCVXVNRm1ubF9peVRvSVRZUjNLZEFnS1gyOU80d2otOTdScTg3OWZfSGlBNkV6WHp1ZlhWWndYSHFJd3RjLXlQbHFwWWFqRXBTMzNFU2dNVTlZdWtNTGhIY3doUE5vSFlCMkJHa1IzSEtiTEdkUkppcXJZODVSaDRndlRRMGlyWjljVVNnNDBaQlZRa0VvcWozYkg0QnQxdFNtZ2VqNFVtNzN1alN5QW5xZGRlc0FPSXF1aXdBVUdqMzNENWVJNEYxZTdTRkViMExKZnBVeFRhXzIzSGh3em9keXpTcmxzWXZ5RmZqdXdZdw?oc=5",
       "fuente": "Todo Cultura Vega Baja",
       "fecha": "2026-09-18"
+    },
+    {
+      "titulo": "El escritor Máximo Huerta inaugura este viernes la Feria del Libro de Albatera - Todo Cultura Vega Baja",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxONjhSQTNIcGVZRWw1dzhHRE9rd01KbGtGQkxaN2tyeVNjOTUxcXFaYW5IOTVMN281bVY4UndhQTZTWG5kYWZwY3hMeWM4Q3Q0dkJTYy1tSmQxSjZRNnNmQ2ZGREJJbk1KYXFKV2VvNEpjekExcUI5OFQyeENJY1hEMmsyNDhRQkh2cnJScGtoVGM0akZXcFNsdjhleXdRaHdVMDF6NmJEeGxOaE91UEQ4?oc=5",
+      "fuente": "Todo Cultura Vega Baja",
+      "fecha": "2026-09-17"
+    },
+    {
+      "titulo": "Albatera, evento cultural: Presentaciones y firma de libros de una veintena de escritores - Todo Cultura Vega Baja",
+      "url": "https://news.google.com/rss/articles/CBMitwJBVV95cUxNd2VKVVkyVm1pamNxRW5WS3NYMTl4U2pzX2E5RGtsdUdYRUhFNkJlN0l1X0hzLUFocjVyNXd2dXhlWTVENTE2bmxoY25Bbk9tb0tQa20yOVlrMlBONWljWUh0Zm8tOVJtVWEyVDg4a1NkWnJEZW5pUkRncHBubF83OVlna3pnOXJaSWJiQVgwRnlHWUFtbldjMjZ1TXdUZFItdm04WnQtc0R5aHYzR0lCdHozWmtITU1oUm54VXl3QjJUTUt0Z0J3Wl9iVzJLWHpmTkNmUEx6QkJFbjFnZjNiWFdLSEV3cjlxaFlkU25uTzJrY1J4bmJVY3BpLWN6YXVqZ0xvWW12bTF5Q0h2RUViZTNGbFVkQmdCVFQxbWswcjFWX05iY01xVG00MnVHZzJlcWd0ZFRoZw?oc=5",
+      "fuente": "Todo Cultura Vega Baja",
+      "fecha": "2026-09-15"
     }
   ]
 }
