@@ -322,7 +322,6 @@ function publicRow(x){
  const fields={};
  for(const k of ['titulo','autor','genero','ubicacion','resumen'])fields[k]=k==='ubicacion'?String(d[k]??''):typeof d[k]==='string'?d[k]:'';
  fields.portada=typeof d.portada==='string'&&/^https:\/\//i.test(d.portada)?d.portada:'';
- fields.altaCatalogo=fechaNovedad(d);
  return {id,data:fields};
 }
 function publicCatalogPayload(rows,time=new Date()){
