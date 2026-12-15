@@ -12,19 +12,32 @@ function repararTexto(valor){if(typeof valor!=='string'||!/[ÃÂð][\x80-\xbf¡-
 const normalizar=s=>String(repararTexto(String(s??''))).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 const normalizarClave=x=>normalizar(x).replace(/\s/g,'');
 const texto=x=>String(x??'').trim();
-function extraerNumeroRegistro(v){const s=texto(repararTexto(String(v??'')));const m=s.match(/\d+/);return m?Number(m[0]):null}
+function numerosRegistro(v){
+ const s=texto(repararTexto(String(v??''))).replace(/(\d)\.(?=\d{3}\b)/g,'$1');
+ const ns=(s.match(/\d+/g)||[]).map(Number);
+ if(ns.length===2&&/\d\s*(?:-|A)\s*\d/i.test(s)&&ns[1]-ns[0]>1&&ns[1]-ns[0]<50)return Array.from({length:ns[1]-ns[0]+1},(_,i)=>ns[0]+i);
+ return ns
+}
+function extraerNumeroRegistro(v){return numerosRegistro(v)[0]??null}
 function tieneRegistro(data){return extraerNumeroRegistro(data.ubicacion)!==null}
 function fechaNovedad(d){const t=d.altaCatalogo;return Number.isFinite(t)?t:(t?.toMillis?.()||0)}function esNovedad(d){const t=fechaNovedad(d);return t>0&&Date.now()-t<30*86400000}function visibles(){return libros}
 function sinRegistro(){return libros.filter(x=>!tieneRegistro(x.data))}
 function ordenarCatalogo(){const dir=ordenAsc?1:-1;libros.sort((a,b)=>{if(ordenActual==='registro'){if(!ordenAsc){const ta=esNovedad(a.data)?fechaNovedad(a.data):!tieneRegistro(a.data)?1:0,tb=esNovedad(b.data)?fechaNovedad(b.data):!tieneRegistro(b.data)?1:0;if(ta!==tb)return tb-ta;}const na=extraerNumeroRegistro(a.data.ubicacion),nb=extraerNumeroRegistro(b.data.ubicacion);if(na===null&&nb!==null)return 1;if(nb===null&&na!==null)return -1;if(na!==null&&nb!==null&&na!==nb)return (na-nb)*dir;const ra=texto(a.data.ubicacion),rb=texto(b.data.ubicacion);const c=ra.localeCompare(rb,'es',{numeric:true,sensitivity:'base'});if(c)return c*dir}if(ordenActual==='autor'){const c=texto(repararTexto(a.data.autor)).localeCompare(texto(repararTexto(b.data.autor)),'es',{sensitivity:'base'});if(c)return c*dir}const c=texto(repararTexto(a.data.titulo)).localeCompare(texto(repararTexto(b.data.titulo)),'es',{numeric:true,sensitivity:'base'});return c*(ordenActual==='titulo'?dir:1)})}
-function coincideBusqueda(data,consulta){const palabras=normalizar(consulta).split(' ').filter(Boolean);if(!palabras.length)return true;const contenido=normalizar([data.titulo,data.autor,data.genero,data.ubicacion].join(' '));return palabras.every(p=>contenido.includes(p)||(!/^\d+$/.test(p)&&p.length>=5&&contenido.split(' ').some(w=>distanciaBusqueda(p,w)<=1)))}
+function coincideBusqueda(data,consulta){
+ const normalize=value=>normalizar(String(value).replace(/(\d)\.(?=\d{3}\b)/g,'$1'));
+ const q=normalize(consulta);
+ if(!q)return true;
+ if(/^\d+$/.test(q))return numerosRegistro(data.ubicacion).includes(Number(q))||normalize(data.titulo).split(' ').includes(q);
+ const contenido=normalize([data.titulo,data.autor,data.genero,data.ubicacion].join(' '));
+ return q.split(' ').every(p=>contenido.includes(p)||(!/^\d+$/.test(p)&&p.length>=5&&contenido.split(' ').some(w=>distanciaBusqueda(p,w)<=1)))
+}
 function distanciaBusqueda(a,b){if(Math.abs(a.length-b.length)>1)return 2;let row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,row[j]+1,row[j-1]+(a[i-1]===b[j-1]?0:1));row=next}return row[b.length]}
 function filtrados(){return visibles().filter(x=>(!v3OnlySaved||v3SavedBooks.has(x.id))&&coincideBusqueda(x.data,$('buscar').value)&&(!$('v2-genero').value||String(x.data.genero||'').trim()===$('v2-genero').value))}
-function placeholder(){const d=document.createElement('div');d.className='no-cover';d.textContent='📚';d.setAttribute('aria-label','Sin portada');return d}
+
 function estadoEjemplar(d){if(["prestado","disponible","desconocido"].includes(d.estadoEjemplar))return d.estadoEjemplar;if(d.disponible===false)return "prestado";if(d.disponible===true)return "disponible";return "desconocido"}
 function etiquetaEstado(d){const e=document.createElement("span"),v=estadoEjemplar(d);e.className="estado-libro estado-"+v;e.textContent=v==="prestado"?"● Prestado":v==="disponible"?"● Disponible":"● Sin confirmar";return e}
 
-let v3Offset=0;
+
 function v3Image(d){if(typeof d.portada!=='string'||!/^https:\/\//i.test(d.portada))return null;const img=document.createElement('img');img.src=d.portada;img.alt='Portada de '+repararTexto(d.titulo||'');img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();return img}
 const v3RatingsCache=new Map(),v3RatingsJobs=new Map(),v3RatingsTargets=new WeakMap();
 let v3RatingsBusy=0;
@@ -98,9 +111,6 @@ function v3ClearRatingBadges(root){
  if(v3RatingsObserver)for(const box of root.querySelectorAll('.v3-card-rating'))v3RatingsObserver.unobserve(box);
 }
 
-function v3Shelf(){const shelf=$('v3-books'),hero=$('v3-feature');if(!shelf||!hero)return;const items=libros.filter(x=>String(x.data.ubicacion??'').trim()&&typeof x.data.portada==='string'&&/^https:\/\//i.test(x.data.portada)).slice().sort((a,b)=>(Number(b.data.ubicacion)||0)-(Number(a.data.ubicacion)||0));v3ClearRatingBadges(shelf);shelf.replaceChildren();hero.replaceChildren();const selected=items.slice(v3Offset,v3Offset+12);for(const {id,data:d} of selected){const b=document.createElement('button');b.type='button';b.className='v3-mini';const img=v3Image(d);if(img)b.append(img);const t=document.createElement('strong');t.textContent=repararTexto(d.titulo||'Sin título');const a=document.createElement('small');a.textContent=repararTexto(d.autor||'');const code=document.createElement('small');code.className='v3-registro';code.textContent='Código: '+String(d.ubicacion??'—');b.append(code,t,a,v3RatingBadge(id));b.onclick=()=>v3Detail(d);shelf.append(b)}for(const {data:d} of selected.slice(0,3)){const img=v3Image(d);if(img)hero.append(img)}if(!selected.length)shelf.textContent='No hay portadas disponibles para esta selección.'}
-
-
 const v3AuthorCache=new Map();let v3DetailVersion=0;
 function v3AuthorKey(a){return normalizar(limpiarAutor(a)).split(' ').filter(Boolean).sort().join(' ')}
 async function v3AuthorInfo(author){
@@ -127,8 +137,6 @@ async function v3EnrichBibliography(author,info,local){
  for(let i=0;i<missing.length;i+=3){await Promise.allSettled(missing.slice(i,i+3).map(async b=>{const q='intitle:'+b.title+' inauthor:'+limpiarAutor(author);const d=await pedirJSON('https://www.googleapis.com/books/v1/volumes?langRestrict=es&maxResults=20&q='+encodeURIComponent(q));const matches=(d?.items||[]).map(x=>x.volumeInfo||{}).filter(v=>v.language==='es'&&v3BibKey(v.title)===v3BibKey(b.title)&&puntuacionLibro(b.title,author,v.title,v.authors,'')>=88);const years=matches.map(v=>Number(String(v.publishedDate||'').slice(0,4))).filter(y=>y>=1000&&y<=new Date().getFullYear());if(!b.year&&years.length)b.year=Math.min(...years);if(!b.cover){const v=matches.find(x=>x.imageLinks?.thumbnail);if(v)b.cover=urlSegura(v.imageLinks.thumbnail)}}))}
  return {...info,books:[...map.values()],verified:verified.length>0}
 }
-
-
 
 const v3BioCache=new Map();
 async function v3Biography(author,target,version){
@@ -237,10 +245,10 @@ function v3SaveBook(id,save){
  try{localStorage.setItem(v3SavedKey,JSON.stringify([...current]));v3SavedBooks=current;return true}catch{return false}
 }
 function v3PaintSavedControl(){
- for(const id of ['v3-catalogo-portada','v3-catalogo-destacados'])if($(id))$(id).hidden=v3OnlySaved;
- const toggle=$('v3-mi-lista');if(!toggle)return;
- toggle.textContent=v3OnlySaved?`← Volver a todo el catálogo (${v3SavedBooks.size} guardados)`:`Mi lista (${v3SavedBooks.size})`;
- toggle.setAttribute('aria-pressed',String(v3OnlySaved));
+ $('rnumber').textContent=v3SavedBooks.size?String(v3SavedBooks.size):'';
+ for(const mark of document.querySelectorAll('[data-saved-id]'))mark.hidden=!v3SavedBooks.has(mark.dataset.savedId);
+
+
 }
 function v3AddSaveButton(modal,d){
  const id=libros.find(b=>b.data===d)?.id;if(!id)return;
@@ -295,27 +303,127 @@ function v3AddSimilar(modal,d){
  }
  sec.append(group);modal.append(sec);
 }
-$('v3-mi-lista').onclick=()=>{
- v3OnlySaved=!v3OnlySaved;$('buscar').value='';$('v2-genero').value='';paginaActual=1;render();
-};
+
 window.addEventListener('storage',event=>{
  if(event.key!==v3SavedKey&&event.key!==null)return;
  v3SavedBooks=v3ReadSaved();v3PaintSavedControl();if(v3OnlySaved)render();
 });
-function v3Detail(d){let modal=document.getElementById('v3-detail');if(!modal){modal=document.createElement('dialog');modal.id='v3-detail';modal.className='v3-dialog';document.body.append(modal)}modal.replaceChildren();const close=document.createElement('button');close.className='v3-close';close.textContent='← Volver a los resultados';close.onclick=()=>modal.close();const full=document.createElement('button');full.type='button';full.className='secondary';full.textContent='Ver catálogo completo';full.onclick=volverCatalogo;modal.append(close,full);const img=v3Image(d);if(img)modal.append(img);else{const fallback=document.createElement('div');fallback.className='v3-modal-fallback';fallback.textContent=repararTexto(d.titulo||'Sin título');modal.append(fallback)}const h=document.createElement('h2');h.textContent=repararTexto(d.titulo||'Sin título');h.id='v3-detail-title';modal.setAttribute('aria-labelledby',h.id);modal.append(h);v3AddSaveButton(modal,d);const genre=document.createElement('p');genre.className='v3-genre-detail';genre.textContent='Género: '+(String(repararTexto(d.genero||'')).trim()||'Sin clasificar');modal.append(genre);for(const t of ['Autor: '+repararTexto(d.autor||'—'),limpiarDescripcion(d.resumen||'')||'Sin descripción disponible.']){const p=document.createElement('p');p.textContent=t;modal.append(p)}v3Valoraciones(modal,d);v3AuthorSections(modal,d);v3AddSimilar(modal,d);if(!modal.open)modal.showModal();modal.scrollTop=0}
-$('v3-explore').onclick=()=> $('buscar').scrollIntoView({behavior:'smooth',block:'center'});
-$('v3-next').onclick=()=>{v3Offset+=12;const n=libros.filter(x=>String(x.data.ubicacion??'').trim()&&typeof x.data.portada==='string'&&/^https:\/\//i.test(x.data.portada)).length;if(v3Offset>=n)v3Offset=0;v3Shelf()};
-function render(){v3PaintSavedControl();$('volver-catalogo').hidden=!v3OnlySaved&&!$('buscar').value.trim()&&!$('v2-genero').value;v3Shelf();const selector=$('v2-genero');if(selector){const anterior=selector.value;const generos=[...new Set(visibles().map(x=>String(x.data.genero||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));selector.replaceChildren(new Option('Todos los géneros',''),...generos.map(g=>new Option(g,g)));selector.value=generos.includes(anterior)?anterior:''}const stats=$('v2-stats');if(stats)stats.textContent=`${libros.length} libros · ${visibles().length} visibles · ${libros.filter(x=>!x.data.portada).length} sin portada · ${libros.filter(x=>!x.data.resumen).length} sin resumen`;const filtered=filtrados();$('estado').textContent=v3OnlySaved&&!v3SavedBooks.size?'Todavía no has guardado ningún libro. Abre una ficha y pulsa «Quiero leerlo».':`${v3OnlySaved?'Mi lista · ':''}${filtered.length} libro(s) encontrado(s) · Orden por ${ordenActual==='registro'?'número de registro':ordenActual==='titulo'?'título':'autor'} ${ordenAsc?'↑':'↓'}.`;const pageSize=Number($('por-pagina').value),paginas=Math.max(1,Math.ceil(filtered.length/pageSize));paginaActual=Math.min(Math.max(1,paginaActual),paginas);$('libros').classList.toggle('list-view',$('vista').value==='list');v3ClearRatingBadges($('libros'));$('libros').replaceChildren();for(const {id,data} of filtered.slice((paginaActual-1)*pageSize,paginaActual*pageSize)){const card=document.createElement('article');card.className='libro';const coverButton=document.createElement('button');coverButton.type='button';coverButton.className='v3-cover-button';coverButton.setAttribute('aria-label','Ver descripción de '+repararTexto(data.titulo||'libro'));coverButton.onclick=()=>v3Detail(data);if(typeof data.portada==='string'&&/^https:\/\//i.test(data.portada)){const img=document.createElement('img');img.className='cover';img.alt=`Portada de ${repararTexto(data.titulo)||'libro'}`;img.loading='lazy';img.referrerPolicy='no-referrer';img.src=data.portada;img.onerror=()=>img.replaceWith(placeholder());coverButton.append(img)}else coverButton.append(placeholder());card.append(coverButton);const info=document.createElement('div');info.className='info';const h=document.createElement('h3');h.textContent=repararTexto(data.titulo)||'Sin título';const codigo=document.createElement('p');codigo.className='v3-registro';codigo.textContent='Código: '+(repararTexto(String(data.ubicacion??''))||'—');info.append(codigo,h,v3RatingBadge(id));if(esNovedad(data)){const n=document.createElement('span');n.className='novedad-v2';n.textContent='Novedad';info.append(n)}for(const [label,value] of [['Autor',data.autor]]){const p=document.createElement('p');p.textContent=`${label}: ${repararTexto(value)||'—'}`;info.append(p)}if(isAdmin){const actions=document.createElement('div');actions.className='actions';const edit=document.createElement('button');edit.textContent='Editar';edit.onclick=()=>editar(id,data);const del=document.createElement('button');del.className='danger';del.textContent='Eliminar';del.onclick=async()=>{if(!confirm(`¿Eliminar definitivamente "${data.titulo||'este libro'}"?`))return;try{await deleteDoc(doc(db,'libros',id));mensaje()}catch(e){mensaje(`No se pudo eliminar: ${e.message}`)}};actions.append(edit,del);info.append(actions)}card.append(info);$('libros').append(card)}renderPagination(filtered.length)}
-function renderPagination(count){const pages=Math.max(1,Math.ceil(count/Number($('por-pagina').value)));for(const id of ['paginacion-superior','paginacion-inferior']){const nav=$(id);nav.replaceChildren();const prev=document.createElement('button');prev.className='secondary';prev.textContent='← Anterior';prev.disabled=paginaActual<=1;prev.onclick=()=>irPagina(paginaActual-1);const label=document.createElement('span');label.textContent=`Página ${paginaActual} de ${pages}`;const next=document.createElement('button');next.className='secondary';next.textContent='Siguiente →';next.disabled=paginaActual>=pages;next.onclick=()=>irPagina(paginaActual+1);nav.append(prev,label,next)}}
-function irPagina(n){paginaActual=n;render();$('estado').scrollIntoView({behavior:'smooth',block:'start'})}
-for(const btn of document.querySelectorAll('.sort-btn'))btn.onclick=()=>{if(ordenActual===btn.dataset.sort)ordenAsc=!ordenAsc;else{ordenActual=btn.dataset.sort;ordenAsc=ordenActual!=='registro'}for(const b of document.querySelectorAll('.sort-btn')){const activo=b===btn;b.setAttribute('aria-pressed',String(activo));b.textContent=b.dataset.label+(activo?(ordenAsc?' ↑':' ↓'):'')}ordenarCatalogo();paginaActual=1;render()};
-$('vista').addEventListener('change',render);$('por-pagina').addEventListener('change',()=>{paginaActual=1;render()});$('buscar').addEventListener('input',()=>{paginaActual=1;render()});$('v2-genero').addEventListener('change',()=>{paginaActual=1;render()});function volverCatalogo(){const modal=$('v3-detail');if(modal?.open)modal.close();v3OnlySaved=false;$('buscar').value='';$('v2-genero').value='';paginaActual=1;render();$('buscar').scrollIntoView({behavior:'smooth',block:'center'})}$('volver-catalogo').onclick=volverCatalogo;
+function v3Detail(d){let modal=document.getElementById('v3-detail');if(!modal){modal=document.createElement('dialog');modal.id='v3-detail';modal.className='v3-dialog';document.body.append(modal)}modal.replaceChildren();const close=document.createElement('button');close.className='v3-close';close.textContent='← Volver a los resultados';close.onclick=()=>modal.close();const full=document.createElement('button');full.type='button';full.className='secondary';full.textContent='Ver catálogo completo';full.onclick=volverCatalogo;const tools=element('div','detail-top');tools.append(close,full);modal.append(tools);modal.append(cubierta(d,(extraerNumeroRegistro(d.ubicacion)||0)%7),element('p','reg','N.º de registro '+(d.ubicacion||'—')));const h=document.createElement('h2');h.textContent=repararTexto(d.titulo||'Sin título');h.id='v3-detail-title';modal.setAttribute('aria-labelledby',h.id);modal.append(h);v3AddSaveButton(modal,d);const genre=document.createElement('p');genre.className='v3-genre-detail';genre.textContent='Género: '+(String(repararTexto(d.genero||'')).trim()||'Sin clasificar');if(String(d.genero||'').trim())modal.append(genre);for(const t of ['Autor: '+repararTexto(d.autor||'—'),limpiarDescripcion(d.resumen||'')||'Sin descripción disponible.']){const p=document.createElement('p');p.textContent=t;modal.append(p)}v3Valoraciones(modal,d);v3AuthorSections(modal,d);v3AddSimilar(modal,d);if(!modal.open)modal.showModal();modal.scrollTop=0;close.focus({preventScroll:true})}
+const cloth=['#78233c','#1d4b46','#203965','#984628','#42314f','#28516a','#69542a'];
+function element(tag,cls='',str=''){
+ const e=document.createElement(tag);e.className=cls;e.textContent=str;return e
+}
+function cubierta(data,index){
+ const frame=element('span','cubierta');
+ frame.setAttribute('aria-hidden','true');
+ const design=element('span','binding');
+ const title=repararTexto(data.titulo||'Sin título'),author=repararTexto(data.autor||'');
+ design.style.setProperty('--cloth',cloth[index%cloth.length]);
+ design.append(element('span','press','N R I'),
+  element('b',title.length>36?'tiny':title.length>20?'long':'',title),
+  element('span','motif',['✦','❧','☾','❦','✧','☼','✥'][index%7]),
+  element('span','credit',author.length>30?'Biblioteca':author));
+ frame.append(design);
+ const img=v3Image(data);
+ if(img){
+  img.className='cover';img.alt='';
+  img.onload=()=>{if(img.naturalWidth<5){img.remove();return}design.hidden=true;img.classList.add('ready')};
+  frame.append(img)
+ }
+ return frame
+}
+function tarjeta({id,data},i){
+ const card=element('article','libro'),button=element('button','book');
+ button.type='button';button.onclick=()=>v3Detail(data);
+ const info=element('span','caption');
+ info.append(element('span','reg','Registro '+(repararTexto(String(data.ubicacion??''))||'—')),
+   element('span','title',repararTexto(data.titulo)||'Sin título'),
+   element('span','author',repararTexto(data.autor)||'—'));
+ if(esNovedad(data))info.append(element('span','novedad-v2','Novedad'));
+ info.append(v3RatingBadge(id));
+ button.append(cubierta(data,i),info);
+ const mark=element('span','mark');mark.dataset.savedId=id;mark.hidden=!v3SavedBooks.has(id);
+ mark.setAttribute('aria-label','En mi lista');button.append(mark);card.append(button);
+ if(isAdmin){
+  const actions=element('div','actions'),edit=element('button','','Editar'),del=element('button','danger','Eliminar');
+  edit.onclick=()=>editar(id,data);
+  del.onclick=async()=>{
+    if(!confirm('¿Eliminar definitivamente "'+(data.titulo||'este libro')+'"?'))return;
+    try{await deleteDoc(doc(db,'libros',id));mensaje()}catch(e){mensaje('No se pudo eliminar: '+e.message)}
+  };
+  actions.append(edit,del);card.append(actions)
+ }
+ return card
+}
+let modoFilas=false, ultimoSugerido=null;
+function prepararFiltros(){
+ const selector=$('v2-genero'),anterior=selector.value;
+ const generos=[...new Set(visibles().map(x=>String(x.data.genero||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+ selector.replaceChildren(new Option('Todos los géneros',''),...generos.map(g=>new Option(g,g)));
+ selector.hidden=generos.length===0;
+ selector.value=generos.includes(anterior)?anterior:'';
+ $('v2-stats').textContent=libros.length+' libros · '+visibles().length+' visibles · '+libros.filter(x=>!x.data.portada).length+' sin portada · '+libros.filter(x=>!x.data.resumen).length+' sin resumen'
+}
+function render(){
+ v3PaintSavedControl();
+ const q=$('buscar').value.trim(),buscando=!!(q||$('v2-genero').value);
+ const filtered=filtrados(),total=filtered.length;
+ $('volver-catalogo').hidden=!v3OnlySaved&&!buscando;
+ $('rheading').textContent=v3OnlySaved?'Mi lista':buscando?'Resultados':'Catálogo';
+ if(libros.length||isAdmin||publicCatalog){
+  $('estado').textContent=total.toLocaleString('es-ES',{useGrouping:true})+(total===1?' libro':' libros')+(q?' · «'+q+'»':'');
+ }
+ $('rempty').hidden=!!total||!libros.length;
+ $('rempty').textContent=v3OnlySaved&&!v3SavedBooks.size?'Todavía no tienes libros en tu lista. Abre una ficha y pulsa «Quiero leerlo».':'No hay coincidencias. Prueba con un apellido o con el número de registro completo.';
+ $('rrandom').disabled=!total;
+ const pageSize=Number($('por-pagina').value),pages=Math.ceil(total/pageSize);
+ paginaActual=Math.max(1,Math.min(pages,paginaActual));
+ const start=(paginaActual-1)*pageSize,grid=$('libros');
+ $('rview').textContent=modoFilas?'Ver portadas':'Ver en filas';
+ grid.classList.toggle('list',modoFilas);
+ v3ClearRatingBadges(grid);
+ grid.replaceChildren(...filtered.slice(start,start+pageSize).map((book,i)=>tarjeta(book,start+i)));
+ const pager=$('paginacion-inferior');
+ pager.hidden=pages<=1;
+ const prev=element('button','box','← Anterior'),next=element('button','box','Siguiente →');
+ prev.disabled=paginaActual===1;next.disabled=paginaActual>=pages;
+ prev.onclick=()=>irPagina(paginaActual-1);next.onclick=()=>irPagina(paginaActual+1);
+ pager.replaceChildren(prev,element('span','',paginaActual+' / '+pages),next)
+}
+function irPagina(n){
+ paginaActual=n;render();$('rresults').scrollIntoView({block:'start'})
+}
+$('rform').onsubmit=e=>{e.preventDefault();irPagina(1)};
+$('rview').onclick=()=>{modoFilas=!modoFilas;render()};
+$('rorder').onchange=()=>{
+ const order=$('rorder').value;
+ ordenActual=order.startsWith('author')?'autor':order.startsWith('title')?'titulo':'registro';
+ ordenAsc=['asc','title','author'].includes(order);
+ ordenarCatalogo();paginaActual=1;render()
+};
+for(const id of ['por-pagina','buscar','v2-genero']){
+ $(id).addEventListener(id==='buscar'?'input':'change',()=>{paginaActual=1;render()})
+}
+$('rrandom').onclick=()=>{
+ const rows=filtrados();if(!rows.length)return;
+ const others=rows.filter(b=>b.id!==ultimoSugerido);
+ const summaries=others.filter(b=>String(b.data.resumen||'').trim());
+ const pool=summaries.length?summaries:others.length?others:rows;
+ const selected=pool[Math.floor(Math.random()*pool.length)];
+ ultimoSugerido=selected.id;v3Detail(selected.data)
+};
+function volverCatalogo(){
+ const modal=$('v3-detail');if(modal?.open)modal.close();
+ $('rall').click();$('buscar').scrollIntoView({block:'center'})
+}
+$('volver-catalogo').onclick=volverCatalogo;
+
 function actualizarSinRegistro(){const n=sinRegistro().length;$('sin-registro-estado').textContent=`${n} libro(s) sin número de registro, pendientes de asignar (las nuevas importaciones son visibles).`;const panel=$('sin-registro-lista');if(!panel.hidden){panel.replaceChildren();for(const item of sinRegistro()){const p=document.createElement('p');const b=document.createElement('button');b.className='secondary';b.textContent='Editar';b.onclick=()=>editar(item.id,item.data);p.append(document.createTextNode(`${repararTexto(item.data.titulo)||'Sin título'} — ${repararTexto(item.data.autor)||'Sin autor'} `),b);panel.append(p)}}}
 $('ver-sin-registro').onclick=()=>{const panel=$('sin-registro-lista');panel.hidden=!panel.hidden;actualizarSinRegistro()};
 const catalogCacheKey='nri-catalog-cache-v1';
 const publicCatalogKey='nri-public-catalog-v1';
 let catalogStop=null,publicCatalog=null,publicLoad=null,publicPollAt=0,adminRowsReady=false;
-function aplicarCatalogo(rows){libros=rows;ordenarCatalogo();render();actualizarSinRegistro()}
+function aplicarCatalogo(rows){libros=rows;ordenarCatalogo();prepararFiltros();render();actualizarSinRegistro()}
 function publicRow(x){
  const d=x?.data,id=x?.id;
  if(typeof id!=='string'||!id||id.includes('/')||id.length>1500||!d||typeof d.titulo!=='string'||!d.titulo.trim())return null;
@@ -413,8 +521,6 @@ $('nri-public-export').onclick=()=>{
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./biblioteca-sw.js').catch(()=>{});
 $('nri-offline').onclick=async()=>{const b=$('nri-offline'),s=$('nri-cache-status');if(!('caches' in window)||!navigator.onLine){s.textContent='Necesitas conexión y un navegador compatible.';return}if(!libros.length){s.textContent='Espera a que se cargue el catálogo.';return}b.disabled=true;try{if(navigator.storage?.persist)await navigator.storage.persist().catch(()=>false);const cache=await caches.open('nri-images-v1');const urls=[...new Set(libros.map(x=>urlSegura(x.data.portada)).filter(Boolean))];let done=0,ok=0;for(let i=0;i<urls.length;i+=5){await Promise.allSettled(urls.slice(i,i+5).map(async url=>{try{const req=new Request(url,{mode:'no-cors',credentials:'omit'});if(!await cache.match(req)){const res=await fetch(req,{signal:AbortSignal.timeout(15000)});if(!res.ok&&res.type!=='opaque')throw Error();await cache.put(req,res)}ok++}catch{}finally{done++;s.textContent='Portadas guardadas: '+ok+' / '+urls.length+' · Procesadas: '+done}}))}s.textContent='Descarga terminada: '+ok+' de '+urls.length+' portadas almacenadas o recibidas. Las respuestas externas opacas no pueden verificarse.'}catch(e){s.textContent='Descarga interrumpida: '+e.message}finally{b.disabled=false}};
 mostrarCache();
-
-
 
 let genreProposals=[];
 function clasificarCategoria(c){const s=normalizar(c);if(!s)return '';if(/\b(thriller|suspense|suspenso|psychological thriller)\b/.test(s))return 'Thriller';if(/\b(crime|detective|mystery|policiac|noir|novela negra)\b/.test(s))return 'Novela negra y misterio';if(/\b(historical fiction|historical novel|novela historica|fiction historical)\b/.test(s))return 'Novela histórica';if(/\b(science fiction|ciencia ficcion|sci fi)\b/.test(s))return 'Ciencia ficción';if(/\b(fantasy|fantasia)\b/.test(s))return 'Fantasía';if(/\b(horror|terror)\b/.test(s))return 'Terror';if(/\b(romance|romantica|love stories)\b/.test(s))return 'Novela romántica';if(/\b(biograph|biograf|memoir|autobiograf)\b/.test(s))return 'Biografía';if(/\b(poetry|poesia)\b/.test(s))return 'Poesía';if(/\b(history|historia)\b/.test(s))return 'Historia';if(/\b(juvenile|young adult|juvenil)\b/.test(s))return 'Literatura juvenil';if(/\b(children|infantil)\b/.test(s))return 'Literatura infantil';if(/\b(essays|ensayo)\b/.test(s))return 'Ensayo';if(/\b(self help|autoayuda)\b/.test(s))return 'Autoayuda';if(/\b(travel|viajes)\b/.test(s))return 'Viajes';if(/\b(comics|graphic novels|comic)\b/.test(s))return 'Cómic';if(/\b(fiction|novela|literature|literatura)\b/.test(s))return 'Novela';return ''}
@@ -567,7 +673,17 @@ $('excel').onchange=async()=>{pendientes=[];$('importar').disabled=true;$('previ
 $('importar').onclick=async()=>{if(!isAdmin||!pendientes.length)return;if(!confirm(`¿Guardar ${pendientes.length} libros nuevos en Firebase?`))return;$('importar').disabled=true;let guardados=0;try{for(let i=0;i<pendientes.length;i+=400){const batch=writeBatch(db);for(const data of pendientes.slice(i,i+400))batch.set(doc(booksRef),{...data,altaCatalogo:serverTimestamp()});await batch.commit();guardados+=Math.min(400,pendientes.length-i);$('progreso').textContent=`Guardados ${guardados} de ${pendientes.length}`}pendientes=[];$('excel').value='';$('preview').textContent='Importación completada.'}catch(e){$('progreso').textContent=`Se guardaron ${guardados} libros antes del error: ${e.message}`}};
 $('registros-excel').onchange=async()=>{cambiosRegistro=[];$('registros-guardar').disabled=true;$('registros-preview').textContent='Leyendo registros...';$('registros-progreso').textContent='';const file=$('registros-excel').files?.[0];if(!file)return;if(file.size>8*1024*1024)return $('registros-preview').textContent='Archivo demasiado grande.';try{const XLSX=await cargarExcel(),wb=XLSX.read(await file.arrayBuffer(),{type:'array'}),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});const key=(a,b)=>normalizarClave(repararTexto(texto(a)))+'|'+normalizarClave(repararTexto(texto(b)));const byBook=new Map();for(const book of libros){const k=key(book.data.titulo,book.data.autor);if(!byBook.has(k))byBook.set(k,[]);byBook.get(k).push(book)}const byExcel=new Map();let sinNumero=0;for(const row of rows){const n={};for(const [k,v] of Object.entries(row))n[normalizarClave(k)]=v;const titulo=texto(n.titulo||n.title),autor=texto(n.autor||n.author),numero=texto(n.ubicacion??n.numeroregistro??n.registro);if(!titulo||!autor||!numero){sinNumero++;continue}const k=key(titulo,autor);if(!byExcel.has(k))byExcel.set(k,[]);byExcel.get(k).push(numero)}let ambiguos=0,sinCoincidencia=0,yaCorrectos=0;for(const [k,numeros] of byExcel){const found=byBook.get(k)||[];if(!found.length){sinCoincidencia++;continue}if(found.length!==1||numeros.length!==1){ambiguos++;continue}const libro=found[0],numero=numeros[0];if(texto(libro.data.ubicacion)===numero){yaCorrectos++;continue}cambiosRegistro.push({id:libro.id,titulo:libro.data.titulo,numero})}$('registros-preview').textContent=`${cambiosRegistro.length} números para actualizar. ${yaCorrectos} ya correctos. ${ambiguos} ambiguos. ${sinCoincidencia} sin coincidencia. ${sinNumero} filas incompletas.`;$('registros-guardar').disabled=!isAdmin||!cambiosRegistro.length}catch(e){$('registros-preview').textContent='No se pudo leer el Excel: '+e.message}};
 $('registros-guardar').onclick=async()=>{if(!isAdmin||!cambiosRegistro.length)return;if(!confirm(`¿Actualizar ${cambiosRegistro.length} números de registro? No se modificarán portadas ni resúmenes.`))return;$('registros-guardar').disabled=true;let hechos=0;try{for(let i=0;i<cambiosRegistro.length;i+=400){const batch=writeBatch(db),parte=cambiosRegistro.slice(i,i+400);for(const c of parte)batch.update(doc(db,'libros',c.id),{ubicacion:c.numero});await batch.commit();hechos+=parte.length;$('registros-progreso').textContent=`Actualizados ${hechos} de ${cambiosRegistro.length}`}cambiosRegistro=[];$('registros-excel').value='';$('registros-preview').textContent='Actualización completada.'}catch(e){$('registros-progreso').textContent=`Actualizados ${hechos} antes del error: ${e.message}`}};
-for(const btn of document.querySelectorAll('[data-tab]'))btn.addEventListener('click',()=>{const target=btn.dataset.tab;activar_noticias(target==='noticias');if(target==='noticias')cargarNoticiasAutomaticas();for(const name of ['catalogo','noticias','normas'])$('tab-'+name).hidden=name!==target;for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-selected',String(b.dataset.tab===target))});
+for(const btn of document.querySelectorAll('[data-tab]'))btn.addEventListener('click',()=>{
+ const target=btn.dataset.tab,catalogo=target==='catalogo'||target==='lista';
+ activar_noticias(target==='noticias');
+ if(target==='noticias')cargarNoticiasAutomaticas();
+ $('tab-catalogo').hidden=!catalogo;
+ for(const name of ['noticias','normas'])$('tab-'+name).hidden=name!==target;
+ for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',String(b===btn));
+ if(catalogo){
+  v3OnlySaved=target==='lista';$('buscar').value='';$('v2-genero').value='';paginaActual=1;render()
+ }
+});
 async function cargarNoticiasAutomaticas(){
  const estado=$('noticias-auto-estado'),lista=$('noticias-auto-lista');
  try{

@@ -1,5 +1,16 @@
-
-(()=>{const b=document.getElementById('v3-theme');function theme(on){document.body.classList.toggle('v3-dark',on);b.setAttribute('aria-pressed',String(on));b.textContent=on?'Modo claro':'Modo oscuro'}try{theme(localStorage.getItem('nri-v3-dark')==='1')}catch{}b.onclick=()=>{const on=!document.body.classList.contains('v3-dark');theme(on);try{localStorage.setItem('nri-v3-dark',on?'1':'0')}catch{}};
-function covers(){document.querySelectorAll('.libro .no-cover').forEach(p=>{if(p.classList.contains('v3-fallback'))return;const card=p.closest('.libro');if(card.closest('.list-view'))return;const title=card.querySelector('.info h3')?.textContent;if(!title)return;p.classList.add('v3-fallback');p.textContent=title;const s=document.createElement('small');s.textContent='Biblioteca NRI · Sin portada';p.append(s)})}
-let pending=false;new MutationObserver(()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;covers()})}}).observe(document.querySelector('main'),{childList:true,subtree:true});covers();
+(()=>{
+ const toggle=document.getElementById('v3-theme');
+ let dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+ try{const saved=localStorage.getItem('nri-v3-dark');if(saved!==null)dark=saved==='1'}catch{}
+ function paint(){
+   document.body.style.colorScheme=dark?'dark':'light';
+   document.body.classList.toggle('v3-dark',dark);
+   toggle.textContent=dark?'☀':'☾';
+   toggle.setAttribute('aria-label',dark?'Cambiar a modo claro':'Cambiar a modo oscuro');
+ }
+ paint();
+ toggle.onclick=()=>{dark=!dark;paint();try{localStorage.setItem('nri-v3-dark',dark?'1':'0')}catch{}};
+ const mobile=window.matchMedia('(max-width:435px)');
+ function searchHint(){document.getElementById('buscar').placeholder=mobile.matches?'Título, autor o registro':'Título, autor o n.º de registro'}
+ searchHint();mobile.addEventListener('change',searchHint);
 })();

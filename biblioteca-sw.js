@@ -1,5 +1,5 @@
-const SHELL='nri-shell-v2',IMAGES='nri-images-v1',DATA='nri-public-data-v1';
-self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(['./','./IMG-20261108-WA0001.jpg','./biblioteca.css','./catalogo.js','./tema.js'])).then(()=>self.skipWaiting())));
+const SHELL='nri-shell-v3',IMAGES='nri-images-v1',DATA='nri-public-data-v1';
+self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(['./','./IMG-20261108-WA0001.jpg','./lectura.webp','./biblioteca.css?v=20261215','./catalogo.js?v=20261215','./tema.js?v=20261215'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 async function cached(req,name,networkFirst=false){const c=await caches.open(name),old=await c.match(req);if(old&&!networkFirst)return old;try{const r=await fetch(req);if(r.ok||r.type==='opaque')await c.put(req,r.clone()).catch(()=>{});return r}catch(e){if(old)return old;throw e}}
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;if(r.mode==='navigate'&&u.origin===location.origin){e.respondWith(fetch(r).then(async x=>{if(x.ok){const c=await caches.open(SHELL);await c.put('./',x.clone()).catch(()=>{})}return x}).catch(()=>caches.match('./')));return}
