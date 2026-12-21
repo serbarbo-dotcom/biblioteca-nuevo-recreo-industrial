@@ -1,4 +1,4 @@
-export function createSuggestions({$,element,cover,detail,normalizar,repararTexto,authorKey,rows,hasRegistration,isSaved,toggleSaved}){
+export function createSuggestions({$,element,cover,detail,opinionLink,normalizar,repararTexto,authorKey,rows,hasRegistration,isSaved,toggleSaved}){
 const signals=[
  ['misterio',/misterio|enigm|secretos?|intriga|suspense|thriller|acertijo/],
  ['investigación criminal',/crimen|asesin|detective|homicidio|policiac|policial|inspector/],
@@ -177,7 +177,7 @@ function pick(b,i){
   $('para-storage').textContent=storageText();
   items.children[i]?.querySelectorAll('.starRow button')[score-1]?.focus({preventScroll:true});
  }));
- card.append(left,right);return card;
+ right.append(opinionLink(b.d));card.append(left,right);return card;
 }
 function recommendation({b,reason},i){
  const card=element('article','libro'),open=btn('',()=>detail(b.d),'book'),caption=element('span','caption');
@@ -188,7 +188,7 @@ function recommendation({b,reason},i){
   if(!toggleSaved(b.id))info.textContent='Este navegador no permite guardar la lista.';
  },'draw');
  save.dataset.paraSave=b.id;
- controls.append(btn('Ver ficha',()=>detail(b.d),'draw'),save);card.append(open,controls);return card;
+ controls.append(btn('Ver ficha',()=>detail(b.d),'draw'),save);card.append(open,opinionLink(b.d),controls);return card;
 }
 function syncSaved(){
  for(const button of items.querySelectorAll('[data-para-save]')){

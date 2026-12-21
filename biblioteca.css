@@ -233,3 +233,21 @@ body:has(dialog[open]){overflow:hidden}
  #nri .nav:has(#para-nav:not([hidden])){padding-inline:6px;gap:2px}
  #nri .nav:has(#para-nav:not([hidden])) button{font-size:12px}
 }
+
+#nri .opinion-link,#nri .opinions-top{font-size:14px;color:var(--wine);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold)}
+#nri .detail-top{justify-content:space-between}
+#nri .v3-dialog .detail-top .opinions-top{font-weight:650;min-width:76px}
+#nri .v3-dialog #opiniones-libro{scroll-margin-top:74px}
+#nri #nri-recovery{background:var(--sheet);border:1px solid var(--gold);padding:14px;position:fixed;inset:auto 10px 10px;z-index:10}
+#nri .pick .opinion-link{font-size:13px}
+#nri #para-items .libro>.opinion-link{align-self:flex-start;margin-top:auto}
+#nri .v3-personal-actions span:empty{display:none}
+@media(max-width:390px){
+ #nri .v3-dialog .detail-top button{padding-inline:3px;font-size:13px}
+ #nri .v3-dialog .detail-top .v3-close{max-width:65%;text-align:left}
+}
+
+#nri #opiniones-libro .review-title{font:600 15px/1.35 system-ui;color:var(--wine);margin:0 0 8px}
+#nri #opiniones-libro .review-stars{display:flex;gap:3px;max-width:253px;margin-block:8px}
+#nri #opiniones-libro .review-stars button{flex:1;min-width:0;padding:4px 0;font-size:26px;background:var(--cream);color:var(--hint);border:1px solid var(--line)}
+#nri #opiniones-libro .review-stars button.filled{color:var(--gold);border-color:var(--gold)}

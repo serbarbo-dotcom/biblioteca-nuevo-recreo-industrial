@@ -1,10 +1,50 @@
-
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,reload} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,getDocs,getFirestore,collection,onSnapshot,addDoc,updateDoc,deleteDoc,doc,writeBatch,getDoc,setDoc,query,orderBy,limit,serverTimestamp,where,runTransaction} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 const firebaseConfig={apiKey:'AIzaSyCRK5vXMta1EuXGC_vP0RU-tkoVzXKuKxk',authDomain:'biblioteca-recreo-industrial.firebaseapp.com',projectId:'biblioteca-recreo-industrial',storageBucket:'biblioteca-recreo-industrial.firebasestorage.app',messagingSenderId:'86528204885',appId:'1:86528204885:web:2312437f4b9f5be0d0b4dc',measurementId:'G-DQHJG5EFGY'};
 const ADMIN_UID='Oa6t2E7kF8ejFMbX7di6yQ2uFgF3';
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})}),booksRef=collection(db,'libros');
+// Los lectores pueden consultar el catálogo sin esperar al inicio de sesión.
+let auth,db,provider,booksRef,intentadosRef,noticiasRef;
+let signInWithPopup,signInWithRedirect,signOut,getDocs,collection,onSnapshot,addDoc,
+    updateDoc,deleteDoc,doc,writeBatch,getDoc,setDoc,query,orderBy,limit,serverTimestamp,runTransaction;
+let connection='loading';
+function showConnectionState(){
+ const status=$('v3-admin-status');
+ if(connection==='ready')return;
+ status.textContent=connection==='loading'?'Conectando con el servicio de acceso…':'El inicio de sesión no está disponible. Recarga la página para volver a intentarlo.';
+ if(!$('tab-noticias').hidden)$('noticias-estado').textContent=connection==='loading'?'Conectando con la biblioteca…':'No se han podido consultar las noticias de la biblioteca.';
+}
+async function startFirebase(){
+ const [core,accounts,store]=await Promise.all([
+  import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
+  import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
+  import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')
+ ]);
+ const app=core.initializeApp(firebaseConfig);
+ auth=accounts.getAuth(app);
+ provider=new accounts.GoogleAuthProvider();
+ ({signInWithPopup,signInWithRedirect,signOut}=accounts);
+ ({getDocs,collection,onSnapshot,addDoc,updateDoc,deleteDoc,doc,writeBatch,getDoc,setDoc,query,orderBy,limit,serverTimestamp,runTransaction}=store);
+ try{
+  db=store.initializeFirestore(app,{localCache:store.persistentLocalCache({tabManager:store.persistentMultipleTabManager()})});
+ }catch{db=store.getFirestore(app)}
+ booksRef=collection(db,'libros');
+ intentadosRef=doc(db,'config','busquedas');
+ noticiasRef=collection(db,'noticias');
+ accounts.getRedirectResult(auth).catch(e=>mensaje('Error de acceso: '+e.message));
+ accounts.onAuthStateChanged(auth,user=>{
+  if(connection!=='ready'){
+   connection='ready';
+   $('login').disabled=false;
+  }
+  handleAccount(user);
+  if(!$('tab-noticias').hidden)activar_noticias(true);
+  document.dispatchEvent(new Event('nri-access'));
+ },serviceUnavailable);
+}
+function serviceUnavailable(){
+ connection='unavailable';
+ $('login').disabled=true;
+ showConnectionState();
+ document.dispatchEvent(new Event('nri-access'));
+}
 const $=id=>document.getElementById(id);
 let libros=[],isAdmin=false,pendientes=[],paginaActual=1,ordenActual='registro',ordenAsc=false,cambiosRegistro=[];
 const mensaje=(s='')=>$('mensaje').textContent=s;
@@ -65,6 +105,15 @@ function v3QueueRating(box){
  if(!v3RatingsJobs.has(id))v3RatingsJobs.set(id,{boxes:new Set(),running:false});
  v3RatingsJobs.get(id).boxes.add(box);v3RunRatings();
 }
+async function readPublicJSON(url,timeoutMs){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),timeoutMs);
+ try{
+  const response=await fetch(url,{credentials:'omit',cache:'no-cache',signal:controller.signal});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  return await response.json();
+ }finally{clearTimeout(timer)}
+}
 async function v3ReadPublishedReviews(id,withComments=false){
  const project=encodeURIComponent(firebaseConfig.projectId),book=encodeURIComponent(id);
  const url=new URL(`https://firestore.googleapis.com/v1/projects/${project}/databases/(default)/documents/libros/${book}/valoraciones`);
@@ -73,13 +122,11 @@ async function v3ReadPublishedReviews(id,withComments=false){
  const rows=[];let token;
  do{
   if(token)url.searchParams.set('pageToken',token);
-  const response=await fetch(url,{credentials:'omit'});
-  if(!response.ok)throw Error('No se pudieron leer las valoraciones');
-  const page=await response.json();
+  const page=await readPublicJSON(url,10000);
   for(const item of page.documents??[]){
    const fields=item.fields,estrellas=Number(fields?.estrellas?.integerValue);
    if(fields?.estado?.stringValue!=='aprobada'||!Number.isInteger(estrellas)||estrellas<1||estrellas>5)continue;
-   rows.push({estrellas,comentario:withComments?(fields.comentario?.stringValue||''):'',fecha:withComments?(Date.parse(fields.fecha?.timestampValue)||0):0});
+   rows.push({id:item.name?.split('/').pop(),estrellas,comentario:withComments?(fields.comentario?.stringValue||''):'',fecha:withComments?(Date.parse(fields.fecha?.timestampValue)||0):0});
   }
   token=page.nextPageToken;
  }while(token);
@@ -178,34 +225,65 @@ function v3AuthorSections(modal,d){
 function v3Valoraciones(modal,d){
  const id=libros.find(x=>x.data===d)?.id;if(!id)return;
  const sec=document.createElement('section');sec.className='chat-box';sec.style.cssText='margin:20px 0;padding:16px;border:1px solid #b59a50;border-radius:12px';modal.append(sec);
- const add=(tag,t,parent=sec)=>{const e=document.createElement(tag);e.textContent=t;parent.append(e);return e};
- const btn=(t,fn,parent=sec)=>{const b=add('button',t,parent);b.type='button';b.onclick=fn;return b};
+ const published=document.createElement('div'),form=document.createElement('div');
+ const add=(tag,t,parent=form)=>{const e=document.createElement(tag);e.textContent=t;parent.append(e);return e};
+ const btn=(t,fn,parent=form)=>{const b=add('button',t,parent);b.type='button';b.onclick=fn;return b};
+ sec.id='opiniones-libro';sec.tabIndex=-1;
+ add('h3','Opiniones de los lectores',sec);
+ add('p',repararTexto(d.titulo||'Sin título'),sec).className='review-title';
+ sec.append(published,form);
+ published.setAttribute('role','status');
  let generation=0;
- async function draw(){
-  const g=++generation;sec.replaceChildren();add('h3','Valoraciones de los lectores');
-  const user=auth.currentUser;
+ async function readReviews(){
+  const g=++generation;
+  published.textContent='Consultando opiniones…';
   try{
-   const rows=await v3ReadPublishedReviews(id,true);if(g!==generation||!sec.isConnected)return;
+   const rows=await v3ReadPublishedReviews(id,true);
+   if(g!==generation||!sec.isConnected)return;
+   published.replaceChildren();
    const avg=rows.length?rows.reduce((a,x)=>a+x.estrellas,0)/rows.length:0;
-   add('h4',rows.length?'★ '+avg.toFixed(1).replace('.',',')+'/5 · '+rows.length+(rows.length===1?' valoración':' valoraciones'):'Todavía no hay valoraciones');
-   for(const review of rows){const item=add('article','');item.style.cssText='border-top:1px solid #b59a50;padding:12px 0';add('strong','★'.repeat(review.estrellas)+'☆'.repeat(5-review.estrellas),item);if(review.comentario)add('p',review.comentario,item).style.whiteSpace='pre-wrap';if(isAdmin)btn('Retirar valoración',async()=>{if(confirm('¿Retirar esta valoración pública?'))try{await deleteDoc(doc(db,'libros',id,'valoraciones',review.id));await draw()}catch(e){add('p','No se pudo retirar.',item)}},item)}
-  }catch(e){add('p','No se pudieron cargar las opiniones publicadas.')}
-  if(g!==generation||!sec.isConnected)return;
-  add('h4','Envía tu valoración');add('p','Tu opinión será revisada por el administrador antes de publicarse.');
+   add('h4',rows.length?'★ '+avg.toFixed(1).replace('.',',')+'/5 · '+rows.length+(rows.length===1?' valoración':' valoraciones'):'Todavía no hay valoraciones',published);
+   for(const review of rows){const item=add('article','',published);item.style.cssText='border-top:1px solid #b59a50;padding:12px 0';add('strong','★'.repeat(review.estrellas)+'☆'.repeat(5-review.estrellas),item);if(review.comentario)add('p',review.comentario,item).style.whiteSpace='pre-wrap';if(isAdmin&&review.id&&!review.id.includes('/'))btn('Retirar valoración',async()=>{if(confirm('¿Retirar esta valoración pública?'))try{await deleteDoc(doc(db,'libros',id,'valoraciones',review.id));await readReviews()}catch(e){add('p','No se pudo retirar.',item)}},item)}
+  }catch{
+   if(g!==generation||!sec.isConnected)return;
+   published.textContent='No se pudieron cargar las opiniones publicadas. ';
+   btn('Reintentar',readReviews,published);
+  }
+ }
+ async function draw(){
+  form.replaceChildren();
+  const g=++formVersion;
+  const user=auth?.currentUser;
+  add('h4','Envía tu valoración',form);
+  add('p','Tu opinión será revisada por el administrador antes de publicarse.',form);
+  if(connection!=='ready'){
+   add('p',connection==='loading'?'Conectando con el servicio de acceso…':'Para enviar una opinión hace falta conexión con el servicio de acceso. Recarga la página para reintentar.',form);
+   return;
+  }
   if(!user){btn('Entrar con Google',async()=>{try{await signInWithPopup(auth,provider);await draw()}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')await signInWithRedirect(auth,provider);else add('p','No se pudo iniciar sesión.')}});return}
   btn('Cerrar sesión',async()=>{await signOut(auth);await draw()});
   if(!user.emailVerified){add('p','Verifica tu correo para enviar opiniones.');return}
-  let rating=0;const stars=add('div','');stars.style.cssText='display:flex;gap:4px;flex-wrap:wrap';const buttons=[];
-  const paint=()=>buttons.forEach((b,i)=>{b.textContent=i<rating?'★':'☆';b.setAttribute('aria-pressed',String(i+1===rating));b.style.color=i<rating?'#b87900':'inherit'});
-  for(let i=1;i<=5;i++){const b=btn('☆',()=>{rating=i;paint()},stars);b.style.cssText='font-size:26px;padding:8px;min-width:40px';b.setAttribute('aria-label',i+' estrellas');buttons.push(b)}paint();
+  let rating=0;const stars=add('div','');stars.className='review-stars';const buttons=[];
+  const paint=()=>buttons.forEach((b,i)=>{b.textContent=i<rating?'★':'☆';b.setAttribute('aria-pressed',String(i+1===rating));b.classList.toggle('filled',i<rating)});
+  for(let i=1;i<=5;i++){const b=btn('☆',()=>{rating=i;paint()},stars);b.setAttribute('aria-label',i+' estrellas');buttons.push(b)}paint();
   const comment=add('textarea','');comment.maxLength=240;comment.rows=3;comment.placeholder='Tu opinión, en un máximo de tres líneas';comment.setAttribute('aria-label','Comentario sobre el libro');comment.style.width='100%';
   const count=add('small','0/240 caracteres');comment.oninput=()=>{comment.value=comment.value.replace(/\r/g,'').split('\n').slice(0,3).join('\n');count.textContent=comment.value.length+'/240 caracteres'};
   const msg=add('p','');msg.setAttribute('role','status');
   const ref=doc(db,'valoraciones_pendientes',id+'_'+user.uid);
   const save=btn('Enviar para revisión',async()=>{if(!rating){msg.textContent='Selecciona de una a cinco estrellas.';return}save.disabled=true;try{await setDoc(ref,{estrellas:rating,comentario:comment.value.trim(),fecha:serverTimestamp(),libroId:id,estado:'pendiente'});msg.textContent='Enviado. Pendiente de aprobación del administrador.'}catch(e){msg.textContent='No se pudo enviar. Comprueba tu conexión y permisos.'}finally{save.disabled=false}});
-  try{const own=await getDoc(ref);if(own.exists()&&g===generation){rating=own.data().estrellas;comment.value=own.data().comentario;paint();count.textContent=comment.value.length+'/240 caracteres';msg.textContent='Ya tienes una valoración pendiente de revisión.'}}catch(e){}
+  try{const own=await getDoc(ref);if(own.exists()&&g===formVersion){rating=own.data().estrellas;comment.value=own.data().comentario;paint();count.textContent=comment.value.length+'/240 caracteres';msg.textContent='Ya tienes una valoración pendiente de revisión.'}}catch(e){}
  }
+ let formVersion=0;
+ readReviews();
  draw();
+ const update=()=>{
+  if(!sec.isConnected||!modal.open)return;
+  draw();
+  if(isAdmin)readReviews();
+ };
+ if(modal.reviewUpdate)document.removeEventListener('nri-access',modal.reviewUpdate);
+ modal.reviewUpdate=update;
+ document.addEventListener('nri-access',update);
 }
 function instalarModeracionValoraciones(){
  const admin=document.getElementById('admin');if(!admin)return;
@@ -310,7 +388,22 @@ window.addEventListener('storage',event=>{
  if(event.key!==v3SavedKey&&event.key!==null)return;
  v3SavedBooks=v3ReadSaved();v3PaintSavedControl();if(v3OnlySaved)render();
 });
-function v3Detail(d){let modal=document.getElementById('v3-detail');if(!modal){modal=document.createElement('dialog');modal.id='v3-detail';modal.className='v3-dialog';document.body.append(modal)}modal.replaceChildren();const close=document.createElement('button');close.className='v3-close';close.textContent='← Volver a los resultados';close.onclick=()=>modal.close();const full=document.createElement('button');full.type='button';full.className='secondary';full.textContent='Ver catálogo completo';full.onclick=volverCatalogo;const tools=element('div','detail-top');tools.append(close,full);modal.append(tools);modal.append(cubierta(d,(extraerNumeroRegistro(d.ubicacion)||0)%7),element('p','reg','N.º de registro '+(d.ubicacion||'—')));const h=document.createElement('h2');h.textContent=repararTexto(d.titulo||'Sin título');h.id='v3-detail-title';modal.setAttribute('aria-labelledby',h.id);modal.append(h);v3AddSaveButton(modal,d);const genre=document.createElement('p');genre.className='v3-genre-detail';genre.textContent='Género: '+(String(repararTexto(d.genero||'')).trim()||'Sin clasificar');if(String(d.genero||'').trim())modal.append(genre);for(const t of ['Autor: '+repararTexto(d.autor||'—'),limpiarDescripcion(d.resumen||'')||'Sin descripción disponible.']){const p=document.createElement('p');p.textContent=t;modal.append(p)}v3Valoraciones(modal,d);v3AuthorSections(modal,d);v3AddSimilar(modal,d);if(!modal.open)modal.showModal();modal.scrollTop=0;close.focus({preventScroll:true})}
+function openOpinions(modal){
+ const target=modal.querySelector('#opiniones-libro');
+ if(!target)return;
+ target.focus({preventScroll:true});
+ modal.scrollTop+=target.getBoundingClientRect().top-modal.querySelector('.detail-top').getBoundingClientRect().bottom-8;
+}
+function opinionLink(d){
+ const button=element('button','opinion-link','Opiniones');
+ button.type='button';
+ button.setAttribute('aria-label','Opiniones sobre '+repararTexto(d.titulo||'este libro'));
+ button.onclick=()=>v3Detail(d,true);
+ return button;
+}
+function v3Detail(d,opinions=false){let modal=document.getElementById('v3-detail');if(!modal){modal=document.createElement('dialog');modal.id='v3-detail';modal.className='v3-dialog';document.body.append(modal)}modal.replaceChildren();const close=document.createElement('button');close.className='v3-close';close.textContent='← Volver a los resultados';close.onclick=()=>modal.close();const full=document.createElement('button');full.type='button';full.className='secondary';full.textContent='Ver catálogo completo';full.onclick=volverCatalogo;const tools=element('div','detail-top');const opinionsButton=element('button','opinions-top','Opiniones');
+ opinionsButton.type='button';opinionsButton.onclick=()=>openOpinions(modal);
+ tools.append(close,opinionsButton,full);modal.append(tools);modal.append(cubierta(d,(extraerNumeroRegistro(d.ubicacion)||0)%7),element('p','reg','N.º de registro '+(d.ubicacion||'—')));const h=document.createElement('h2');h.textContent=repararTexto(d.titulo||'Sin título');h.id='v3-detail-title';modal.setAttribute('aria-labelledby',h.id);modal.append(h);v3AddSaveButton(modal,d);const genre=document.createElement('p');genre.className='v3-genre-detail';genre.textContent='Género: '+(String(repararTexto(d.genero||'')).trim()||'Sin clasificar');if(String(d.genero||'').trim())modal.append(genre);for(const t of ['Autor: '+repararTexto(d.autor||'—'),limpiarDescripcion(d.resumen||'')||'Sin descripción disponible.']){const p=document.createElement('p');p.textContent=t;modal.append(p)}v3Valoraciones(modal,d);v3AuthorSections(modal,d);v3AddSimilar(modal,d);if(!modal.open)modal.showModal();modal.scrollTop=0;close.focus({preventScroll:true});if(opinions)openOpinions(modal)}
 const cloth=['#78233c','#1d4b46','#203965','#984628','#42314f','#28516a','#69542a'];
 function element(tag,cls='',str=''){
  const e=document.createElement(tag);e.className=cls;e.textContent=str;return e
@@ -345,7 +438,7 @@ function tarjeta({id,data},i){
  info.append(v3RatingBadge(id));
  button.append(cubierta(data,i),info);
  const mark=element('span','mark');mark.dataset.savedId=id;mark.hidden=!v3SavedBooks.has(id);
- mark.setAttribute('aria-label','En mi lista');button.append(mark);card.append(button);
+ mark.setAttribute('aria-label','En mi lista');button.append(mark);card.append(button,opinionLink(data));
  if(isAdmin){
   const actions=element('div','actions'),edit=element('button','','Editar'),del=element('button','danger','Eliminar');
   edit.onclick=()=>editar(id,data);
@@ -468,16 +561,20 @@ async function loadPublicCatalog(){
  if(publicLoad)return publicLoad;
  const request=(async()=>{
   try{
-   const res=await fetch('./catalogo.json',{cache:'no-cache',credentials:'omit'});
-   if(!res.ok)throw Error('No está disponible la copia publicada.');
-   const doc=validatePublicCatalog(await res.json());
+   const doc=validatePublicCatalog(await readPublicJSON('./catalogo.json',25000));
    publicPollAt=Date.now();publicCatalog=doc;
    try{localStorage.setItem(publicCatalogKey,JSON.stringify(doc))}catch{}
    if(!isAdmin)applyPublicCatalog(!navigator.onLine);
   }catch{
    if(isAdmin)return;
    if(publicCatalog)applyPublicCatalog(true);
-   else (paraTi?.active() ? $('para-info') : $('estado')).textContent='No se pudo abrir la copia pública del catálogo. Prueba «Actualizar catálogo» cuando tengas conexión.';
+   else {
+    const status=paraTi?.active() ? $('para-info') : $('estado');
+    status.textContent='No se pudo descargar el catálogo. ';
+    const retry=element('button','box','Reintentar');
+    retry.onclick=()=>{status.textContent='Cargando los libros…';loadPublicCatalog()};
+    status.append(retry);
+   }
   }
  })();
  publicLoad=request;
@@ -602,8 +699,9 @@ function propuestaAutor(raw){let s=String(repararTexto(raw)||'').normalize('NFC'
 $('autor-revisar').onclick=()=>{if(!isAdmin)return;nriAuthorDownloaded='';authorChanges=[];const groups=new Map();for(const x of libros){const old=String(x.data.autor||'');if(!old.trim())continue;if(!groups.has(old))groups.set(old,[]);groups.get(old).push(x.id)}const panel=$('autor-cambios');panel.replaceChildren();for(const [old,ids] of groups){const next=propuestaAutor(old);if(!next||next===old)continue;const row=document.createElement('div'),check=document.createElement('input'),field=document.createElement('input'),label=document.createElement('span');check.type='checkbox';field.value=next;check.onchange=nriAuthorBackupControls;field.oninput=nriAuthorBackupControls;field.setAttribute('aria-label','Nombre corregido');label.textContent=old+' → ('+ids.length+' libros) ';row.append(check,label,field);panel.append(row);authorChanges.push({old,ids,check,field})}$('autor-progreso').textContent=authorChanges.length+' variantes con propuestas. Marca solo las correcciones verificadas.';nriAuthorBackupControls()};
 $('autor-todos').onclick=()=>{if(isAdmin){for(const x of authorChanges)x.check.checked=true;nriAuthorBackupControls()}};$('autor-ninguno').onclick=()=>{if(isAdmin){for(const x of authorChanges)x.check.checked=false;nriAuthorBackupControls()}};$('autor-aplicar').onclick=async()=>{if(!isAdmin)return;const updates=nriAuthorSelection(authorChanges);const status=$('autor-progreso');if(!updates.length){status.textContent='Selecciona las correcciones que quieres guardar.';return}if(JSON.stringify(updates)!==nriAuthorDownloaded){status.textContent='Descarga primero la copia de esta selección.';nriAuthorBackupControls();return}const controls=['autor-aplicar','autor-revisar','autor-todos','autor-ninguno','autor-descargar-copia'];controls.forEach(id=>$(id).disabled=true);let n=0;try{try{localStorage.setItem('nri-author-backup-'+Date.now(),JSON.stringify(updates))}catch{}for(let i=0;i<updates.length;i+=200){const part=updates.slice(i,i+200),batch=writeBatch(db);for(const x of part)batch.update(doc(db,'libros',x.id),{autor:x.autor});status.textContent='Guardando '+n+' de '+updates.length+' libros…';await batch.commit();n+=part.length;const changed=new Map(part.map(x=>[x.id,x.autor]));for(const x of libros)if(changed.has(x.id))x.data={...x.data,autor:changed.get(x.id)};v3AuthorCache.clear();v3BioCache.clear();ordenarCatalogo();render();try{localStorage.setItem(catalogCacheKey,JSON.stringify({rows:libros,time:Date.now()}));mostrarCache()}catch{}status.textContent=n+' de '+updates.length+' libros actualizados'}$('autor-cambios').replaceChildren();authorChanges=[];nriAuthorDownloaded='';status.textContent='Completado: '+n+' libros actualizados en Firebase y en el catálogo.'}catch(e){status.textContent='Guardados '+n+' de '+updates.length+'. Error: '+e.message+'. Revisa de nuevo antes de reintentar.'}finally{controls.forEach(id=>$(id).disabled=false);nriAuthorBackupControls()}};
 
-$('v3-admin-nav').onclick=()=>{if(isAdmin){$('v3-admin-exit').click();return;}const p=$('v3-admin-access');p.hidden=!p.hidden;$('v3-admin-nav').setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden)p.scrollIntoView({block:'nearest'})};$('v3-admin-close').onclick=()=>{$('v3-admin-access').hidden=true;$('v3-admin-nav').setAttribute('aria-expanded','false')};$('v3-admin-open').onclick=()=>{if(!isAdmin)return;document.querySelector('[data-tab="catalogo"]').click();$('admin').scrollIntoView({behavior:'smooth',block:'start'})};const provider=new GoogleAuthProvider();$('login').onclick=async()=>{mensaje();try{await signInWithPopup(auth,provider)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment'].includes(e.code))await signInWithRedirect(auth,provider);else if(['auth/cancelled-popup-request','auth/popup-closed-by-user'].includes(e.code))mensaje('Acceso cancelado.');else mensaje(`Error de acceso: ${e.message}`)}};getRedirectResult(auth).catch(e=>mensaje(`Error de acceso: ${e.message}`));
-onAuthStateChanged(auth,user=>{const previous=isAdmin;isAdmin=!!user&&user.uid===ADMIN_UID&&user.emailVerified===true;changeCatalogRole(previous);$('v3-admin-nav').textContent=isAdmin?'Salir de administrador':'Administrador';$('login').hidden=!!user;$('logout').hidden=!user;$('admin').hidden=!isAdmin;$('v3-admin-open').hidden=!isAdmin;$('v3-admin-status').textContent=isAdmin?'Acceso autorizado.':user?'Esta cuenta no tiene permisos de administrador.':'Identifícate con la cuenta autorizada.';$('noticias-admin').hidden=!isAdmin;if(user&&!isAdmin)mensaje('Has iniciado sesión, pero esta cuenta no tiene permisos de administrador.');else mensaje();render();actualizarSinRegistro();mostrarNoticias();if(isAdmin)cargarIntentadosNube();});$('logout').onclick=()=>signOut(auth);$('v3-admin-exit').onclick=async()=>{try{await signOut(auth);$('v3-admin-access').hidden=true;$('v3-admin-nav').setAttribute('aria-expanded','false');$('v3-admin-nav').textContent='Administrador';window.scrollTo({top:0,behavior:'smooth'})}catch(e){mensaje('No se pudo cerrar la sesión: '+e.message)}};
+$('v3-admin-nav').onclick=()=>{if(isAdmin){$('v3-admin-exit').click();return;}const p=$('v3-admin-access');p.hidden=!p.hidden;$('v3-admin-nav').setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden)p.scrollIntoView({block:'nearest'})};$('v3-admin-close').onclick=()=>{$('v3-admin-access').hidden=true;$('v3-admin-nav').setAttribute('aria-expanded','false')};$('v3-admin-open').onclick=()=>{if(!isAdmin)return;document.querySelector('[data-tab="catalogo"]').click();$('admin').scrollIntoView({behavior:'smooth',block:'start'})};$('login').onclick=async()=>{mensaje();try{await signInWithPopup(auth,provider)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment'].includes(e.code))await signInWithRedirect(auth,provider);else if(['auth/cancelled-popup-request','auth/popup-closed-by-user'].includes(e.code))mensaje('Acceso cancelado.');else mensaje(`Error de acceso: ${e.message}`)}};
+function handleAccount(user){const previous=isAdmin;isAdmin=!!user&&user.uid===ADMIN_UID&&user.emailVerified===true;changeCatalogRole(previous);$('v3-admin-nav').textContent=isAdmin?'Salir de administrador':'Administrador';$('login').hidden=!!user;$('logout').hidden=!user;$('admin').hidden=!isAdmin;$('v3-admin-open').hidden=!isAdmin;$('v3-admin-status').textContent=isAdmin?'Acceso autorizado.':user?'Esta cuenta no tiene permisos de administrador.':'Identifícate con la cuenta autorizada.';$('noticias-admin').hidden=!isAdmin;if(user&&!isAdmin)mensaje('Has iniciado sesión, pero esta cuenta no tiene permisos de administrador.');else mensaje();render();actualizarSinRegistro();mostrarNoticias();if(isAdmin)cargarIntentadosNube();}
+$('logout').onclick=()=>signOut(auth);$('v3-admin-exit').onclick=async()=>{try{await signOut(auth);$('v3-admin-access').hidden=true;$('v3-admin-nav').setAttribute('aria-expanded','false');$('v3-admin-nav').textContent='Administrador';window.scrollTo({top:0,behavior:'smooth'})}catch(e){mensaje('No se pudo cerrar la sesión: '+e.message)}};
 function resetForm(){$('formulario').reset();$('docid').value='';$('formulario').hidden=true;$('ver-portada').hidden=true;$('portada-estado').textContent=''}
 $('nuevo').onclick=()=>{resetForm();$('formulario').hidden=false;$('titulo').focus()};$('cancelar').onclick=resetForm;
 function editar(id,data){$('docid').value=id;for(const key of ['titulo','autor','genero','ubicacion','portada','resumen'])$(key).value=data[key]||'';$('estado-ejemplar').value=estadoEjemplar(data);$('formulario').hidden=false;$('formulario').scrollIntoView({behavior:'smooth'})}
@@ -655,7 +753,7 @@ $('buscar-editoriales').onclick=()=>window.open('https://www.google.com/search?q
 $('buscar-librerias').onclick=()=>window.open('https://www.google.com/search?q='+encodeURIComponent($('titulo').value+' '+$('autor').value+' (site:casadellibro.com OR site:todostuslibros.com)'),'_blank','noopener');
 function leerIntentos(clave){try{const a=JSON.parse(localStorage.getItem(clave)||'[]');return new Set(Array.isArray(a)?a:[])}catch{return new Set()}}
 const portadasIntentadas=leerIntentos('nri_portadas_intentadas'),resumenesIntentados=leerIntentos('nri_resumenes_intentados');
-const intentadosRef=doc(db,'config','busquedas');
+
 let nubeDisponible=true;
 let guardadoNube=Promise.resolve();
 async function cargarIntentadosNube(){
@@ -688,14 +786,15 @@ $('registros-guardar').onclick=async()=>{if(!isAdmin||!cambiosRegistro.length)re
 for(const btn of document.querySelectorAll('[data-tab]'))btn.addEventListener('click',()=>{
  const target=btn.dataset.tab,catalogo=target==='catalogo'||target==='lista'||target==='para';
  paraTi?.select(target==='para');
- activar_noticias(target==='noticias');
- if(target==='noticias')cargarNoticiasAutomaticas();
+
  $('tab-catalogo').hidden=!catalogo;
  for(const name of ['noticias','normas'])$('tab-'+name).hidden=name!==target;
  for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',String(b===btn));
+ if(target==='noticias')cargarNoticiasAutomaticas();
  if(catalogo){
   v3OnlySaved=target==='lista';$('buscar').value='';$('v2-genero').value='';paginaActual=1;render()
  }
+ try{activar_noticias(target==='noticias')}catch{$('noticias-estado').textContent='No se pudieron cargar las noticias de la biblioteca.'}
 });
 async function cargarNoticiasAutomaticas(){
  const estado=$('noticias-auto-estado'),lista=$('noticias-auto-lista');
@@ -718,7 +817,7 @@ async function cargarNoticiasAutomaticas(){
  }catch(e){estado.textContent='No se pudieron cargar los titulares externos. Vuelve a abrir Noticias para reintentar.';console.warn('Noticias automáticas:',e)}
 }
 
-const noticiasRef=collection(db,'noticias');
+
 let noticiasActuales=[];
 function noticiaURL(valor){try{const u=new URL(String(valor||''));return u.protocol==='https:'?u.href:''}catch{return ''}}
 function limpiarNoticiaForm(){$('noticia-form').reset();$('noticia-id').value='';$('noticia-guardar').textContent='Publicar noticia';$('noticia-admin-estado').textContent=''}
@@ -749,7 +848,7 @@ function mostrarNoticias(){const lista=$('noticias-lista');lista.replaceChildren
   card.append(visual,body);lista.append(card)
  }
 }
-let stop_noticias=null;function activar_noticias(active){if(active&&!stop_noticias)stop_noticias=onSnapshot(query(noticiasRef,orderBy('creado','desc'),limit(60)),snap=>{noticiasActuales=snap.docs;mostrarNoticias()},err=>{$('noticias-estado').textContent='No se pudieron cargar las noticias: '+err.message});else if(!active&&stop_noticias){stop_noticias();stop_noticias=null}}
+let stop_noticias=null;function activar_noticias(active){if(active&&connection!=='ready'){showConnectionState();return}if(active&&!stop_noticias)stop_noticias=onSnapshot(query(noticiasRef,orderBy('creado','desc'),limit(60)),snap=>{noticiasActuales=snap.docs;mostrarNoticias()},err=>{$('noticias-estado').textContent='No se pudieron cargar las noticias: '+err.message});else if(!active&&stop_noticias){stop_noticias();stop_noticias=null}}
 
 $('v2-backup').onclick=()=>{if(!isAdmin)return;const blob=new Blob([JSON.stringify(libros,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='catalogo-nri-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('v2-excel').onclick=async()=>{if(!isAdmin)return;try{const XLSX=await cargarExcel();const wb=XLSX.utils.book_new();const rows=libros.map(({id,data:d})=>({id,titulo:d.titulo||'',autor:d.autor||'',genero:d.genero||'',ubicacion:String(d.ubicacion??''),portada:d.portada||'',resumen:d.resumen||'',estado:estadoEjemplar(d)}));XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'Catalogo');XLSX.writeFile(wb,'catalogo-nri-'+new Date().toISOString().slice(0,10)+'.xlsx');$('v2-export-status').textContent='Excel preparado.'}catch(e){$('v2-export-status').textContent='No se pudo exportar: '+e.message}};
@@ -757,9 +856,9 @@ const chatInputV2=$('chat-texto');if(chatInputV2){const contador=document.create
 
 
 // Keep catalogue access available even if the optional component cannot load.
-import('./para-ti.js?v=20261221a').then(({createSuggestions})=>{
+if($('para-nav')&&$('para-panel'))import('./para-ti.js?v=20261221b').then(({createSuggestions})=>{
  paraTi=createSuggestions({
-  $,element,cover:cubierta,detail:v3Detail,normalizar,repararTexto,authorKey:v3AuthorKey,
+  $,element,cover:cubierta,detail:v3Detail,opinionLink,normalizar,repararTexto,authorKey:v3AuthorKey,
   rows:()=>libros,hasRegistration:tieneRegistro,
   isSaved:id=>v3SavedBooks.has(id),
   toggleSaved(id){
@@ -770,3 +869,7 @@ import('./para-ti.js?v=20261221a').then(({createSuggestions})=>{
  });
  $('para-nav').hidden=false;
 }).catch(()=>{console.warn('No se pudo cargar Para ti.')});
+
+document.body.dataset.nriReady='true';
+if($('nri-recovery'))$('nri-recovery').hidden=true;
+startFirebase().catch(serviceUnavailable);
