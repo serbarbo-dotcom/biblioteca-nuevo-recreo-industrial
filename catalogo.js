@@ -700,8 +700,54 @@ $('autor-revisar').onclick=()=>{if(!isAdmin)return;nriAuthorDownloaded='';author
 $('autor-todos').onclick=()=>{if(isAdmin){for(const x of authorChanges)x.check.checked=true;nriAuthorBackupControls()}};$('autor-ninguno').onclick=()=>{if(isAdmin){for(const x of authorChanges)x.check.checked=false;nriAuthorBackupControls()}};$('autor-aplicar').onclick=async()=>{if(!isAdmin)return;const updates=nriAuthorSelection(authorChanges);const status=$('autor-progreso');if(!updates.length){status.textContent='Selecciona las correcciones que quieres guardar.';return}if(JSON.stringify(updates)!==nriAuthorDownloaded){status.textContent='Descarga primero la copia de esta selección.';nriAuthorBackupControls();return}const controls=['autor-aplicar','autor-revisar','autor-todos','autor-ninguno','autor-descargar-copia'];controls.forEach(id=>$(id).disabled=true);let n=0;try{try{localStorage.setItem('nri-author-backup-'+Date.now(),JSON.stringify(updates))}catch{}for(let i=0;i<updates.length;i+=200){const part=updates.slice(i,i+200),batch=writeBatch(db);for(const x of part)batch.update(doc(db,'libros',x.id),{autor:x.autor});status.textContent='Guardando '+n+' de '+updates.length+' libros…';await batch.commit();n+=part.length;const changed=new Map(part.map(x=>[x.id,x.autor]));for(const x of libros)if(changed.has(x.id))x.data={...x.data,autor:changed.get(x.id)};v3AuthorCache.clear();v3BioCache.clear();ordenarCatalogo();render();try{localStorage.setItem(catalogCacheKey,JSON.stringify({rows:libros,time:Date.now()}));mostrarCache()}catch{}status.textContent=n+' de '+updates.length+' libros actualizados'}$('autor-cambios').replaceChildren();authorChanges=[];nriAuthorDownloaded='';status.textContent='Completado: '+n+' libros actualizados en Firebase y en el catálogo.'}catch(e){status.textContent='Guardados '+n+' de '+updates.length+'. Error: '+e.message+'. Revisa de nuevo antes de reintentar.'}finally{controls.forEach(id=>$(id).disabled=false);nriAuthorBackupControls()}};
 
 $('v3-admin-nav').onclick=()=>{if(isAdmin){$('v3-admin-exit').click();return;}const p=$('v3-admin-access');p.hidden=!p.hidden;$('v3-admin-nav').setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden)p.scrollIntoView({block:'nearest'})};$('v3-admin-close').onclick=()=>{$('v3-admin-access').hidden=true;$('v3-admin-nav').setAttribute('aria-expanded','false')};$('v3-admin-open').onclick=()=>{if(!isAdmin)return;document.querySelector('[data-tab="catalogo"]').click();$('admin').scrollIntoView({behavior:'smooth',block:'start'})};$('login').onclick=async()=>{mensaje();try{await signInWithPopup(auth,provider)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment'].includes(e.code))await signInWithRedirect(auth,provider);else if(['auth/cancelled-popup-request','auth/popup-closed-by-user'].includes(e.code))mensaje('Acceso cancelado.');else mensaje(`Error de acceso: ${e.message}`)}};
-function handleAccount(user){const previous=isAdmin;isAdmin=!!user&&user.uid===ADMIN_UID&&user.emailVerified===true;changeCatalogRole(previous);$('v3-admin-nav').textContent=isAdmin?'Salir de administrador':'Administrador';$('login').hidden=!!user;$('logout').hidden=!user;$('admin').hidden=!isAdmin;$('v3-admin-open').hidden=!isAdmin;$('v3-admin-status').textContent=isAdmin?'Acceso autorizado.':user?'Esta cuenta no tiene permisos de administrador.':'Identifícate con la cuenta autorizada.';$('noticias-admin').hidden=!isAdmin;if(user&&!isAdmin)mensaje('Has iniciado sesión, pero esta cuenta no tiene permisos de administrador.');else mensaje();render();actualizarSinRegistro();mostrarNoticias();if(isAdmin)cargarIntentadosNube();}
-$('logout').onclick=()=>signOut(auth);$('v3-admin-exit').onclick=async()=>{try{await signOut(auth);$('v3-admin-access').hidden=true;$('v3-admin-nav').setAttribute('aria-expanded','false');$('v3-admin-nav').textContent='Administrador';window.scrollTo({top:0,behavior:'smooth'})}catch(e){mensaje('No se pudo cerrar la sesión: '+e.message)}};
+function handleAccount(user){
+ const previous=isAdmin;
+ isAdmin=!!user&&user.uid===ADMIN_UID&&user.emailVerified===true;
+ const bar=$('session-admin');
+ if(bar)bar.hidden=!isAdmin;
+ $('v3-admin-nav').textContent=isAdmin?'Salir de administrador':'Administrador';
+ $('login').hidden=!!user;
+ $('logout').hidden=!user;
+ $('admin').hidden=!isAdmin;
+ $('v3-admin-open').hidden=!isAdmin;
+ $('v3-admin-status').textContent=isAdmin?'Acceso autorizado.':user?'Esta cuenta no tiene permisos de administrador.':'Identifícate con la cuenta autorizada.';
+ $('noticias-admin').hidden=!isAdmin;
+ if(previous&&!isAdmin){
+  $('v3-admin-close').click();
+  if($('v3-detail')?.open)$('v3-detail').close();
+  if($('session-error'))$('session-error').hidden=true;
+ }
+ changeCatalogRole(previous);
+ if(user&&!isAdmin)mensaje('Has iniciado sesión, pero esta cuenta no tiene permisos de administrador.');
+ else mensaje();
+ render();actualizarSinRegistro();mostrarNoticias();
+ if(isAdmin)cargarIntentadosNube();
+}
+async function leaveAdmin(){
+ if(!isAdmin||!auth)return;
+ const buttons=[$('session-exit'),$('v3-admin-exit'),$('v3-admin-nav'),$('logout')].filter(Boolean);
+ if(buttons.some(b=>b.disabled))return;
+ const error=$('session-error');
+ if(error)error.hidden=true;
+ for(const button of buttons)button.disabled=true;
+ try{
+  await signOut(auth);
+ }catch(e){
+  const msg='No se pudo cerrar la sesión. Vuelve a pulsar «Salir de administrador».';
+  if(error){error.textContent=msg;error.hidden=false}
+  else mensaje(msg);
+  return;
+ }finally{
+  for(const button of buttons)button.disabled=false;
+ }
+ $('v3-admin-close').click();
+ $('rall').click();
+ window.scrollTo({top:0,behavior:'instant'});
+ $('rall').focus({preventScroll:true});
+}
+$('logout').onclick=()=>isAdmin?leaveAdmin():signOut(auth);
+$('v3-admin-exit').onclick=leaveAdmin;
+if($('session-exit'))$('session-exit').onclick=leaveAdmin;
 function resetForm(){$('formulario').reset();$('docid').value='';$('formulario').hidden=true;$('ver-portada').hidden=true;$('portada-estado').textContent=''}
 $('nuevo').onclick=()=>{resetForm();$('formulario').hidden=false;$('titulo').focus()};$('cancelar').onclick=resetForm;
 function editar(id,data){$('docid').value=id;for(const key of ['titulo','autor','genero','ubicacion','portada','resumen'])$(key).value=data[key]||'';$('estado-ejemplar').value=estadoEjemplar(data);$('formulario').hidden=false;$('formulario').scrollIntoView({behavior:'smooth'})}

@@ -1,5 +1,5 @@
 const SHELL='nri-shell-v3',IMAGES='nri-images-v1',DATA='nri-public-data-v1';
-self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(['./','./IMG-20261108-WA0001.jpg','./lectura.webp','./biblioteca.css?v=20261221b','./catalogo.js?v=20261221b','./para-ti.js?v=20261221b','./tema.js?v=20261215'])).then(()=>self.skipWaiting())));
+self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(['./','./IMG-20261108-WA0001.jpg','./lectura.webp','./biblioteca.css?v=20261221c','./catalogo.js?v=20261221c','./para-ti.js?v=20261221b','./tema.js?v=20261215'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 async function cached(req,name,networkFirst=false,key=req){
  let cache,old;

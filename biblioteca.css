@@ -251,3 +251,14 @@ body:has(dialog[open]){overflow:hidden}
 #nri #opiniones-libro .review-stars{display:flex;gap:3px;max-width:253px;margin-block:8px}
 #nri #opiniones-libro .review-stars button{flex:1;min-width:0;padding:4px 0;font-size:26px;background:var(--cream);color:var(--hint);border:1px solid var(--line)}
 #nri #opiniones-libro .review-stars button.filled{color:var(--gold);border-color:var(--gold)}
+
+/* La salida permanece disponible incluso fuera de la pestaña Catálogo. */
+#nri #session-admin{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:7px var(--pad);background:var(--sheet);border-bottom:1px solid var(--line);box-shadow:0 2px 6px #19296114}
+#nri #session-admin .session-label{font-size:14px;font-weight:600;display:flex;align-items:center;gap:9px}
+#nri #session-admin .session-label::before{content:"";width:9px;height:9px;background:var(--gold);border-radius:50%}
+#nri #session-error{flex-basis:100%;font-size:14px;color:var(--wine)}
+#nri #session-admin:not([hidden])~main :is(#admin,#formulario,#rresults,#para-panel,#noticias-admin,#v3-admin-access){scroll-margin-top:68px}
+@container(max-width:540px){
+ #nri #session-admin .session-label{display:none}
+ #nri #session-exit{width:100%}
+}

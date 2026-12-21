@@ -6,10 +6,18 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#192961">
 <title>Biblioteca Nuevo Recreo Industrial</title>
-<link rel="stylesheet" href="./biblioteca.css?v=20261221b">
+<link rel="stylesheet" href="./biblioteca.css?v=20261221c">
 <link rel="apple-touch-icon" href="./icon-v2.svg">
 </head>
 <body id="nri">
+<div id="session-admin" hidden>
+ <span class="session-label">Sesión de administrador</span>
+ <button type="button" class="solid" id="session-exit">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5"/></svg>
+  Salir de administrador
+ </button>
+ <span id="session-error" role="alert" hidden></span>
+</div>
 <header class="mast">
  <div class="identity"><img class="crest" alt="Escudo del Nuevo Recreo Industrial" src="./IMG-20261108-WA0001.jpg"><div><span class="byline">Biblioteca · León</span><strong class="name">Nuevo Recreo Industrial</strong></div></div>
  <a class="phone" href="tel:+34987237125">Sede social · 987 237 125</a><button type="button" class="moon" id="v3-theme" aria-label="Cambiar a modo oscuro">☾</button>
@@ -108,6 +116,6 @@
  setTimeout(()=>{if(!document.body.dataset.nriReady)tip.hidden=false},12000);
 })();
 </script>
-<script type="module" src="./catalogo.js?v=20261221b"></script>
+<script type="module" src="./catalogo.js?v=20261221c"></script>
 <script src="./tema.js?v=20261215"></script></body>
 </html>
