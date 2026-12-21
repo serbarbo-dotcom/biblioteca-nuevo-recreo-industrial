@@ -170,3 +170,66 @@ body:has(dialog[open]){overflow:hidden}
 #nri :is(button,input,select,a,textarea):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #nri .options select{font-size:16px}
 @media(max-width:535px){#nri .hero h1{max-width:56%}#nri .art{height:100%;width:52%}#nri .search{max-width:100%}}
+
+/* Para ti */
+#nri .starRow{display:flex;align-items:center;justify-content:space-between;max-width:265px}
+#nri .starRow button{min-width:40px;flex:1;font-size:30px;font-weight:400;color:var(--gold);line-height:1;height:46px;border-radius:8px}
+#nri .starRow button:hover{background:var(--cream)}
+#nri .starRow button.lit{color:#c48714}
+#nri.v3-dark .starRow button.lit{color:#f5c559}
+#nri .shortlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:16px}
+#nri .pick{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:16px;background:var(--sheet);border-radius:12px;padding:17px;border:1px solid var(--line);box-shadow:0 3px 8px #2c211105}
+#nri .pick .title{display:block;font-size:21px}
+#nri .pick .text{display:block;text-align:left;width:100%}
+#nri .pick .text>span{display:block}
+#nri .pick .author{margin:4px 0}
+#nri .pick .binding b{font-size:11px}
+#nri .pick .binding .long,#nri .pick .binding .tiny{font-size:9px}
+#nri .pick .press,#nri .pick .credit{font-size:9px}
+#nri .pick .motif{font-size:14px}
+#nri .pick .reg{font-size:11px;margin-bottom:4px}
+#nri .pick .coverBtn{display:block;width:100%}
+#nri .why{font:400 14px/1.45 system-ui;color:var(--wine);margin:7px 0 2px}
+#nri .quick{justify-content:space-between;gap:4px;display:flex;align-items:center;flex-wrap:wrap}
+#nri .quick .draw{font-size:14px}
+#nri .quick button:last-child{padding-inline:6px}
+#nri .personal{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 0 16px}
+#nri .personal .starRow{width:100%}
+#nri .personal .sub{margin:0}
+#nri .controls{display:flex;gap:10px;flex-wrap:wrap}
+@container(max-width:535px){
+ #nri .pick{grid-template-columns:73px minmax(0,1fr);gap:13px;padding:14px 12px}
+ #nri .pick .title{font-size:19px}
+ #nri .shortlist{gap:12px}
+ #nri .pick .author{font-size:14px}
+ #nri .pick .starRow{margin-inline:-6px}
+ #nri .v3-dialog .personal{clear:both}
+}
+@container(max-width:350px){
+ #nri .pick{grid-template-columns:58px minmax(0,1fr);gap:11px;padding:12px 10px}
+ #nri .pick .starRow button{min-width:36px;font-size:26px}
+ #nri .pick .binding .credit{display:none}
+}
+#nri .libro:has(.quick){display:flex;flex-direction:column;justify-content:space-between}
+#nri .libro .quick{margin-top:5px}
+#nri .book .why{font-size:14px}
+#nri .personal{clear:both;border-block:1px solid var(--line);margin:14px 0}
+#nri .personal .starRow button{min-width:42px}
+#nri #para-panel .bar{gap:12px}
+#nri #para-panel .tools:empty{display:none}
+#nri #para-panel .sub{max-width:65ch}
+#nri #para-storage{margin-top:24px;padding-top:14px;border-top:1px solid var(--line)}
+#nri #para-panel summary{cursor:pointer;color:var(--wine);padding:12px 0}
+#nri #para-panel details p{max-width:75ch;font-size:15px;margin-bottom:12px}
+#nri #para-panel .quick button{font-size:14px}
+#nri #para-panel .book .why{font-weight:400}
+@container(max-width:535px){
+ #nri .nav:has(#para-nav:not([hidden])){gap:3px;padding-inline:10px}
+ #nri .nav:has(#para-nav:not([hidden])) button{font-size:clamp(12px,3.55cqw,14px);gap:2px}
+ #nri .nav:has(#para-nav:not([hidden])) #rnumber{display:none}
+ #nri #para-panel{padding-top:17px}
+}
+@container(max-width:364px){
+ #nri .nav:has(#para-nav:not([hidden])){padding-inline:6px;gap:2px}
+ #nri .nav:has(#para-nav:not([hidden])) button{font-size:12px}
+}

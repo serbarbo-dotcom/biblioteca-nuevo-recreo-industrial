@@ -6,7 +6,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#192961">
 <title>Biblioteca Nuevo Recreo Industrial</title>
-<link rel="stylesheet" href="./biblioteca.css?v=20261215">
+<link rel="stylesheet" href="./biblioteca.css?v=20261221a">
 <link rel="apple-touch-icon" href="./icon-v2.svg">
 </head>
 <body id="nri">
@@ -17,6 +17,7 @@
 <nav class="nav" aria-label="Secciones de la biblioteca">
  <button id="rall" data-tab="catalogo" aria-pressed="true">Catálogo</button>
  <button id="v3-mi-lista" data-tab="lista" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4Q6 3 7 3H17Q18 3 18 4V21L12 17L6 21Z"/></svg>Mi lista <span id="rnumber"></span></button>
+ <button id="para-nav" hidden data-tab="para" aria-pressed="false" aria-controls="para-panel">✦ Para ti</button>
  <button id="rnews" data-tab="noticias" aria-pressed="false">Noticias</button>
  <button id="rrules" data-tab="normas" aria-pressed="false">Normas</button>
 </nav>
@@ -36,6 +37,15 @@
    </form>
    <button id="rrandom" class="draw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>Sorpréndeme</button>
   </div>
+  <section id="para-panel" class="area" aria-labelledby="para-title" hidden>
+   <div class="bar"><div><h2 id="para-title">Para ti</h2><p class="sub" id="para-info" role="status"></p></div><div class="tools" id="para-tools"></div></div>
+   <div id="para-items"></div>
+   <p class="sub" id="para-storage" role="status"></p>
+   <details><summary>Cómo se eligen tus lecturas</summary>
+    <p>Las notas de 4 y 5 estrellas dan más peso a autores, géneros y temas que te gustan. Las de 1 y 2 les restan peso. Con 3 el libro se marca como leído sin expresar preferencia. Los títulos puntuados dejan de aparecer en las sugerencias.</p>
+    <p>Se comparan el título, el autor y, cuando están disponibles, el género y las palabras del resumen. Las coincidencias son aproximadas. Estas estrellas son independientes de las valoraciones públicas. En un dispositivo compartido, otras personas que usen este mismo perfil del navegador podrán verlas.</p>
+   </details>
+  </section>
   <div class="area" id="rresults">
    <section id="admin" hidden><div class="v3-admin-heading"><h2>Administración del catálogo</h2><button type="button" id="v3-admin-exit" class="secondary">Salir de administrador</button></div><p class="small">Solo la cuenta autorizada puede guardar cambios.</p><div class="v2-tools"><strong>Estadísticas y copia del catálogo</strong><p id="v2-stats"></p><section><h3>Normalizar autores</h3><p>Revisa las propuestas. Descarga la copia de los autores originales antes de guardar.</p><button type="button" id="autor-revisar">Analizar autores</button> <button type="button" id="autor-todos">Seleccionar todo</button> <button type="button" id="autor-ninguno">Deseleccionar todo</button> <button type="button" id="autor-descargar-copia" class="secondary" disabled>Descargar copia de autores</button> <button type="button" id="autor-aplicar" disabled>Guardar seleccionados</button><label>Comprobar una copia sin cambiar libros <input id="autor-verificar-copia" type="file" accept=".json,application/json"></label><p id="autor-copia-estado" role="status"></p><p id="autor-progreso" role="status"></p><div id="autor-cambios" style="max-height:420px;overflow:auto"></div></section><section class="import-panel"><h3>Asignar géneros automáticamente</h3><p>Consulta Google Books y Open Library, compara título y autor, y propone géneros sin inventarlos. No cambia los géneros existentes.</p><button type="button" id="genero-analizar">Buscar géneros pendientes</button> <button type="button" id="genero-todos" disabled>Seleccionar todo</button> <button type="button" id="genero-guardar" disabled>Guardar géneros seleccionados</button><p id="genero-progreso" role="status"></p><div id="genero-cambios" style="max-height:420px;overflow:auto"></div></section><button id="v2-backup">Exportar respaldo completo JSON</button> <button type="button" id="nri-public-export" disabled>Descargar catálogo público JSON</button> <button id="v2-excel">Exportar Excel</button><p id="v2-export-status" role="status"></p></div><button id="nuevo">Añadir libro</button>
 <div class="import-panel"><h3>Libros sin número de registro</h3><p class="muted">No aparecen en el catálogo público. Puedes revisar los registros sin borrar libros de Firebase.</p><p id="sin-registro-estado" role="status"></p><button id="ver-sin-registro" class="secondary">Mostrar / ocultar libros sin registro</button><div id="sin-registro-lista" class="preview" hidden></div><p id="sin-registro-progreso" class="muted" role="status"></p></div>
@@ -83,6 +93,6 @@
  <div class="links"><a href="https://www.instagram.com/nuevorecreoindustrial/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/nuevorecreoindustrial/" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://whatsapp.com/channel/0029Va8UigdLdQej9ODXOr3O" target="_blank" rel="noopener noreferrer">Canal de WhatsApp</a>
  <button type="button" class="box" id="v3-admin-nav" aria-controls="v3-admin-access" aria-expanded="false">Administrador</button></div>
 </footer>
-<script type="module" src="./catalogo.js?v=20261215"></script>
+<script type="module" src="./catalogo.js?v=20261221a"></script>
 <script src="./tema.js?v=20261215"></script></body>
 </html>

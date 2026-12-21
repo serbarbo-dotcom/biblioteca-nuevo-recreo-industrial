@@ -231,7 +231,7 @@ function instalarModeracionValoraciones(){
 }
 instalarModeracionValoraciones();
 const v3SavedKey='nri-mi-lista-v1';
-let v3OnlySaved=false;
+let v3OnlySaved=false, paraTi=null;
 function v3ReadSaved(){
  try{
   const rows=JSON.parse(localStorage.getItem(v3SavedKey)||'[]');
@@ -245,6 +245,7 @@ function v3SaveBook(id,save){
  try{localStorage.setItem(v3SavedKey,JSON.stringify([...current]));v3SavedBooks=current;return true}catch{return false}
 }
 function v3PaintSavedControl(){
+ paraTi?.syncSaved();
  $('rnumber').textContent=v3SavedBooks.size?String(v3SavedBooks.size):'';
  for(const mark of document.querySelectorAll('[data-saved-id]'))mark.hidden=!v3SavedBooks.has(mark.dataset.savedId);
 
@@ -263,6 +264,7 @@ function v3AddSaveButton(modal,d){
   draw();v3PaintSavedControl();if(v3OnlySaved)render();
  };
  draw();wrap.append(button,status);modal.append(wrap);
+ paraTi?.attach(modal,id,d);
 }
 const v3SimilarStopWords=new Set('novela narrativa ficcion libro historia historias historia vida grande mundo mejor despues cuando sobre donde entre siempre edicion volumen parte primera segunda nada todo cada otros todos nuevo misma desde hasta puede mucha nunca mucho tiene hecho joven anos estas estos segun aquel aquel familia autores escrita autor obra joven libro manana relatos unos unas ante bajo hacia porque protagonista premio lector aquello quien'.split(' '));
 function v3MatchTokens(value){
@@ -366,6 +368,10 @@ function prepararFiltros(){
 }
 function render(){
  v3PaintSavedControl();
+ if(paraTi?.active()){
+  paraTi.render();
+  return;
+ }
  const q=$('buscar').value.trim(),buscando=!!(q||$('v2-genero').value);
  const filtered=filtrados(),total=filtered.length;
  $('volver-catalogo').hidden=!v3OnlySaved&&!buscando;
@@ -390,10 +396,16 @@ function render(){
  prev.onclick=()=>irPagina(paginaActual-1);next.onclick=()=>irPagina(paginaActual+1);
  pager.replaceChildren(prev,element('span','',paginaActual+' / '+pages),next)
 }
+function leaveSuggestions(){
+ if(!paraTi?.active())return;
+ paraTi.select(false);
+ $('para-nav').setAttribute('aria-pressed','false');
+ $('rall').setAttribute('aria-pressed','true');
+}
 function irPagina(n){
  paginaActual=n;render();$('rresults').scrollIntoView({block:'start'})
 }
-$('rform').onsubmit=e=>{e.preventDefault();irPagina(1)};
+$('rform').onsubmit=e=>{e.preventDefault();leaveSuggestions();irPagina(1)};
 $('rview').onclick=()=>{modoFilas=!modoFilas;render()};
 $('rorder').onchange=()=>{
  const order=$('rorder').value;
@@ -402,7 +414,7 @@ $('rorder').onchange=()=>{
  ordenarCatalogo();paginaActual=1;render()
 };
 for(const id of ['por-pagina','buscar','v2-genero']){
- $(id).addEventListener(id==='buscar'?'input':'change',()=>{paginaActual=1;render()})
+ $(id).addEventListener(id==='buscar'?'input':'change',()=>{leaveSuggestions();paginaActual=1;render()})
 }
 $('rrandom').onclick=()=>{
  const rows=filtrados();if(!rows.length)return;
@@ -465,7 +477,7 @@ async function loadPublicCatalog(){
   }catch{
    if(isAdmin)return;
    if(publicCatalog)applyPublicCatalog(true);
-   else $('estado').textContent='No se pudo abrir la copia pública del catálogo. Prueba «Actualizar catálogo» cuando tengas conexión.';
+   else (paraTi?.active() ? $('para-info') : $('estado')).textContent='No se pudo abrir la copia pública del catálogo. Prueba «Actualizar catálogo» cuando tengas conexión.';
   }
  })();
  publicLoad=request;
@@ -674,7 +686,8 @@ $('importar').onclick=async()=>{if(!isAdmin||!pendientes.length)return;if(!confi
 $('registros-excel').onchange=async()=>{cambiosRegistro=[];$('registros-guardar').disabled=true;$('registros-preview').textContent='Leyendo registros...';$('registros-progreso').textContent='';const file=$('registros-excel').files?.[0];if(!file)return;if(file.size>8*1024*1024)return $('registros-preview').textContent='Archivo demasiado grande.';try{const XLSX=await cargarExcel(),wb=XLSX.read(await file.arrayBuffer(),{type:'array'}),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});const key=(a,b)=>normalizarClave(repararTexto(texto(a)))+'|'+normalizarClave(repararTexto(texto(b)));const byBook=new Map();for(const book of libros){const k=key(book.data.titulo,book.data.autor);if(!byBook.has(k))byBook.set(k,[]);byBook.get(k).push(book)}const byExcel=new Map();let sinNumero=0;for(const row of rows){const n={};for(const [k,v] of Object.entries(row))n[normalizarClave(k)]=v;const titulo=texto(n.titulo||n.title),autor=texto(n.autor||n.author),numero=texto(n.ubicacion??n.numeroregistro??n.registro);if(!titulo||!autor||!numero){sinNumero++;continue}const k=key(titulo,autor);if(!byExcel.has(k))byExcel.set(k,[]);byExcel.get(k).push(numero)}let ambiguos=0,sinCoincidencia=0,yaCorrectos=0;for(const [k,numeros] of byExcel){const found=byBook.get(k)||[];if(!found.length){sinCoincidencia++;continue}if(found.length!==1||numeros.length!==1){ambiguos++;continue}const libro=found[0],numero=numeros[0];if(texto(libro.data.ubicacion)===numero){yaCorrectos++;continue}cambiosRegistro.push({id:libro.id,titulo:libro.data.titulo,numero})}$('registros-preview').textContent=`${cambiosRegistro.length} números para actualizar. ${yaCorrectos} ya correctos. ${ambiguos} ambiguos. ${sinCoincidencia} sin coincidencia. ${sinNumero} filas incompletas.`;$('registros-guardar').disabled=!isAdmin||!cambiosRegistro.length}catch(e){$('registros-preview').textContent='No se pudo leer el Excel: '+e.message}};
 $('registros-guardar').onclick=async()=>{if(!isAdmin||!cambiosRegistro.length)return;if(!confirm(`¿Actualizar ${cambiosRegistro.length} números de registro? No se modificarán portadas ni resúmenes.`))return;$('registros-guardar').disabled=true;let hechos=0;try{for(let i=0;i<cambiosRegistro.length;i+=400){const batch=writeBatch(db),parte=cambiosRegistro.slice(i,i+400);for(const c of parte)batch.update(doc(db,'libros',c.id),{ubicacion:c.numero});await batch.commit();hechos+=parte.length;$('registros-progreso').textContent=`Actualizados ${hechos} de ${cambiosRegistro.length}`}cambiosRegistro=[];$('registros-excel').value='';$('registros-preview').textContent='Actualización completada.'}catch(e){$('registros-progreso').textContent=`Actualizados ${hechos} antes del error: ${e.message}`}};
 for(const btn of document.querySelectorAll('[data-tab]'))btn.addEventListener('click',()=>{
- const target=btn.dataset.tab,catalogo=target==='catalogo'||target==='lista';
+ const target=btn.dataset.tab,catalogo=target==='catalogo'||target==='lista'||target==='para';
+ paraTi?.select(target==='para');
  activar_noticias(target==='noticias');
  if(target==='noticias')cargarNoticiasAutomaticas();
  $('tab-catalogo').hidden=!catalogo;
@@ -741,3 +754,19 @@ let stop_noticias=null;function activar_noticias(active){if(active&&!stop_notici
 $('v2-backup').onclick=()=>{if(!isAdmin)return;const blob=new Blob([JSON.stringify(libros,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='catalogo-nri-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('v2-excel').onclick=async()=>{if(!isAdmin)return;try{const XLSX=await cargarExcel();const wb=XLSX.utils.book_new();const rows=libros.map(({id,data:d})=>({id,titulo:d.titulo||'',autor:d.autor||'',genero:d.genero||'',ubicacion:String(d.ubicacion??''),portada:d.portada||'',resumen:d.resumen||'',estado:estadoEjemplar(d)}));XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'Catalogo');XLSX.writeFile(wb,'catalogo-nri-'+new Date().toISOString().slice(0,10)+'.xlsx');$('v2-export-status').textContent='Excel preparado.'}catch(e){$('v2-export-status').textContent='No se pudo exportar: '+e.message}};
 const chatInputV2=$('chat-texto');if(chatInputV2){const contador=document.createElement('small');contador.setAttribute('aria-live','off');chatInputV2.after(contador);const actualizar=()=>contador.textContent=chatInputV2.value.length+' / 500 caracteres';chatInputV2.addEventListener('input',actualizar);new MutationObserver(actualizar).observe(chatInputV2,{attributes:true});actualizar()}
+
+
+// Keep catalogue access available even if the optional component cannot load.
+import('./para-ti.js?v=20261221a').then(({createSuggestions})=>{
+ paraTi=createSuggestions({
+  $,element,cover:cubierta,detail:v3Detail,normalizar,repararTexto,authorKey:v3AuthorKey,
+  rows:()=>libros,hasRegistration:tieneRegistro,
+  isSaved:id=>v3SavedBooks.has(id),
+  toggleSaved(id){
+   const ok=v3SaveBook(id,!v3SavedBooks.has(id));
+   if(ok)v3PaintSavedControl();
+   return ok;
+  }
+ });
+ $('para-nav').hidden=false;
+}).catch(()=>{console.warn('No se pudo cargar Para ti.')});
