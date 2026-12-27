@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T14:29+00:00",
+  "actualizado": "2026-12-27T21:25+00:00",
   "noticias": [
     {
       "titulo": "Las 27 novelas más esperadas de 2027: las novedades de Murakami, Dicker, Lemaitre, O'Farrell, De Vigan y una inédita de Arcos - Vozpopuli",
@@ -14,9 +14,9 @@
       "fecha": "2026-12-21"
     },
     {
-      "titulo": "Qué libros se publicarán en 2027: clásicos, novedades y grandes autores - Clarin.com",
+      "titulo": "Qué libros se publicarán en 2027: clásicos, novedades y grandes autores - Clarín",
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ1N3S2RGcWs1UGdGMEVqUWlEUzhqdDdHaE15NU9TSzhvTVExWHVUX081aFhaYUJ5REhxTkpYQW43bDhTR0toR0NKbjJlRE96X3QwTERJUUJZV0RzbjY0ejdqWmJhNkpERDJxdWRKcmlrWDJVMG4xRTE3aHdneGVTRG9kcnJJcUU0dlpWTmI1UmhiYVFoWDdxWU5lVVcwd2g1Q19IMDdval9iZw?oc=5",
-      "fuente": "Clarin.com",
+      "fuente": "Clarín",
       "fecha": "2026-12-21"
     },
     {
@@ -24,12 +24,6 @@
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPbUZGcUs2ZDhhQWE4bU0zRldVMFM1QVU1N0JYQ2ZLOVhUNEpOWG1XX0tUdWlNWHlEVlZOdEg2eDh6RElKbHdCZHRnMzQxRWJqZnZOMmZ0b1JyalNNYUpLdEpDNjh4X1JUb201UmFYQ1ZmTzFfY3I5cVBqTDA4WXoydXlOTUp4dk80Slpn?oc=5",
       "fuente": "Esquire",
       "fecha": "2026-12-21"
-    },
-    {
-      "titulo": "Santucho, Han Kang, Hebe Uhart, el final de ‘Cometierra’ y más: estos son los libros que se publicarán en 2027 - Infobae",
-      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOdldzWDBZa0xRQlo1NDhpTnVQbzliVTBfQWZ0al9LSDFNWEotOFRHNl9UZDNUQld6WS1PTnNJRnBBcUR2VjNhVVJqSWV6cjdpVWN4bEJSclFyWDlaWERITlJoY2w0QkVPai1rV3hwTnFLakwzX1BHa3hKODVHalJMUlFMckVYcUU4aGxWYTQxMXZBMjc4aFZIOEFiTTFvWlhYcE5XMmp3TU14OFNSWUNoY0EyZTl3aTFCbVkwYVhtRGFpZUVmSGtadmR3bG8yOW9fRC1TSzF3WE0xZ2Jad0NVV3Ewa9IB_gFBVV95cUxQOWxUY3dPSzFvRVozZkxhLThFVEJacV9Rbkh4X0lPNHFlWHpZaEEtcFVaU1Jfd1pack1sTHpPcmJpak85dzlic29DNm1XU25fSTRTQW5RV0hrOHB6T0d1bmw0V2VfRUR5ZmxsZzRNNF9UVGgxRkgwZlExVnRFcFFVa3FJUHFxVmVvQ0xFdEoxUmNsaFdJM3FENDF1QWtMeTVOSUpEWnRweVVZNm1CUnloTFZYZzVoYVRveDhLS2VZMmRJT3E1SzJ5ZDI2V2NiNVI2Wk1ZT3h2TU1EcW4yb3Q2TUlXbUpLVWpKek5Ea0tRM3B1Q3MwR2xCSElZUlEtUQ?oc=5",
-      "fuente": "Infobae",
-      "fecha": "2026-12-20"
     },
     {
       "titulo": "Los libros de la semana: del futuro social de Starobinets a un espectacular thriller de dos grandes autores - La Razón",
@@ -108,6 +102,12 @@
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWW1PX0JVcFJGQ3pBb3pZZ1UzeWc2VE9zQmczZVo3dzdISGpMeEt6dG04clV0WUh3TC1pM2djbUtONUhQTTVUR0pwZ1JjSTVzTVFiUV9Qazg4Qk9CdkRSRU9kQWU1cGp6OGVETnJfZ0dXSXVnUDR3U2d2UE9nRWFDZDBHWXlpOWd3QTEwMVBBd1Y2dE90UGRMMFpvT0dPbHZmOHlqLVpTYlFQV2xUY1E?oc=5",
       "fuente": "Grazia",
       "fecha": "2026-10-22"
+    },
+    {
+      "titulo": "La programación completa de la Feria del Libro de Córdoba 2026: autores, firma de libros y presentaciones - El Día de Córdoba",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPdjNwRDZUeE1Ja0NpQ2JBcG9pQTQwNzFUSTV2cXlqRU5nRTJPMFZMZXZKOWhfSGluZFl1cmJteXE5cTJvLWZsYmNzQ25IZ1A0R0U5VWhkNi1sYUhmS1U5R21hWl9oNGl2QzlHdUlDbXJMYmwwbDFqSDlwZFhVby12ZU9kN2V4VHNQQTExdzU2WFlVcnpydndySWFjT0pTdw?oc=5",
+      "fuente": "El Día de Córdoba",
+      "fecha": "2026-10-20"
     }
   ]
 }
